@@ -1,4 +1,8 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+*.bin
+results/*
+!results/.gitkeep
+*.pt
 .venv/
