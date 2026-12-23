@@ -2,6 +2,8 @@ __pycache__/
 .pytest_cache/
 *.pyc
 *.bin
+/data/wikitext103/train-00000-of-00002.parquet
+/data/wikitext103/train-00001-of-00002.parquet
 results/*
 !results/.gitkeep
 *.pt
