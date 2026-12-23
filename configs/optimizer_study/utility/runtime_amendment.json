@@ -1,0 +1,28 @@
+{
+  "utc": "2026-10-23T02:25:20.916679+00:00",
+  "type": "Runtime entry correction before any utility measurement",
+  "reason": "Direct script launch puts utility/queue.py before the standard-library queue module. Torch import fails before measurement. Module launch keeps the repository root as the import path.",
+  "failed_job_preserved": "results/optimizer_study/utility_pilot_d8_s22_t20480",
+  "failed_gpu_hours": 0.0005784127802406956,
+  "question": "Does the unchanged two-step calibration pilot pass its numerical, memory and cost checks under a module entry point?",
+  "hypothesis_scope": "Implementation validity only. This is not a test of scientific utility.",
+  "measurement": "Original pilot protocol and audit. Original 300-second one-GPU hard limit.",
+  "expected_result": "The torch import uses the standard-library queue. The original pilot and cost checks pass.",
+  "rejection": "Any numerical, memory or cost gate fails. Stop and preserve the result. Do not change scientific thresholds.",
+  "estimated_gpu_hours_upper_bound": 0.08611111111111111,
+  "retry_limit": "One module-entry pilot under a new job identity. No automatic retry. Any later issue requires a separate preserved review.",
+  "unchanged": "All original frozen sources, predictor, articles, measurement code, design, evaluation gate and execution plan are unchanged. Later phases use the same jobs and limits with module entry points.",
+  "pilot_job_suffix": "_module1",
+  "pilot_manifest": "results/optimizer_study/utility_pilot_module1_manifest.json",
+  "sha256": {
+    "scripts/optimizer_study/runtime/utility_queue.py": "f2c6cba39c11f20a32339135d0dbcc4baea270dae83df658186573577bdfd11d",
+    "configs/optimizer_study/utility/pilot_freeze.json": "ca906044c6b1d43321d986cef17d2463f00e14f1f39530d8c866cf16967721ba",
+    "configs/optimizer_study/utility/design.json": "77a456a8dbdd28ac650385b020af4a04cf91573b45b39db9bca11394a62ecddb",
+    "configs/optimizer_study/utility/documents.json": "93d9beb60f76a67f2390d8205e3b99a62efb6c5ae4f359259ddca90248c95cce",
+    "configs/optimizer_study/utility/execution.json": "a1022d53e5cfdb3e9413f97d529510f22425cd1ef3690f4e4fe9ac76187e0735",
+    "results/optimizer_study/utility_pilot_d8_s22_t20480/console.log": "acbee5a8762b1288e68f3a259e0beef52db70a097115db0a21b1bd18730d2ec1",
+    "results/optimizer_study/utility_pilot_d8_s22_t20480/exit.json": "5ffc82880b669b2c2cd54ea96679763f279e03404c3cfd347f605eaf659f32ed",
+    "results/optimizer_study/utility_pilot_d8_s22_t20480/manifest.json": "1bdb3d9bc7549e72b663270c525a3fd1e4256e90a19e6ccae62795de8ff2bd88",
+    "results/optimizer_study/utility_pilot_d8_s22_t20480/source.zip": "8a6efde845085bddfa09b6edf7a2e98b3bb45dc5975b8824227558469a1a15ff"
+  }
+}

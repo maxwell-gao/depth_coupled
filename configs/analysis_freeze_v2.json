@@ -1,0 +1,26 @@
+{
+  "utc": "2026-10-21T20:58:28.045068+00:00",
+  "stage": "Numerical amendment after calibration failure and independent JVP diagnosis. No primary test probe or H1 score has run. Seventeen software tests passed. All scientific predictions and gates unchanged.",
+  "sha256": {
+    "src/depthresearch/__init__.py": "9268f045db657da732ae31b45e5a6c5b8dd4c846adb520ebdb07a71bde69fadd",
+    "src/depthresearch/h1.py": "f67092a7ae5838ff1ea33d6d9ee64085f3dcd7f81dd948c419ec308ea8c3749b",
+    "src/depthresearch/allocator.py": "4828bd6ce64243e73cbc922eba901f8893c8f7b432096f664d336ef3dcdf0826",
+    "src/depthresearch/data.py": "d3892d339f4f6082b882fa32e141722d21dfb052113b224f282f89ec30d7a7ad",
+    "src/depthresearch/costs.py": "01ae953935de409350aea09c7e578c18e7bcc6eacb1641fbb704cdb8f37c25b5",
+    "src/depthresearch/controller.py": "2d963e767b89a9ae14739ff9701fba4a11ba4eaae7cc92f888102a2b24321aaf",
+    "src/depthresearch/geometry.py": "dc14f49591c46fb5b84db42c905dc71056bfa229b28dde11b32628895e2ad73a",
+    "src/depthresearch/diagnostics.py": "3f3327b0cf01f13cb0957e5f3c377aecebc4c1070b18238d3aa0fb38ca722230",
+    "src/depthresearch/model.py": "d8590e93125f824b34a801c0604156148e477c1876341aea3454ae0f3c5ced87",
+    "src/depthresearch/probes.py": "e62d83aa7ea97695481e29844e87336f9af2982e91778110aa4b73be18a725a3",
+    "scripts/probe.py": "c08add9c7345119747a1e503bb8326b592a3849a874bd9dc99c62dbc7f5c3ebe",
+    "scripts/research/analyze_h1.py": "bb41872ef0521f7532ac1dc5aa5f851487da73cc6eaed47674d1b88ff52fc53e",
+    "scripts/research/run_probe_queue.py": "47e0824ef1f6bd17c7d68ceab241450ad05cf2633b27c7792d8879ac1e0a268b",
+    "configs/h1_analysis.json": "5143b190dbb900d0466618e9e7bca81ec02c5bd7a1a4a1a0777ebc0d673fb7bc",
+    "configs/main_training.json": "bb80cda391d7a5d7cc3819ecc972de45c523182429ae3873fe85b22c9984c38d",
+    "configs/probe_schedule.json": "7d9a36696ed3a91b2ba79a7179fc9fabc9ca40bdb082ecaf744438c7bbe08b13",
+    "configs/probe_manifest.json": "fedf9922ec4c44ab550074bb781195e2c019781ad9e09f41f118c91e6713041a",
+    "configs/h1_numerics_v2.json": "542e0bc3bd15000665cbff070a2a155c6941fd20c0e3fa1d3ed59a9820bf5baf",
+    "configs/probe_schedule_v2.json": "66fe28c8d02061ac962abedd860f9da150d2e4f977ca0d916cbf840689586173",
+    "configs/probe_manifest_v2.json": "245325284c01d935e9bd31173af3d1072ae6062deda3e154d5738d7bcc54446e"
+  }
+}

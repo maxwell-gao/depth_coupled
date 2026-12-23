@@ -1,0 +1,2886 @@
+{
+  "source_plan": {
+    "source": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "configuration": "wikitext-103-raw-v1",
+    "download_byte_limit": 2000000000,
+    "hypothesis": "Article-separated token files permit training and independent geometry measurements without shared articles.",
+    "expected": "Nonempty train, calibration, validation, and test files with disjoint document content hashes and titles.",
+    "failure": "Any duplicate article across splits, missing article header, or invalid document offset stops training.",
+    "split": "Keep original test and validation articles. Remove matching titles or content from training. Assign five percent of remaining train articles to calibration by title SHA256 modulo 20.",
+    "tokenizer": "Byte-level BPE with 8192 tokens. Fit on the first 2000 retained training articles only. Add one end-of-document token per article.",
+    "resource_limit": "CPU only. One hour maximum. Less than 10 GB output. No scientific H1 test."
+  },
+  "source_hashes": {
+    "train-00000-of-00002.parquet": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+    "train-00001-of-00002.parquet": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720",
+    "validation-00000-of-00001.parquet": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "test-00000-of-00001.parquet": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+  },
+  "removed_duplicates": [
+    {
+      "source_split": "train",
+      "title": "played , w",
+      "sha256": "ffeccc70bf31d1cf7fc2499a9e6b1fa6ee5d9bd96f3bbead65b4e1724f12cf12"
+    },
+    {
+      "source_split": "train",
+      "title": "played , w",
+      "sha256": "173c9c8fc0a81196cd1064e9c6b75d313e7935109eb8b25c5184946a60110a7e"
+    },
+    {
+      "source_split": "train",
+      "title": "no result , pts",
+      "sha256": "02876ebeecc3b4fd6b7baa4d5cc7e7ee2aa1beb92bc5c8ec5a09a7fadcc9d3e6"
+    },
+    {
+      "source_split": "train",
+      "title": "played , w",
+      "sha256": "ffeccc70bf31d1cf7fc2499a9e6b1fa6ee5d9bd96f3bbead65b4e1724f12cf12"
+    },
+    {
+      "source_split": "train",
+      "title": "ties , l",
+      "sha256": "1814ac4b1df34ce3530f43543c4cc54241ad947a77a0aab0cef16d23b1624a3f"
+    },
+    {
+      "source_split": "train",
+      "title": "no result , pts",
+      "sha256": "c26bf812d8fd4174364246050cc7d22616d779fb6f8f254af72f2afe873c76ce"
+    },
+    {
+      "source_split": "train",
+      "title": "played , w",
+      "sha256": "173c9c8fc0a81196cd1064e9c6b75d313e7935109eb8b25c5184946a60110a7e"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "fa8ba5be575593caa54faa51273e2161435827baba331d35bd69ee38f0990234"
+    },
+    {
+      "source_split": "train",
+      "title": "no result , pts",
+      "sha256": "47bd497ada16eab1da38f5cc227c704e08ff9349767d237de00d7a8b776ac120"
+    },
+    {
+      "source_split": "train",
+      "title": "june 1941 uprising in eastern herzegovina",
+      "sha256": "585dc627bd6378cbe19ac6d95d84a1adc2aa06e3e9c1ef50ab97f6c6c2fbce67"
+    },
+    {
+      "source_split": "train",
+      "title": "played , w",
+      "sha256": "1b7c8d43fc7ff5e5be866d8d3e747d09c915827003ca43825c8aa7054ee78aad"
+    },
+    {
+      "source_split": "train",
+      "title": "wins ; l",
+      "sha256": "e5fca74f5a6219971c52f0bdea4c04bc8a226f65f5af37e93b109cd81064ca9a"
+    },
+    {
+      "source_split": "train",
+      "title": "overtime losses ; ga",
+      "sha256": "4d1102a9b54215351f1ef308564f17a1d3535359a0186bbade5910da3b4dbf13"
+    },
+    {
+      "source_split": "train",
+      "title": "saves ; sv %",
+      "sha256": "2e8751bca324589c3d40716e66f30c07d41d5480224d2a56f76fb3820caffbce"
+    },
+    {
+      "source_split": "train",
+      "title": "competitor won the match ; l",
+      "sha256": "17ad5cbb69f4f0aa70938ff4c9bca51a68f4e93b2721297fa7aff88d89f58d79"
+    },
+    {
+      "source_split": "train",
+      "title": "competitor won the match ; l",
+      "sha256": "bf8e5864364f526392b89503166d2ae62d3856dc29f528b7f391f2846c1e1d1d"
+    },
+    {
+      "source_split": "train",
+      "title": "competitor won the match ; l",
+      "sha256": "03addc04c7a2ed63ff0776e2105b0cd74621c53bed6dc3ae018ba29b48f7c2c0"
+    },
+    {
+      "source_split": "train",
+      "title": "olympic record ; nr",
+      "sha256": "46117e38e9c8db475621775f4a5444e0aab6899780cb3828edac61e2c9c970c6"
+    },
+    {
+      "source_split": "train",
+      "title": "round not applicable for the event ; bye",
+      "sha256": "4eed4cc0c7785c5fc401d6def093cb11d4985e2542e28af2f8f555b605565268"
+    },
+    {
+      "source_split": "train",
+      "title": "medal race ; el",
+      "sha256": "d6f26fef4cb6facb2034bf3d52fc3c8df5272241bee7324e13b5cbbe9fe341cb"
+    },
+    {
+      "source_split": "train",
+      "title": "olympic record ; nr",
+      "sha256": "46117e38e9c8db475621775f4a5444e0aab6899780cb3828edac61e2c9c970c6"
+    },
+    {
+      "source_split": "train",
+      "title": "round not applicable for the event ; bye",
+      "sha256": "205cf86a53d4c60e02637ab031a769ddcfa0af7632bd372ed26dd35e98e1c856"
+    },
+    {
+      "source_split": "train",
+      "title": "bronze medal match ; n / a",
+      "sha256": "517b9610d1091726901c4b6f0199230211b27b482be29472020a2c79ccd3c1b8"
+    },
+    {
+      "source_split": "train",
+      "title": "world record ; or",
+      "sha256": "00bb3fd0db1c4b1f52c9db890ade8d6756503aba5f6a7b1e3b9a1646a2b36178"
+    },
+    {
+      "source_split": "train",
+      "title": "henry ho\u02bbolulu pitman",
+      "sha256": "d7cdd8e220182e54ea93d486bb1ce645783083c9da2f1cf9cf08f3256b5785ce"
+    },
+    {
+      "source_split": "train",
+      "title": "wins ; l",
+      "sha256": "e935fca098786894d7085d87069ab52d1b1898ca29e4239448a1f99e39dce02e"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "a840e8d473e2dcae87bb7d505ceb0d6af307e98d4214bf1b61ff7d1f25575939"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "eb359d0fc61e871e56a0c6bfe90927b0615d071b6592b8790ca8b8833b59ebf6"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "1efcc2615e4a14b53bb0c75a18f574a24caa2233d77bcdc7d2e20f83e47fc6c2"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "d39f68591a330b47712782a88712f21afa3e90cc1177db77898112f9de662722"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "da92c614b81ed771e8d5db5fe30fcc527d58d249e7039c189abb4767f379e32f"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "b68d70ece977a5fa361e3266f0b08d10565c368c8cce1160d8403691bbb1ab3e"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "eea7b5b4611a77535759e1e4bc3b9ec633f245402e8b5fffa426672176fea82f"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; g",
+      "sha256": "126c6b9f87295f3b7e3e1c0b7df0399f5bc5696eca72946011e8dab451f9caf9"
+    },
+    {
+      "source_split": "train",
+      "title": "assists ; pts",
+      "sha256": "32cee9991631cac5aec88820e2c3c08eacd301791f060c8c9d5a5501f56802ef"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; toi",
+      "sha256": "904f67b0c6cc0363732db4e310238981c64e1d3b8ebae963e657b2bb935045a0"
+    },
+    {
+      "source_split": "train",
+      "title": "wins ; l",
+      "sha256": "e5fca74f5a6219971c52f0bdea4c04bc8a226f65f5af37e93b109cd81064ca9a"
+    },
+    {
+      "source_split": "train",
+      "title": "0 of the function y",
+      "sha256": "70dbee2f5c872b05f4c1ce6e97a02f8baa6c1b8c713a7b0dd48faa5fff982a73"
+    },
+    {
+      "source_split": "train",
+      "title": "british contribution to the manhattan project",
+      "sha256": "650a61538cf212f58965fb91636fe058edf05c304dc08d000004697059225c0f"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "d2fef25f7d79fb8a2ccd5c08f02d7e8ce4dfa94b74a5197ce825df2960951a79"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "6eaaa1cf7fb3ade61487b3fd8d320202ebdc0d9df7b30c1469c5de89973297e4"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "a875fbb3881d3ec3f7e3da4c5fe5ec019993daaf0f27e1c195ba5c7fc80a6eb7"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "e595543b8a47c81708d54c49f57644deb198d2f87fd8b13c71a83ab5cd5403aa"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "2c056d39a4f28d2dfedbbc843eb89da0ecca4156c43da9d64c2b2332fee4f180"
+    },
+    {
+      "source_split": "train",
+      "title": "senghenydd colliery disaster",
+      "sha256": "b199b53e2d16e7e350b71febe66a2de9711c99ff5762e722595fb5e6a110ee10"
+    },
+    {
+      "source_split": "train",
+      "title": "the hustler ( film )",
+      "sha256": "f7ff80d52c0579d6ec5dc857faf087288b5a1c9131b8d77872b2637082a3d044"
+    },
+    {
+      "source_split": "train",
+      "title": "bold orion",
+      "sha256": "a394bca4301d636e09f7fb3daaf0c54d7e384f60900220aa3987bcfefdf1b758"
+    },
+    {
+      "source_split": "train",
+      "title": "the boat race 1975",
+      "sha256": "7ba16b9a4ad8064730136e51ae4b767f3fe4f904ec81fb6670ac5a900cd8f64e"
+    },
+    {
+      "source_split": "train",
+      "title": "medal race ; el",
+      "sha256": "e5aad8fda69bd17d78a8a44ca9e5e4f723402fc416d45ec7e45a1a98bee09c9a"
+    },
+    {
+      "source_split": "train",
+      "title": "westminster assembly",
+      "sha256": "fa96b06aeaf98065a4446459bc1956324ef8d2b074df7bc2b2cf992ec65256e1"
+    },
+    {
+      "source_split": "train",
+      "title": "yugoslav monitor vardar",
+      "sha256": "efa44a25e3bbe9d67a84e7d1c0fa1c1fc6c74f772f6d365fb946d35a38a5134f"
+    },
+    {
+      "source_split": "train",
+      "title": "position ; gp",
+      "sha256": "0eb2bbe1a06c28449eab91eed8c02f84643eb8b674b893f9ee8c7d8c1090bdb6"
+    },
+    {
+      "source_split": "train",
+      "title": "goals ; a",
+      "sha256": "4f693a841f1ba9128b2a0eacd06fc7c48b6e1385962a176b19bed51ebfa29589"
+    },
+    {
+      "source_split": "train",
+      "title": "tvr\u0111a",
+      "sha256": "db131eb70b5744e1b34b533e52731fec52c8de6b673fcff699f1a418bf7b5399"
+    },
+    {
+      "source_split": "train",
+      "title": "falcon 's fury",
+      "sha256": "935c6d61afb3cd83bfe47d422e3f02795d22ea712ba3fa395c77cfa2590335ec"
+    },
+    {
+      "source_split": "train",
+      "title": "william of wrotham",
+      "sha256": "083d695c61e3052805cca6f31f69e7461a27c05c5079ef87727811978c0106c1"
+    },
+    {
+      "source_split": "train",
+      "title": "matches played ; w",
+      "sha256": "60d12b18404ea3543f6a11ac14f4d7a5bdbcb9332f31a469eb3dc9ee1c34e3d7"
+    },
+    {
+      "source_split": "train",
+      "title": "matches drawn ; l",
+      "sha256": "d3c0f7ca808ccaf9c89260c2532a4390f73ef42b6a5af0a9b399805a4ceedb13"
+    },
+    {
+      "source_split": "train",
+      "title": "goals for ; a",
+      "sha256": "2121b035663b18ec979f92208ca90c2069064d1ae4e9633d2ddf75d53fd3f1f9"
+    },
+    {
+      "source_split": "train",
+      "title": "goal average ; pts",
+      "sha256": "9a05fcccfe65f8fc9e5bf33526b41f060814689a72895f3cbaf5b1d856451abc"
+    },
+    {
+      "source_split": "train",
+      "title": "operation copperhead",
+      "sha256": "76425270d309c574af83b65a66ff40ed4ee3d78eeb151e171ec6dd474c583cc1"
+    },
+    {
+      "source_split": "train",
+      "title": "thunderbirds ( tv series )",
+      "sha256": "e39a3ba1a553d28042be4792ec8065b7be4adce2b2ed7800103a69c7e6807f15"
+    },
+    {
+      "source_split": "train",
+      "title": "mg and b",
+      "sha256": "e303cac7d2f8517842a8fd2c395f874e40430af0f2b953fe72fa85d526ad41d5"
+    },
+    {
+      "source_split": "train",
+      "title": "mg and b",
+      "sha256": "7a9158bb912ecf1ec82e3e09e708426cb479215cd25b87c12dd38b639e034da3"
+    },
+    {
+      "source_split": "train",
+      "title": "mascarene grey parakeet",
+      "sha256": "1017e4b4c440a7ee5d6f2f1bb3277ff8429c083566b4b6f21949513708af212c"
+    },
+    {
+      "source_split": "train",
+      "title": "lipid",
+      "sha256": "1e470f8fd3ef293c7c27974ba21a5c98240656fa90a3010a7fb06095bb3a5b9e"
+    },
+    {
+      "source_split": "train",
+      "title": "cubeb",
+      "sha256": "56dd8e9347b40249d2386930f677286e35ee7ed4e3155966bb8ae456bd3df2c5"
+    },
+    {
+      "source_split": "train",
+      "title": "charles lloyd ( australian general )",
+      "sha256": "d232eaeb212e544b484a561fb23b69997aee246645cb11961f7683001bb8c342"
+    },
+    {
+      "source_split": "train",
+      "title": "george pickett",
+      "sha256": "9ab7fc9e34457ea080475eab1d1ef70ca68f4c6802f806607c824e650096c97e"
+    },
+    {
+      "source_split": "train",
+      "title": "panggilan darah",
+      "sha256": "7b3d698c39ece0dc6d31f15cb43b847615589d6bb7c51cd6b8eb08b9a9633d75"
+    },
+    {
+      "source_split": "train",
+      "title": "good girl gone bad",
+      "sha256": "b321cdb2fc81bd4ab0804ba3ade45c2db3cc6ab1e5588d33882b7e3991390eb3"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "552cfd20325f707ce5fa9b32e58e3bb49952d6553be864f553b97e36a84cf339"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "71461d75bd533b81b117e66e97747f9981ee45280496da6f5674fe683417eb39"
+    },
+    {
+      "source_split": "train",
+      "title": "points , gf",
+      "sha256": "f890c5cbc5db232f3cebc52606fa77b4614c694c3fc67d7d56c64b73996d5d77"
+    },
+    {
+      "source_split": "train",
+      "title": "marie curie",
+      "sha256": "f6e6b0cf29261b3ae579a7759d620c693b84a9566f3d9a8332e90bb87bcf2d00"
+    },
+    {
+      "source_split": "train",
+      "title": "56 , fn",
+      "sha256": "2a6c08c4942c1a25d9acf04b40c51de73ad4f0262a85035b9ea827fdbcbca208"
+    },
+    {
+      "source_split": "train",
+      "title": "lesser antillean macaw",
+      "sha256": "8cecefe0ada2941ca18860ec09658ddcb4c436fa67513ad212c5b9f5ea50ffec"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "552cfd20325f707ce5fa9b32e58e3bb49952d6553be864f553b97e36a84cf339"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "71461d75bd533b81b117e66e97747f9981ee45280496da6f5674fe683417eb39"
+    },
+    {
+      "source_split": "train",
+      "title": "position ; gp",
+      "sha256": "0eb2bbe1a06c28449eab91eed8c02f84643eb8b674b893f9ee8c7d8c1090bdb6"
+    },
+    {
+      "source_split": "train",
+      "title": "goals ; a",
+      "sha256": "e3ca55219d32613f1aedd4fd9a616595db14ebd2888c75472c5a9780043b72eb"
+    },
+    {
+      "source_split": "train",
+      "title": "gateway protection programme",
+      "sha256": "981bd6d072a7b7f4121271f459688d0827db03bfaa375025ad5e4df4c991337b"
+    },
+    {
+      "source_split": "train",
+      "title": "matches played ; w",
+      "sha256": "60d12b18404ea3543f6a11ac14f4d7a5bdbcb9332f31a469eb3dc9ee1c34e3d7"
+    },
+    {
+      "source_split": "train",
+      "title": "matches drawn ; l",
+      "sha256": "fb8fdc7c9eb3b4535e7eb3b11229f39369e7ab994643c935aa02d08e28f53bdd"
+    },
+    {
+      "source_split": "train",
+      "title": "matches played ; w",
+      "sha256": "60d12b18404ea3543f6a11ac14f4d7a5bdbcb9332f31a469eb3dc9ee1c34e3d7"
+    },
+    {
+      "source_split": "train",
+      "title": "matches drawn ; l",
+      "sha256": "fb8fdc7c9eb3b4535e7eb3b11229f39369e7ab994643c935aa02d08e28f53bdd"
+    },
+    {
+      "source_split": "train",
+      "title": "goals for ; ga",
+      "sha256": "fec384172565c4edc0eb2c7f47de981f5261992b639481bdc20a3d1454e9f8db"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "580d862ef859c7eb61133eef5b7863f29c4a547c1a9cff4e642df9b0c8a1bb19"
+    },
+    {
+      "source_split": "train",
+      "title": "plymouth argyle win ; yellow",
+      "sha256": "6f7a47aec800c8cf3fb116cb4c3799f63bc4e769000dcd66a7372a8bd5f8dca2"
+    },
+    {
+      "source_split": "train",
+      "title": "plymouth argyle win ; yellow",
+      "sha256": "db6dd78f9d36eb0897969716d154b9e5dd0a0ab1002c910d0f65b5a83278664a"
+    },
+    {
+      "source_split": "train",
+      "title": "plymouth argyle win ; yellow",
+      "sha256": "92902466af75f83910b864c1a3d842f08915b8366b647c935fa2d65862f1c74a"
+    },
+    {
+      "source_split": "train",
+      "title": "matches played ; w",
+      "sha256": "60d12b18404ea3543f6a11ac14f4d7a5bdbcb9332f31a469eb3dc9ee1c34e3d7"
+    },
+    {
+      "source_split": "train",
+      "title": "matches drawn ; l",
+      "sha256": "d3c0f7ca808ccaf9c89260c2532a4390f73ef42b6a5af0a9b399805a4ceedb13"
+    },
+    {
+      "source_split": "train",
+      "title": "goals for ; a",
+      "sha256": "6d42d125cd56869e82ef7964a3b353a7ffbdbf735d12bef4e6a3dc4408d3a90a"
+    },
+    {
+      "source_split": "train",
+      "title": "bay , br .",
+      "sha256": "3f3a5e2e552d05a467d926aabd6d4c2cc50e3fb08085d114f38a47f13f6ae4f0"
+    },
+    {
+      "source_split": "train",
+      "title": "ictus , a metrically strong syllabic position . \u00d7",
+      "sha256": "824980bebb6e928f3027f8a0890e5fa327222434376a19bcd3bdc88b98dc1e00"
+    },
+    {
+      "source_split": "train",
+      "title": "temperatures rising",
+      "sha256": "7dc650f9b2ccfcb21e2cfba818d736799b916304aa437521cf313bf754990886"
+    },
+    {
+      "source_split": "train",
+      "title": "dolphinarium",
+      "sha256": "2cd089e87e81ee0524f2f44108bd3c1bc2b9096c8a9675a048c3e7bfa8925644"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; g",
+      "sha256": "126c6b9f87295f3b7e3e1c0b7df0399f5bc5696eca72946011e8dab451f9caf9"
+    },
+    {
+      "source_split": "train",
+      "title": "assists ; pts",
+      "sha256": "c8e1c17d27ad1cc96b13936f05a5da150d6355e9e195bc6b18a45e9c25410508"
+    },
+    {
+      "source_split": "train",
+      "title": "plus / minus ; pim",
+      "sha256": "08a49ba63f4fdc815680e082a77d98f385865e8eee9b3f267bdb97da096e7959"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; toi",
+      "sha256": "539760afe7f58070392fc44e381a606217635411df58136e88199f025b50f145"
+    },
+    {
+      "source_split": "train",
+      "title": "wins ; l",
+      "sha256": "e5fca74f5a6219971c52f0bdea4c04bc8a226f65f5af37e93b109cd81064ca9a"
+    },
+    {
+      "source_split": "train",
+      "title": "overtime losses ; ga",
+      "sha256": "4d1102a9b54215351f1ef308564f17a1d3535359a0186bbade5910da3b4dbf13"
+    },
+    {
+      "source_split": "train",
+      "title": "saves ; sv %",
+      "sha256": "57ce607b6d48df85db988d0762130c07b8154aab94cc787991dd9f0c8f27ea1e"
+    },
+    {
+      "source_split": "train",
+      "title": "zyklon b",
+      "sha256": "929d41a6e2f3aeca3a6863dfd9277534ba24874df43df3117761b5d8c72187e5"
+    },
+    {
+      "source_split": "train",
+      "title": "black american sign language",
+      "sha256": "ff9d61e8131eb61bc02c764acb8a9d41052f8e5c457bb70fb0c894353d03249e"
+    },
+    {
+      "source_split": "train",
+      "title": "nuckelavee",
+      "sha256": "30c57a7b366f9d818c8ea47033e23479ac99ff7c9640395279c269812feb87ec"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "51d41d205ff67f5c75a16c3b8f6a66bf31b01b1741ce50281b3a9645229a6be9"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "6eaaa1cf7fb3ade61487b3fd8d320202ebdc0d9df7b30c1469c5de89973297e4"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "53e8486ee9c59b06e839dbed5a10c1ab452b2a57169a15c1a4a24c80174e38ca"
+    },
+    {
+      "source_split": "train",
+      "title": "marceline the vampire queen",
+      "sha256": "ce1b8b010d7002e258d77bbe7eaa5b0ebe15ccdfbc9f045963e41c226418a357"
+    },
+    {
+      "source_split": "train",
+      "title": "antibody",
+      "sha256": "c24916d3bbecb54a107f9c3a158be44cdc47fd77a693756e5eb7d5336e65a1de"
+    },
+    {
+      "source_split": "train",
+      "title": "f ( 1 )",
+      "sha256": "59d1307147b3afcb9631faf92b6709a74be2ecbf5930a3d6a1910da9e6afa4c6"
+    },
+    {
+      "source_split": "train",
+      "title": "adrian s. fisher",
+      "sha256": "1fa47578a5ff953a4e635510438bb06de9a8f429f29f2ae0cb3945abbc5200fe"
+    },
+    {
+      "source_split": "train",
+      "title": "capon lake whipple truss bridge",
+      "sha256": "b0428dd67344d6948d0a90717489b80f6a30ca13639e3d4e04e6f89bab6576c7"
+    },
+    {
+      "source_split": "train",
+      "title": "hemmema",
+      "sha256": "a911091bd2755230f10d9b7ce47f1fa353e0df0a472216d6bbb4ff248681c153"
+    },
+    {
+      "source_split": "train",
+      "title": "richard d 'oyly carte",
+      "sha256": "22b3f0d20040580e0b203ecf72ad9ede0efa0e2244cf154e164502c80603161f"
+    },
+    {
+      "source_split": "train",
+      "title": "perovskia atriplicifolia",
+      "sha256": "8755a71c4215b3ef779629fc21eff9818443404ebf82107e8b5f06baa4f8cbe3"
+    },
+    {
+      "source_split": "train",
+      "title": "boosey & hawkes",
+      "sha256": "0101b33ee36467b9550d0c7253217d910593bbf165a7595479cf4feb4b4ea5c9"
+    },
+    {
+      "source_split": "train",
+      "title": "multilateral investment guarantee agency",
+      "sha256": "b5b22e5ecc13e503a373fe75c60551386c46c8892f2952719563733bcdf97b97"
+    },
+    {
+      "source_split": "train",
+      "title": "hurricane kate ( 1985 )",
+      "sha256": "12d536b12ab325caf7891566df766ac6bae112394db8c62f6ef1787b2a1cce31"
+    },
+    {
+      "source_split": "train",
+      "title": "56 , fn",
+      "sha256": "85267da2f10f4c2ca1a561607ff4d73853647cbf147d1807515ce37b8c548db8"
+    },
+    {
+      "source_split": "train",
+      "title": "michael walker , baron walker of aldringham",
+      "sha256": "cb65603410c314659062624744215137b02c1bb9816b1856069d914f70930389"
+    },
+    {
+      "source_split": "train",
+      "title": "played , w",
+      "sha256": "173c9c8fc0a81196cd1064e9c6b75d313e7935109eb8b25c5184946a60110a7e"
+    },
+    {
+      "source_split": "train",
+      "title": "played , w",
+      "sha256": "173c9c8fc0a81196cd1064e9c6b75d313e7935109eb8b25c5184946a60110a7e"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , nr",
+      "sha256": "30d2db987e492ca9cd632361d3edee03786a0204d56e1a2df2248ccf6dcee369"
+    },
+    {
+      "source_split": "train",
+      "title": "points , nrr",
+      "sha256": "d362a6864138e3565b0b5c05483820460a25151db0fa852532080923e78d6abe"
+    },
+    {
+      "source_split": "train",
+      "title": "going , going , gone ( grey 's anatomy )",
+      "sha256": "f0b5c5f192f2b39d3713d0100c81f9a4ebcfb8be5421fb0be05222a2bd314a62"
+    },
+    {
+      "source_split": "train",
+      "title": "calakmul",
+      "sha256": "bce2097763cce068054043e60e450fd96e27c584497a2054ea58feb10fa922f6"
+    },
+    {
+      "source_split": "train",
+      "title": "giant mouse lemur",
+      "sha256": "546b5dd43e5eb8c6cb1a20938425f44a3492e13453042690efcc5362c5152981"
+    },
+    {
+      "source_split": "train",
+      "title": "lady gaga presents the monster ball tour : at madison square garden",
+      "sha256": "9bf3502885f67b0c82322337731e4a984a35d3c7cd5a5dd0fdb56e4323ecfe1e"
+    },
+    {
+      "source_split": "train",
+      "title": "amino acid",
+      "sha256": "7b2219e9ff8103cfd743de2103ad66a602083d072773b2fe6848dda63a51fcec"
+    },
+    {
+      "source_split": "train",
+      "title": "\u00bd ( pka1 + pka2 ) . the individual amino acids all have slightly different pka values , so have different isoelectric points . for amino acids with charged side @-@ chains , the pka of the side @-@ chain is involved . thus for asp , glu with negative side @-@ chains , pi",
+      "sha256": "dc03c8a720ef3d83255144385a5c49139fe678d967eae9b581b376a0e1ea670a"
+    },
+    {
+      "source_split": "train",
+      "title": "8 @.@ 14 , so pi should be calculated as for asp and glu , even though the side @-@ chain is not significantly charged at neutral ph . for his , lys , and arg with positive side @-@ chains , pi",
+      "sha256": "be3cb451ba06085038cc79826f60b55ca28846e84a18765954475a6eb5d31e2a"
+    },
+    {
+      "source_split": "train",
+      "title": "international development association",
+      "sha256": "177b3cb2943dbc543485a3c7eefd81b8079960c3a636963d28b497322eccd5fd"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "247c238b3c2071c7690ec2203293c59f2f60d7bbeb708858f3b16919f28a44d3"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "71461d75bd533b81b117e66e97747f9981ee45280496da6f5674fe683417eb39"
+    },
+    {
+      "source_split": "train",
+      "title": "overtime losses , pts",
+      "sha256": "1e37598750ed3e20ed2077016f8b5a04017cedc5ea26d0dd5457a34a31fa1c5c"
+    },
+    {
+      "source_split": "train",
+      "title": "goals for , ga",
+      "sha256": "328ba261e480fac5bd36a4be9121e6319e8454318e7f2e7616d4f8ec3fb2a365"
+    },
+    {
+      "source_split": "train",
+      "title": "position ; gp",
+      "sha256": "0eb2bbe1a06c28449eab91eed8c02f84643eb8b674b893f9ee8c7d8c1090bdb6"
+    },
+    {
+      "source_split": "train",
+      "title": "goals ; a",
+      "sha256": "e3ca55219d32613f1aedd4fd9a616595db14ebd2888c75472c5a9780043b72eb"
+    },
+    {
+      "source_split": "train",
+      "title": "points ; p / g",
+      "sha256": "8a9474e8a017d05602a93c4be32e2fc23896826d8bf699cf8fbc49dc1f51d8e3"
+    },
+    {
+      "source_split": "train",
+      "title": "battle of schliengen",
+      "sha256": "3e867010173d21a6a3d1f56ad4ae7e8e4f39730e846125ccca39240571c8d565"
+    },
+    {
+      "source_split": "train",
+      "title": "battlefield germany",
+      "sha256": "ee3b6b210327e3c35d5d30d931311f023b54534350098237dd4664eca8a3c98c"
+    },
+    {
+      "source_split": "train",
+      "title": "old pine church",
+      "sha256": "51ed419b33cabff3014bed430636ac0e67fea6583d2ad9cff1bfbf5ec8b11faf"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "552cfd20325f707ce5fa9b32e58e3bb49952d6553be864f553b97e36a84cf339"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "eea7b5b4611a77535759e1e4bc3b9ec633f245402e8b5fffa426672176fea82f"
+    },
+    {
+      "source_split": "train",
+      "title": "points , gf",
+      "sha256": "9b7ed635eadc1a9b7699fabbcffbd0458f309c38bb53810db6fcc085f2ddf3a3"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "f8ebaf6d3e094a6a00f6c4de3d272e330a2935ed9881028f78d39c0ce446758e"
+    },
+    {
+      "source_split": "train",
+      "title": "love , inc . ( tv series )",
+      "sha256": "0057aa3a16fe000a1e90d20749bd542290b566c94e0b65b3cb623ecc76c88f0b"
+    },
+    {
+      "source_split": "train",
+      "title": "ode to psyche",
+      "sha256": "2a5920702c15a30cb3d9fb401a6d140de7e6a3650ed671226fedd22cb4d12d5f"
+    },
+    {
+      "source_split": "train",
+      "title": "isabella beeton",
+      "sha256": "43a37847304b6bc88170e598058988f0795be871c28f546a4e78a6756b69df2d"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "ef5763bbf36c77959163bc2efa3f1f3f0664cdf2376bce8ca077ba46ffa5ccd5"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "faa46c514e5864ad306f7ae0f0997efef6cb37491982f0eeef0c26faab4a7ce8"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "d65543c48bc81aeafe5ebdb6ced1fbfa8e4e0359a0e26005242728259418b015"
+    },
+    {
+      "source_split": "train",
+      "title": "goals against ; gd",
+      "sha256": "60deba1a3037ce0151a895933fb841efec62c37a959cf9ff2a416c40f716e193"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "1ca6eb442f8fae5faaa61108f584619f631cc0d2fc736b3226c4f070f49fa33b"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "0a8aacfef01398968dacf4a6f97494fc9c35c3e72d8419e1049958a793c7221d"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "a842a3f18fdc63b440535b8b784898b81636bd70a18ec78a91aaf359301a9b21"
+    },
+    {
+      "source_split": "train",
+      "title": "manchester united win ; yellow",
+      "sha256": "cd2b2e524900a76069d029083855019a7e914f2d5b30ada532d393e47bd575a9"
+    },
+    {
+      "source_split": "train",
+      "title": "don 't stop ' til you get enough",
+      "sha256": "08489a0b687fe20d90b2440fb5b2bd5edf09a40321f293a3d0ff650553bd127d"
+    },
+    {
+      "source_split": "train",
+      "title": "patrick star",
+      "sha256": "6b55a4816d41c489471ce07322e67417d9d6de6be9c89ac81277a626e88be562"
+    },
+    {
+      "source_split": "train",
+      "title": "clinton engineer works",
+      "sha256": "0b1dc9d3253ed04260a127f630daacd35955689985bebef75296ab418c39903d"
+    },
+    {
+      "source_split": "train",
+      "title": "gilbert and sullivan",
+      "sha256": "2c718cabfefcc6a52b2ed15746ad353353b8a3bf38e026f5e2c8d49e512d92c2"
+    },
+    {
+      "source_split": "train",
+      "title": "gary cooper",
+      "sha256": "b2dd67612f11a34af0b386091b3ebf66bcf496fed353816875cc7143ceb83b35"
+    },
+    {
+      "source_split": "train",
+      "title": "sci @-@ fi dine @-@ in theater restaurant",
+      "sha256": "a3e1625516f2de09532b827502d257827ee92f694f26c068d15241a1e857650f"
+    },
+    {
+      "source_split": "train",
+      "title": "sms prinz adalbert ( 1901 )",
+      "sha256": "e1a692c88e083c09225bf9ae0a831ff129169b81477c61d0c4efbc51776037ec"
+    },
+    {
+      "source_split": "train",
+      "title": "requiem for a species",
+      "sha256": "bc48f025ee79ed30a5b68be2a3c2ac742f9c9b831d333c6523737c9d19f3aaa0"
+    },
+    {
+      "source_split": "train",
+      "title": "fanny bullock workman",
+      "sha256": "a4ef968b028daa0d93600554c3a3ecf7f2cd06a993f62d04a1223cab869a74d5"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "552cfd20325f707ce5fa9b32e58e3bb49952d6553be864f553b97e36a84cf339"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "eea7b5b4611a77535759e1e4bc3b9ec633f245402e8b5fffa426672176fea82f"
+    },
+    {
+      "source_split": "train",
+      "title": "points , gf",
+      "sha256": "b00164e51259d5417418d27937840cc543c71daceba58ec3fdbdc66d333edd9b"
+    },
+    {
+      "source_split": "train",
+      "title": "sms dresden ( 1907 )",
+      "sha256": "cc67945698c40ef9e112c9062a38d3a932fc76476cb872a7b3fe1444b323976b"
+    },
+    {
+      "source_split": "train",
+      "title": "moonraker ( novel )",
+      "sha256": "d0bfcf89c39e5b3c1c0347cf9095c4c7c94a2b28977bb0bab05e3b8b7fc40726"
+    },
+    {
+      "source_split": "train",
+      "title": "white house fbi files controversy",
+      "sha256": "e7f004be92f06722304329436bf188ad2e7e68823725260938cc8c1bccacbadc"
+    },
+    {
+      "source_split": "train",
+      "title": "starcraft",
+      "sha256": "977ee9a8bb6d7c4a232926b8009c339d0750fd65a7df6db45d20951c23fc5173"
+    },
+    {
+      "source_split": "train",
+      "title": "reg pollard ( general )",
+      "sha256": "4655e551ffdfde3bb8f326584a645d537aa6a1e7847a2b6c0ab87cf9ce728d7d"
+    },
+    {
+      "source_split": "train",
+      "title": "a and \u03c6",
+      "sha256": "e2806f594c5969feb76d665d4e61ce844da10dd73ce4e31f5cfcbb57aef8d580"
+    },
+    {
+      "source_split": "train",
+      "title": "russian gay propaganda law",
+      "sha256": "38071a575026b29e4493b23cbc8b8653a9e6f6f7f13aab5e89849241392e4825"
+    },
+    {
+      "source_split": "train",
+      "title": "all things",
+      "sha256": "fe7ff430576c82b7e14f2e8bd8cc8d9d2ddec6cb1f92b6781a08142c541e2349"
+    },
+    {
+      "source_split": "train",
+      "title": "spike spiegel",
+      "sha256": "bee129210c45c2c4cbd33e5f0d1cdb4bcea9eda664d9eebfeebfb91e27e2721a"
+    },
+    {
+      "source_split": "train",
+      "title": "u.s. route 25 in michigan",
+      "sha256": "141f584b4989d703e53c64c36686b6c367843040814fe1ad17eec3ec6c2c2be1"
+    },
+    {
+      "source_split": "train",
+      "title": "stephen i of hungary",
+      "sha256": "15cba79e12358d7004ac0b7b21b33367a16b7350d65f7aa66f5544b4cbce8366"
+    },
+    {
+      "source_split": "train",
+      "title": "ro laren",
+      "sha256": "b9bc31168ed8c22c731c63b3ea930afb14184dca5721c0af856eb1d3e9ec8b9c"
+    },
+    {
+      "source_split": "train",
+      "title": "serpin",
+      "sha256": "707b955eb315c76784c4e123296ee0cf678a9087a42377a893b5d0a1d3a956f2"
+    },
+    {
+      "source_split": "train",
+      "title": "the silence ( song )",
+      "sha256": "c8bb08acd5605c3dd8254ca180fe40228e27067e36090cc0a69cc76160535324"
+    },
+    {
+      "source_split": "train",
+      "title": "house of plantagenet",
+      "sha256": "1604efc25309bc811b34a1c0cacc95c1c15dd15e102ed67f78a96534ae5cf1e0"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "6eaaa1cf7fb3ade61487b3fd8d320202ebdc0d9df7b30c1469c5de89973297e4"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "d405be5c753645a4f5908e24a0fb6d89af222184fcf9d5464eddcddaf984a670"
+    },
+    {
+      "source_split": "train",
+      "title": "red rail",
+      "sha256": "0190b06f7063f9ceb55df7302459286822950a01312115842c05a84b5e5673a0"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; ab",
+      "sha256": "fc0046e618c7c55c2cce15da5c71ff5ede02a6a017cade4e527ef05f2e2d1170"
+    },
+    {
+      "source_split": "train",
+      "title": "runs scored ; h",
+      "sha256": "2ab4f4ba5371d829685a451e467fc602ee49afec293b5ab1280fb10c25a6bf76"
+    },
+    {
+      "source_split": "train",
+      "title": "doubles ; 3b",
+      "sha256": "a19d76034ac271b353f018350b22e3ae3d263fd7c8575eaa1207677cbb83e265"
+    },
+    {
+      "source_split": "train",
+      "title": "home runs ; rbi",
+      "sha256": "32e9019b923422692c08f125b382d232615ba8de66b79ffa101ac441793ee703"
+    },
+    {
+      "source_split": "train",
+      "title": "batting average ; sb",
+      "sha256": "287d9d7329fee2323504b9031f43146cb766dca739b483b1e9c54ec8ace6f16f"
+    },
+    {
+      "source_split": "train",
+      "title": "wins ; l",
+      "sha256": "e935fca098786894d7085d87069ab52d1b1898ca29e4239448a1f99e39dce02e"
+    },
+    {
+      "source_split": "train",
+      "title": "earned run average ; g",
+      "sha256": "2808a049d526bb057202e5bcf1fce27fe522a92ce16d7d76f40ba60040ce5fa4"
+    },
+    {
+      "source_split": "train",
+      "title": "games started ; sv",
+      "sha256": "7f8758a7d7c5b62e2a7123f313bae4a5378c525cf6f45cddbb04acec83895f60"
+    },
+    {
+      "source_split": "train",
+      "title": "innings pitched ; r",
+      "sha256": "9c3b5b4038c626b18fd3bd3abadf4d15a5e9a53d79c7fa0bb34f2fed5674af78"
+    },
+    {
+      "source_split": "train",
+      "title": "earned runs allowed ; bb",
+      "sha256": "d6f8030854a0cd8eb3fb95282d1a5da66d862e674cc2a197cf0628dfe7c858fa"
+    },
+    {
+      "source_split": "train",
+      "title": "sisters at heart",
+      "sha256": "1563d0b9aa6ffa7f4dffd25faf9c95d0079f46409f70abcb5e12966760f06da0"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "6eaaa1cf7fb3ade61487b3fd8d320202ebdc0d9df7b30c1469c5de89973297e4"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "ce434863cb57e46f56c3240940d72be22aef3c4d977b67fac4baedd5a404e370"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "b1e5239fa2242c7dd4ca88ef53bea43fc9e25c5b2f2fde48fc993b1bdc7d2620"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "0bc22025da1b1bbca553bfd17d7912df077f580cc74da96fe3799e7c2a85671c"
+    },
+    {
+      "source_split": "train",
+      "title": "| 1 \u2212 1 / 2 |",
+      "sha256": "9ba2cd190560c58cebd95ff1cc8d6dcc01ae1e37496274ee427ad96a44cb515d"
+    },
+    {
+      "source_split": "train",
+      "title": "| 2 \u2212 3 / 2 |",
+      "sha256": "03cb71c267cd92133f3f6e4e75e70cbb0ada1a50d2a8f36ba58ddc259f9e7454"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "552cfd20325f707ce5fa9b32e58e3bb49952d6553be864f553b97e36a84cf339"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "eea7b5b4611a77535759e1e4bc3b9ec633f245402e8b5fffa426672176fea82f"
+    },
+    {
+      "source_split": "train",
+      "title": "points , gf",
+      "sha256": "d560e9b9bfb0df935ea293ce19e15b86fb173e251e4f41989df22b6fa3ea9bce"
+    },
+    {
+      "source_split": "train",
+      "title": "position ; gp",
+      "sha256": "0795e1e9185730ee8ff9b67d5d8fcf35b585ca1c1ee8c5e1a74b753f3cafd483"
+    },
+    {
+      "source_split": "train",
+      "title": "goals ; a",
+      "sha256": "e3ca55219d32613f1aedd4fd9a616595db14ebd2888c75472c5a9780043b72eb"
+    },
+    {
+      "source_split": "train",
+      "title": "points ; pim",
+      "sha256": "bd6aa9067a1ccf57b60fc11f5bc71e6537dcdfe8e95df329abf3937b022534ab"
+    },
+    {
+      "source_split": "train",
+      "title": "overtime losses ; ga",
+      "sha256": "e6a610375384a494e7b09d3c141430322c050a3f2972cadc0a5077c94de0229c"
+    },
+    {
+      "source_split": "train",
+      "title": "too much too soon ( album )",
+      "sha256": "9fc1cfb103f78986dae8a2df5184be5aa60e5c72061c2d163f9f31451c26fec7"
+    },
+    {
+      "source_split": "train",
+      "title": "russian battleship pobeda",
+      "sha256": "3090d9118a9aedcdb9a067db0aad000b997dd3514de645dd99a0752794e11f19"
+    },
+    {
+      "source_split": "train",
+      "title": "diamonds are forever ( novel )",
+      "sha256": "292f8293ca8814186d6a1d9b138636f922e6c9d8a3b5fb9ce786fadfed5f7378"
+    },
+    {
+      "source_split": "train",
+      "title": "russian battleship potemkin",
+      "sha256": "362b451f8bf2c1986524253a810ef36fb98ee733d2ef708c03baac57473f4874"
+    },
+    {
+      "source_split": "train",
+      "title": "jack coggins",
+      "sha256": "20d25f7eb60ea8e79002746be70c38c5bca90f37deb913ad2ec1beda76fb3e9c"
+    },
+    {
+      "source_split": "train",
+      "title": "yugoslav submarine neboj\u0161a",
+      "sha256": "5e8b3c45d75f0b541983f351a93f6a324aa514bd369263177cadb76b7939389d"
+    },
+    {
+      "source_split": "train",
+      "title": "ictus , a metrically strong syllabic position . \u00d7",
+      "sha256": "1ffcebab806ef2dfb79348b1d2e75e25166d5df72b6b38f72814408d59c8f75f"
+    },
+    {
+      "source_split": "train",
+      "title": "apollo program",
+      "sha256": "d1123ad1520d5b6369565e49ec782f7717d73d83bd15fb07bdab494add140e04"
+    },
+    {
+      "source_split": "train",
+      "title": "hebron church ( intermont , west virginia )",
+      "sha256": "3751ceaa639fe611dd564091059acf74ebf05a6c950863c1ad2b2cb2abdababf"
+    },
+    {
+      "source_split": "train",
+      "title": "delphine lalaurie",
+      "sha256": "190ed826bf1d4dce493cf26cb40411d5c92e48f7238d03fa3018bf8307f9d1e4"
+    },
+    {
+      "source_split": "train",
+      "title": "akane tsunemori",
+      "sha256": "8f2c28125b76151c4a6d424eeda15b3dba9df78c7c9b0fd328d280feedc3ba51"
+    },
+    {
+      "source_split": "train",
+      "title": "elmo tanner",
+      "sha256": "095fcb862eff39d41c531324edfe71f676e7c80173e54d93b85073df42a267d3"
+    },
+    {
+      "source_split": "train",
+      "title": "battles of lexington and concord",
+      "sha256": "57eecf216ab457ea11e175c781757c2e59e869195e725c2b4ac6339cdae46b30"
+    },
+    {
+      "source_split": "train",
+      "title": "black hole",
+      "sha256": "8afe8db228d73ccc4cb81f180cacced16e16ed24d2440c57db5a5568dcecfb10"
+    },
+    {
+      "source_split": "train",
+      "title": "forestry in the united kingdom",
+      "sha256": "e8c2523728d4796eb7dd946027dc1cee05cb44b668f52f6f0ef97e0cae2b2408"
+    },
+    {
+      "source_split": "train",
+      "title": "lawrence wetherby",
+      "sha256": "d215505417a7eec3320c1f70539a0c37486859e2500ea0aea43d461049b28b0b"
+    },
+    {
+      "source_split": "train",
+      "title": "andrew sledd",
+      "sha256": "0c65f36ca59bee3274d1465e6c27b073261d35f53d889c42d061d1c4fea2401e"
+    },
+    {
+      "source_split": "train",
+      "title": "john van antwerp macmurray",
+      "sha256": "b1c06509fd4eb2b236edf33a8f8c5c698bb98f57e38f20f2fc102d87fb17093b"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "6eaaa1cf7fb3ade61487b3fd8d320202ebdc0d9df7b30c1469c5de89973297e4"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "70d74175d393ab5a529b0683ad1e0a7a2ec8d664a8ce51654abbe5a409d251b8"
+    },
+    {
+      "source_split": "train",
+      "title": "u.s. route 16 in michigan",
+      "sha256": "bb0ac9ffc5e5a9a17c2c04b982d7b2f11fcf4deb0d15523567c6289e1d034902"
+    },
+    {
+      "source_split": "train",
+      "title": "william sterling parsons",
+      "sha256": "7cc11741aea7b4c4eeffb536420a32f68a100b951c53149afbae675ae9d8df85"
+    },
+    {
+      "source_split": "train",
+      "title": "capon chapel",
+      "sha256": "3bc6ddb43656f05bcf4424bc1fd9c62bf130be5e749d86d23532184e3721a5c0"
+    },
+    {
+      "source_split": "train",
+      "title": "pe\u0107anac chetniks",
+      "sha256": "b81518e3818116335824677405a6d26355e126acb7f6959b8082d7286485b1e9"
+    },
+    {
+      "source_split": "train",
+      "title": "from russia , with love ( novel )",
+      "sha256": "55601bd4f04066814a7f35593090fb45d642c8aca13d276dc1f302d34cdc63bb"
+    },
+    {
+      "source_split": "train",
+      "title": "british royal navy ,",
+      "sha256": "827d6994d9f08e0bcc25acb771795442530ef92a4146927f4ee247cf6b497e28"
+    },
+    {
+      "source_split": "train",
+      "title": "battle of constantinople ( 922 )",
+      "sha256": "e6ce12cf8d50b4a050ce0e5aa5f672cf008eb75fda6af4b30ccef4c27904ede4"
+    },
+    {
+      "source_split": "train",
+      "title": "sieges of taunton",
+      "sha256": "a64d7730b44925091a3528a5d44552f58ac403d73410da7ae415ce0e806a567d"
+    },
+    {
+      "source_split": "train",
+      "title": "theodore komnenos doukas",
+      "sha256": "af8c7179a5b43d563b4695964a5f1fc7d7f5f7633daece85c39d51e8b8bc7c30"
+    },
+    {
+      "source_split": "train",
+      "title": "1980 eureka earthquake",
+      "sha256": "6dfccd814a2eb2c06929c27224494207f86eca70032b5f3fb2373332144c0686"
+    },
+    {
+      "source_split": "train",
+      "title": "american arts commemorative series medallions",
+      "sha256": "1d60c30e9a0714bc89e4a88223f95873ab25bae5c147ff49bc624f79812a7ca4"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "552cfd20325f707ce5fa9b32e58e3bb49952d6553be864f553b97e36a84cf339"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "71461d75bd533b81b117e66e97747f9981ee45280496da6f5674fe683417eb39"
+    },
+    {
+      "source_split": "train",
+      "title": "overtime losses , pts",
+      "sha256": "1e37598750ed3e20ed2077016f8b5a04017cedc5ea26d0dd5457a34a31fa1c5c"
+    },
+    {
+      "source_split": "train",
+      "title": "goals for , ga",
+      "sha256": "f143430e9a082e9fb184d5e654944ff0942a052246d1c150f19a85b41ed42cb8"
+    },
+    {
+      "source_split": "train",
+      "title": "elliott fitch shepard",
+      "sha256": "6ab7bcd48f5c1683a6e887bd0a0a2d0282c793c66d1607890de95e8cf122b4b7"
+    },
+    {
+      "source_split": "train",
+      "title": "shapley \u2013 folkman lemma",
+      "sha256": "385965afb8069b013ddf76d4bfae9df8ae46fe68464b72e579d60f232a177777"
+    },
+    {
+      "source_split": "train",
+      "title": "{ 0 + 0 , 0 + 1 , 1 + 0 , 1 + 1 }",
+      "sha256": "52a730b70ba5106285889dc2c543cfbce676991e880758197f9d2c906e773b56"
+    },
+    {
+      "source_split": "train",
+      "title": "| 1 \u2212 1 / 2 |",
+      "sha256": "9ba2cd190560c58cebd95ff1cc8d6dcc01ae1e37496274ee427ad96a44cb515d"
+    },
+    {
+      "source_split": "train",
+      "title": "| 2 \u2212 3 / 2 |",
+      "sha256": "a2f2b29531918302e2cf24fcc38b3e48f8fa67db3880a40faf8623f59c46ef27"
+    },
+    {
+      "source_split": "train",
+      "title": "| 1 \u2212 1 / 2 |",
+      "sha256": "9ba2cd190560c58cebd95ff1cc8d6dcc01ae1e37496274ee427ad96a44cb515d"
+    },
+    {
+      "source_split": "train",
+      "title": "| 2 \u2212 3 / 2 |",
+      "sha256": "03cb71c267cd92133f3f6e4e75e70cbb0ada1a50d2a8f36ba58ddc259f9e7454"
+    },
+    {
+      "source_split": "train",
+      "title": "x2 is convex , as is the absolute value function g ( x )",
+      "sha256": "b9ba80c47d40300ffecfb3fd7ea1560d16f74f57cc3adc51aa5949573f4f5edc"
+    },
+    {
+      "source_split": "train",
+      "title": "f ( ( x1 , ... , xn ) )",
+      "sha256": "9385de2b22ed9fbfda3da64f001ca1b90bd7dfe8c7e6c7ed06e53f2fec983d88"
+    },
+    {
+      "source_split": "train",
+      "title": "douglas macarthur 's escape from the philippines",
+      "sha256": "17df59d15c50d4058c3a84775a8a83c310fd088832b38140ce2f521c0bad9f75"
+    },
+    {
+      "source_split": "train",
+      "title": "dr. no ( novel )",
+      "sha256": "8a12d305c91009f946a0ea5b73b9652f268f40c3cad8f461fef606588ed2eabc"
+    },
+    {
+      "source_split": "train",
+      "title": "key ( company )",
+      "sha256": "ce6017522963b4a4e443daf72c3b2ab696e325271d4389fda86dba02c9e4ff17"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "eb95d49e798799212539f03456d1dea35c88c93f5429ec532ebb4b77e64781f2"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "8d7787ce9f917a0701d2bfd7bb4f7fd5daa3d96f386616da7c6dd32d2ecc1926"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "f96d12623406e59cb565549cdae53ad0ad666200edbf0f389a5a7cbf472f1bf8"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "0aa560d2b430867ed42adc98da8d9bc1304e025fd073647837a380fa3a30aad2"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "5af917da96a821db47122789c2d077935bfb61e6dbc084d17fa1ddfce627fd22"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "971dcaa61240fea6b7044fc40780a0de6795df546abccdaa507d2a9f65180f86"
+    },
+    {
+      "source_split": "train",
+      "title": "no. 90 wing raaf",
+      "sha256": "43893b114f6d5e6770b475a692789825e142e0e27b3756cbcf29edc77dbd72b8"
+    },
+    {
+      "source_split": "train",
+      "title": "clara ng",
+      "sha256": "4c01303ad85e39a2e8472960f5a441cb6fb472f8af1ecd5c1586c14049fccdda"
+    },
+    {
+      "source_split": "train",
+      "title": "harry glicken",
+      "sha256": "6dd6bc4cc575d2eaf7c505d5ca567e81ae67f48692b977f475a5f42e374a53ec"
+    },
+    {
+      "source_split": "train",
+      "title": "last gasp ( inside no. 9 )",
+      "sha256": "e319831b43bfd68be67eda1d0ee3b7d1169c795b60dff5cc39b61408d9a163cf"
+    },
+    {
+      "source_split": "train",
+      "title": "sustainability",
+      "sha256": "f140225dfc1653bd480c207764f5d1924f8bb9f3637fe238a3e9f960226d6ea2"
+    },
+    {
+      "source_split": "train",
+      "title": "population , a",
+      "sha256": "12ff925de6a8f887dbb179904c910f0fde51027bd8c8eafa558168449206a985"
+    },
+    {
+      "source_split": "train",
+      "title": "international bank for reconstruction and development",
+      "sha256": "529d301feec8fd068c606b74d38828478fcbbcaf13f4bb58dcd86991ec48f4e9"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "6eaaa1cf7fb3ade61487b3fd8d320202ebdc0d9df7b30c1469c5de89973297e4"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "1a7f50729201528ac265cc35b5fc1d659d3c7f8814bb5f6ac272cf748114911d"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "552cfd20325f707ce5fa9b32e58e3bb49952d6553be864f553b97e36a84cf339"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "71461d75bd533b81b117e66e97747f9981ee45280496da6f5674fe683417eb39"
+    },
+    {
+      "source_split": "train",
+      "title": "overtime losses , pts",
+      "sha256": "a8c325a705124fe8bcec5c7f40007df8c4c13405fa9f1f3f45ed11962230512f"
+    },
+    {
+      "source_split": "train",
+      "title": "goals for , ga",
+      "sha256": "ab4c185e369b5f7968723924e8a9a4f3929da6ff1d36e387cf5d30b8e807f05f"
+    },
+    {
+      "source_split": "train",
+      "title": "position ; gp",
+      "sha256": "0eb2bbe1a06c28449eab91eed8c02f84643eb8b674b893f9ee8c7d8c1090bdb6"
+    },
+    {
+      "source_split": "train",
+      "title": "goals ; a",
+      "sha256": "e3ca55219d32613f1aedd4fd9a616595db14ebd2888c75472c5a9780043b72eb"
+    },
+    {
+      "source_split": "train",
+      "title": "points ; p / g",
+      "sha256": "b354c4af6f21a8520b157a6af2cde16ccf266470bba80269b2d8a3de4b7db21e"
+    },
+    {
+      "source_split": "train",
+      "title": "lord howe island",
+      "sha256": "01a622a639866c2871433f58000c29746f85d17aabd746859800f1a168a3b5c6"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "6eaaa1cf7fb3ade61487b3fd8d320202ebdc0d9df7b30c1469c5de89973297e4"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "fa4483d44dac73f98f4d64b2f10d35af020f01aa4ca9af6a38f4ec9662b1883e"
+    },
+    {
+      "source_split": "train",
+      "title": "history of liverpool f.c. ( 1892 \u2013 1959 )",
+      "sha256": "cb6e8c20eb641e7ffe6e011ae31f6db15992a314fc87c26090387ef17f9995c1"
+    },
+    {
+      "source_split": "train",
+      "title": "liquid crystal",
+      "sha256": "8f1135d6142f408ecb7681b9431c6100215b8ff684a627faea92e099eb4013b0"
+    },
+    {
+      "source_split": "train",
+      "title": "piedmont park",
+      "sha256": "b1cfbacabe21d4caffc90cb6878067abf252a66eb8b3468c35dba45f9aeacb7d"
+    },
+    {
+      "source_split": "train",
+      "title": "stanley price weir",
+      "sha256": "9caa55c098f83a3387cfa6a89c6841f038377d6d9d97416d00795301ecb0dd6b"
+    },
+    {
+      "source_split": "train",
+      "title": "history of hip @-@ hop dance",
+      "sha256": "46a7bd11558082153f38549f8f7df7c6be0ea0cdadad8583513842ab188641fa"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; ab",
+      "sha256": "fc0046e618c7c55c2cce15da5c71ff5ede02a6a017cade4e527ef05f2e2d1170"
+    },
+    {
+      "source_split": "train",
+      "title": "doubles ; 3b",
+      "sha256": "a19d76034ac271b353f018350b22e3ae3d263fd7c8575eaa1207677cbb83e265"
+    },
+    {
+      "source_split": "train",
+      "title": "home runs ; rbi",
+      "sha256": "685f577871252b5053fecd59905f9371e45f63987b9cca0299742c0d33278c59"
+    },
+    {
+      "source_split": "train",
+      "title": "wins ; l",
+      "sha256": "e935fca098786894d7085d87069ab52d1b1898ca29e4239448a1f99e39dce02e"
+    },
+    {
+      "source_split": "train",
+      "title": "earned run average ; g",
+      "sha256": "2808a049d526bb057202e5bcf1fce27fe522a92ce16d7d76f40ba60040ce5fa4"
+    },
+    {
+      "source_split": "train",
+      "title": "games started ; sv",
+      "sha256": "7f8758a7d7c5b62e2a7123f313bae4a5378c525cf6f45cddbb04acec83895f60"
+    },
+    {
+      "source_split": "train",
+      "title": "innings pitched ; r",
+      "sha256": "9c3b5b4038c626b18fd3bd3abadf4d15a5e9a53d79c7fa0bb34f2fed5674af78"
+    },
+    {
+      "source_split": "train",
+      "title": "earned runs allowed ; bb",
+      "sha256": "b2eaa032c9e43ef3c6dc1929eb1913991cb07df5253f9b9ebf7427b8c3be26ec"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "552cfd20325f707ce5fa9b32e58e3bb49952d6553be864f553b97e36a84cf339"
+    },
+    {
+      "source_split": "train",
+      "title": "losses , t",
+      "sha256": "71461d75bd533b81b117e66e97747f9981ee45280496da6f5674fe683417eb39"
+    },
+    {
+      "source_split": "train",
+      "title": "overtime losses , pts",
+      "sha256": "1e37598750ed3e20ed2077016f8b5a04017cedc5ea26d0dd5457a34a31fa1c5c"
+    },
+    {
+      "source_split": "train",
+      "title": "goals for , ga",
+      "sha256": "996acf9159cf136091b4d202683571b75e97f80c678d282fa428021cc4dafe9b"
+    },
+    {
+      "source_split": "train",
+      "title": "position ; gp",
+      "sha256": "0eb2bbe1a06c28449eab91eed8c02f84643eb8b674b893f9ee8c7d8c1090bdb6"
+    },
+    {
+      "source_split": "train",
+      "title": "goals ; a",
+      "sha256": "e3ca55219d32613f1aedd4fd9a616595db14ebd2888c75472c5a9780043b72eb"
+    },
+    {
+      "source_split": "train",
+      "title": "points ; p / g",
+      "sha256": "f31dbaa84651218108adf09da89dd3256f57a0ff1b1f1bc0f4911f4261fd62c8"
+    },
+    {
+      "source_split": "train",
+      "title": "newton 's parakeet",
+      "sha256": "47ff642183aba8c9aed19f1a448769e3e3210e42da13ff97a0d374f5c82efe95"
+    },
+    {
+      "source_split": "train",
+      "title": "september morn",
+      "sha256": "86ecdda4faf739b9a74541bcd5b0cbb022e6a98562a3b8a69b17d6d2633e92cb"
+    },
+    {
+      "source_split": "train",
+      "title": "cerro maravilla murders",
+      "sha256": "f7df8b71bc5903b9eed4429f589020cde7bd99b013eb05c8af28fac72f3604e6"
+    },
+    {
+      "source_split": "train",
+      "title": "three @-@ cent silver",
+      "sha256": "e93511300204ce270089ba54e1ab40c864f15e6cc3e73cc06c971667952619a2"
+    },
+    {
+      "source_split": "train",
+      "title": "fluorine",
+      "sha256": "97660eb63f9bda09ffb42c9f260d3b957d886b74ea80103f86e2efe5e2e1b1b9"
+    },
+    {
+      "source_split": "train",
+      "title": "allah jang palsoe",
+      "sha256": "df4e2ca548d9dbdc6720ff5d64b38d5b6cdd831fe29562b4f1e05f383f4c4dfd"
+    },
+    {
+      "source_split": "train",
+      "title": "blackrock ( play )",
+      "sha256": "aac637ebe1c1cc56bb4a276e26a16f09d4bfc66784abe0d1756c4882df07158d"
+    },
+    {
+      "source_split": "train",
+      "title": "oh pray my wings are gonna fit me well",
+      "sha256": "c23dda3fe73530d679fed90760021b4c2315715dec7dd360e01a9bf27785863e"
+    },
+    {
+      "source_split": "train",
+      "title": "max weber",
+      "sha256": "9014af23b0a57ccc348defd6304c27cef6cf4866dfbe708cb212283c8451416e"
+    },
+    {
+      "source_split": "train",
+      "title": "jc 's girls",
+      "sha256": "10db9dbb73a212fa430b52054b0c7008a78632c1cb0d33971c6b82e33ec5c67c"
+    },
+    {
+      "source_split": "train",
+      "title": "hasan al @-@ kharrat",
+      "sha256": "d0597db03b7f257541443a2bde76885ab2e28b268921f09869a42301bbd9ed93"
+    },
+    {
+      "source_split": "train",
+      "title": "typhoon nabi",
+      "sha256": "82d8d039820645cef867cfa818ee30ebe93503660817f00deef921b6f8e7099a"
+    },
+    {
+      "source_split": "train",
+      "title": "o. g. s. crawford",
+      "sha256": "ed1096efbc499f96d5fca319f026c7246e66cf7861707e9a1c926573b0a6ea19"
+    },
+    {
+      "source_split": "train",
+      "title": "lillehammer olympiapark",
+      "sha256": "33213a3e612814568d6098132729b9b3e674fa64b001c596ddd737f94ff58123"
+    },
+    {
+      "source_split": "train",
+      "title": "ontario highway 403",
+      "sha256": "74cfab0f1f0bdfeb945bdb7b3e85fa3e0db1ece2c7361ead9565d9be2931d3a1"
+    },
+    {
+      "source_split": "train",
+      "title": "seal of dartmouth college",
+      "sha256": "9084827ac942c7561cfb881166031201a3401bd0d4ed26cadeb86489bcf8d456"
+    },
+    {
+      "source_split": "train",
+      "title": "david icke",
+      "sha256": "f4bf2ef794a06e49fc1af5e95062e1036d3f3eaeae735400a3606628720328f7"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; g",
+      "sha256": "3012d0e1fd107eda2a77c8ff1882e023566ce64a2f311713cbe1716f4943f4d8"
+    },
+    {
+      "source_split": "train",
+      "title": "assists ; pts",
+      "sha256": "c8e1c17d27ad1cc96b13936f05a5da150d6355e9e195bc6b18a45e9c25410508"
+    },
+    {
+      "source_split": "train",
+      "title": "plus / minus ; pim",
+      "sha256": "ad88e1e4b8e82acc51ae220175d6d0d3af3c0c7adb41ce18e4bfd2f937557406"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; toi",
+      "sha256": "8408806ffaac94bbed31b15aaf4868a810e36b2dc279f06c556e7a6407482316"
+    },
+    {
+      "source_split": "train",
+      "title": "wins ; l",
+      "sha256": "c84d15902e612642a5ae10ce192461c0bc67dda558cf1cbf040def20ce467323"
+    },
+    {
+      "source_split": "train",
+      "title": "goals ; a",
+      "sha256": "7b0a337445b6443090d5b7981d7f880dca954bed6700af053ab07bf76777a616"
+    },
+    {
+      "source_split": "train",
+      "title": "bootham crescent",
+      "sha256": "d12cfdc56a0e19bd905e22302feff437cf6c49be465c7a65e2d97cc57dc104eb"
+    },
+    {
+      "source_split": "train",
+      "title": "2003 sri lanka cyclone",
+      "sha256": "ad6ca8c620bd74b11a48f97737d6ed7b7f3a277ad2e4820fd976953d5d110295"
+    },
+    {
+      "source_split": "train",
+      "title": "ok\u0119cie airport incident",
+      "sha256": "c3d86ff310d536c45d6d31d3b6642d3e56dbbd3367348a8b2b994b9560f1bcbc"
+    },
+    {
+      "source_split": "train",
+      "title": "jesus nahm zu sich die zw\u00f6lfe , bwv 22",
+      "sha256": "60461a2a80d2d91727b652626e491bb15ea889ce1d74a837b4f7d556602b65c3"
+    },
+    {
+      "source_split": "train",
+      "title": "peresvet @-@ class battleship",
+      "sha256": "1729f4ea5245e3624ebcc65055d368ed2fd19d2b440d39facfdc6ee4ba32a93e"
+    },
+    {
+      "source_split": "train",
+      "title": "10th national congress of the communist party of vietnam",
+      "sha256": "d9864c452c32377dd95e1f868d3246614969bcb9e7899af8b905ae502c5c6f48"
+    },
+    {
+      "source_split": "train",
+      "title": "malvern water",
+      "sha256": "b477e75c599fd43cc0359b255aaa1224c5e1803508b177a3732ee529f73bebda"
+    },
+    {
+      "source_split": "train",
+      "title": "r. v. c. bodley",
+      "sha256": "d778ec4c0266e6626db48de07db6e356559930a8a7ba879f2f623107c863f424"
+    },
+    {
+      "source_split": "train",
+      "title": "rupert d 'oyly carte",
+      "sha256": "788f17106ff71d33fe55f6aa53c2661a6c2636a25c3d6d6865add926e0da3953"
+    },
+    {
+      "source_split": "train",
+      "title": "migration of the serbs",
+      "sha256": "df642045d2c3715608e89653d8bd5a09f3077efdceb11057d86d37baea55f6ef"
+    },
+    {
+      "source_split": "train",
+      "title": "r u professional",
+      "sha256": "c09bef4575053b6bc66373becd1cd126e178979300bd4f8b452cbd690335bdf7"
+    },
+    {
+      "source_split": "train",
+      "title": "medal race ; el",
+      "sha256": "dcf55d08c6c853b7ef1dfe3f6d555bd04c7619ee778048eecb425d4af237d9d8"
+    },
+    {
+      "source_split": "train",
+      "title": "boys don 't cry ( film )",
+      "sha256": "0186dd4165a87089f58c3fdf2fc872489d1b1d4469cc2dea242bdca7547f6e46"
+    },
+    {
+      "source_split": "train",
+      "title": "hms formidable ( 67 )",
+      "sha256": "a7343b3ec5a677daa9bda8308700c97165ee1b1028dacbc8758c3051c5df4dba"
+    },
+    {
+      "source_split": "train",
+      "title": "rna",
+      "sha256": "2627a4337e0aade7a6fb4d0e16b0214ec30915d86a2b64f92d049249a304f2c5"
+    },
+    {
+      "source_split": "train",
+      "title": "sms kaiser wilhelm der grosse",
+      "sha256": "33cba7aebed30b9b348de504feee9e685eba757c14212e2159409fc21f9c25df"
+    },
+    {
+      "source_split": "train",
+      "title": "alsos mission",
+      "sha256": "8db0cad8748992eab2adbff857408dbbe9a0a666abe8b62d88fb59ea08799f87"
+    },
+    {
+      "source_split": "train",
+      "title": "william hely",
+      "sha256": "f3ddc109efd3846087ef913cdb9677cf4b6c7f5ecd78d780ace5318434938fc2"
+    },
+    {
+      "source_split": "train",
+      "title": "margaret murray",
+      "sha256": "fa6d3cb9d241b0358fe0fc15e43211fe0a5810dc6f380802ac2b13ac1724e657"
+    },
+    {
+      "source_split": "train",
+      "title": "ode to a nightingale",
+      "sha256": "3804c75605ae2091a0a05bbdfe023e873b560f90efaa09aa7cda34edf4a8e11c"
+    },
+    {
+      "source_split": "train",
+      "title": "jacob van ruisdael",
+      "sha256": "c86af01dbfd4906c5cdc0c14e685035bc10a3124658af163ec8b38ee96522fc0"
+    },
+    {
+      "source_split": "train",
+      "title": "no. 285 squadron raaf",
+      "sha256": "029d2e073a048dacf5b83a3a51eb0cb2368d047233ff904d5248fc75a36f2dfc"
+    },
+    {
+      "source_split": "train",
+      "title": "vitamin",
+      "sha256": "6aa69d1340280b49477e57a237e80834925fa1abc76cd2ef27821e9191571693"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "3b383644079f7b2cadf96021aae7dd6e1f25b7bf38d5db1681ec7f3bcb2a3bd2"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "9f607f7b27dedbc2ccf9bdc05707c0396b827707f12baadbf4dacfeece915790"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "6eaaa1cf7fb3ade61487b3fd8d320202ebdc0d9df7b30c1469c5de89973297e4"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "16a91e781c4ddcba0eb62b954d9f64937ef21c7db5c25243ce7549b1ae83c58b"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "7e4b3041746ca6ad839274bb090c9e360800848a96d4c923acd601889849f5e1"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "d10fd0bb56f79ff1c97e1e43c6ea51969d64709315e9aec654e6719c4f223ecb"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "94b20486d3a40ce6b25cf61267a9f8d529022bfc8c69f3db284ce1e729ffcb42"
+    },
+    {
+      "source_split": "train",
+      "title": "arsenal win ; yellow",
+      "sha256": "9a72bfc9b2b0315c5dea35ccd5acd70a574f3e1e1c490b3f1a3fc4c063d67c21"
+    },
+    {
+      "source_split": "train",
+      "title": "on the pulse of morning",
+      "sha256": "981c8bff7c8f2c17a4051545ed59adc606ce95260325da0f04483161bc6497ea"
+    },
+    {
+      "source_split": "train",
+      "title": "lollipop ( param pam pam )",
+      "sha256": "bcd4050d7ba9f5c8bc23ddc686755c72b65853619f80063f02b8928fc4815d96"
+    },
+    {
+      "source_split": "train",
+      "title": "bristol",
+      "sha256": "bf572fd0d6860a678f940977bf1fbc3d2698de3d10217b6256fd629abb08a838"
+    },
+    {
+      "source_split": "train",
+      "title": "58 , fn",
+      "sha256": "98d65a0673518397e566f9fe7966893b9625f09a1f857a15b2f997316e0d4c80"
+    },
+    {
+      "source_split": "train",
+      "title": "stainforth and keadby canal",
+      "sha256": "5007fcc45173c03b7508bcfd1d86237e18cc82ae0b3c6fdb81d85551f0abe701"
+    },
+    {
+      "source_split": "train",
+      "title": "air mata iboe",
+      "sha256": "1d7feec4408e40acab1ce43ecdb99e78b25a505a355d5f85484167704036d63b"
+    },
+    {
+      "source_split": "train",
+      "title": "sesame street international co @-@ productions",
+      "sha256": "aa238d24464b254a6863bede0591db4711ffef55cf971778f453f95cceecc8cf"
+    },
+    {
+      "source_split": "train",
+      "title": "walter krueger",
+      "sha256": "9b699152ff0a59cb62ab1ddcd438d22f4b39194a516c4fd89a2a6a4eddf7832a"
+    },
+    {
+      "source_split": "train",
+      "title": "level 1 of the football league system ; l2",
+      "sha256": "1b1b363703d40bed09f7121c3fee9b11069d10dbc16a1768d76a41a707b502f5"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "6eaaa1cf7fb3ade61487b3fd8d320202ebdc0d9df7b30c1469c5de89973297e4"
+    },
+    {
+      "source_split": "train",
+      "title": "away ; h",
+      "sha256": "15e877644767c391b72d958e8c19b23aab8d8eecbf261d44cbdd21f320221c05"
+    },
+    {
+      "source_split": "train",
+      "title": "draw ; l",
+      "sha256": "a5d9336605b84eee687b8b5ebba96176a63540f002aa747ef8787019851ec716"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; p",
+      "sha256": "425af97a7443e3824d5fc9b739fb2f7d3aac8e41b53194fe90d490c5236222d4"
+    },
+    {
+      "source_split": "train",
+      "title": "the psychology of the simpsons",
+      "sha256": "bf47b08cad8faa49d49f7ff815900cec48eceb146498749609e18e5251239226"
+    },
+    {
+      "source_split": "train",
+      "title": "walls of dubrovnik",
+      "sha256": "675440ac04b197e11e78d2c368f98c829d8c1ebb7a2142dcbde42ef0eeb246f9"
+    },
+    {
+      "source_split": "train",
+      "title": "live and let die ( novel )",
+      "sha256": "89a742ac899481aad19cf8be8e7a47690c002d042bf6eba52b40174bdbfddbfc"
+    },
+    {
+      "source_split": "train",
+      "title": "hms exeter ( 68 )",
+      "sha256": "e85b24251d4dffe6f3777903a186d9a5552135f6ea2086e530fa965550ee9195"
+    },
+    {
+      "source_split": "train",
+      "title": "games played , w",
+      "sha256": "552cfd20325f707ce5fa9b32e58e3bb49952d6553be864f553b97e36a84cf339"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; g",
+      "sha256": "126c6b9f87295f3b7e3e1c0b7df0399f5bc5696eca72946011e8dab451f9caf9"
+    },
+    {
+      "source_split": "train",
+      "title": "assists ; pts",
+      "sha256": "5cb28a0b251d17b476ff0ae08235a7d50028854c4cf4019e9ea1b8415e5f5c53"
+    },
+    {
+      "source_split": "train",
+      "title": "national war memorial ( south australia )",
+      "sha256": "9be32bfc772589891ff24c75b201b581e2ca27d0859b16a13e2da931a8b1dbe7"
+    },
+    {
+      "source_split": "train",
+      "title": "george bernard shaw",
+      "sha256": "0bb7a76d5ffce484a70510f7419afe1477477b141f398f3f1d09c2f29c902e83"
+    },
+    {
+      "source_split": "train",
+      "title": "1918 flu pandemic",
+      "sha256": "9eac10fc8a3fbaaf0ffef17330d03d27d42d9b9b556d7c65df2a844c816f4da3"
+    },
+    {
+      "source_split": "train",
+      "title": "scaly @-@ foot gastropod",
+      "sha256": "066be6ca7d28369462f7b1776f43fba95e90b3d93bd31baca1ff5a3be4b95cf9"
+    },
+    {
+      "source_split": "train",
+      "title": "calutron",
+      "sha256": "dca9d39e3a9ef71e0ca2ea652cf76f71029144d35398a0285f89dd3b77327d23"
+    },
+    {
+      "source_split": "train",
+      "title": "requiem for a species",
+      "sha256": "bc48f025ee79ed30a5b68be2a3c2ac742f9c9b831d333c6523737c9d19f3aaa0"
+    },
+    {
+      "source_split": "train",
+      "title": "win ; d",
+      "sha256": "4ac6e65d3c904593b7d97ddd6757b131234d6fbe052e486f90dc65faa056c17e"
+    },
+    {
+      "source_split": "train",
+      "title": "loss ; f",
+      "sha256": "88178454fd464c8615e581101641fb45ad34f93b5efb17b030b2d00f655d9196"
+    },
+    {
+      "source_split": "train",
+      "title": "goals against ; gd",
+      "sha256": "c039bd2c0a16d4c9ff0cfbf2400643bc64ba1ead38afa494f29395b2105eb0af"
+    },
+    {
+      "source_split": "train",
+      "title": "points ; cup",
+      "sha256": "5878b89712e291575670d6d78eb6a51d022709949551417b1ea2054ae50abd54"
+    },
+    {
+      "source_split": "train",
+      "title": "still in competition ; \u2014",
+      "sha256": "1e867bd3a1b5dc253567ff786dfcd4b487f15c2eb783e00fd64763166b990b6c"
+    },
+    {
+      "source_split": "train",
+      "title": "1st round ; 2r",
+      "sha256": "ef6ed387658f6871786ae679954b904c738d811a810342adf059534da0f01ef2"
+    },
+    {
+      "source_split": "train",
+      "title": "3rd round ; r16",
+      "sha256": "0e70f78c6eab3956554879bd69bd5c410b3377ec7a1695b22bbd48dead5fa6e6"
+    },
+    {
+      "source_split": "train",
+      "title": "quarterfinals ; sf",
+      "sha256": "b597ded18179ca0f6db7a2dbc7446c2f0065d114f3aaf0203aaa3ab776312fc2"
+    },
+    {
+      "source_split": "train",
+      "title": "position ; gp",
+      "sha256": "0795e1e9185730ee8ff9b67d5d8fcf35b585ca1c1ee8c5e1a74b753f3cafd483"
+    },
+    {
+      "source_split": "train",
+      "title": "goals ; a",
+      "sha256": "e3ca55219d32613f1aedd4fd9a616595db14ebd2888c75472c5a9780043b72eb"
+    },
+    {
+      "source_split": "train",
+      "title": "points ; pim",
+      "sha256": "bd6aa9067a1ccf57b60fc11f5bc71e6537dcdfe8e95df329abf3937b022534ab"
+    },
+    {
+      "source_split": "train",
+      "title": "plus / minus ; ppg",
+      "sha256": "4eadbc9f93763cdf0cd51ee4c2f61d4fbf0139b231dddea30b4ca3ff36b55a54"
+    },
+    {
+      "source_split": "train",
+      "title": "short @-@ handed goals ; gwg",
+      "sha256": "b83b6ada21cf1706c23994d49a6b49d90a7696f12816a7d63411fe07c14c7d07"
+    },
+    {
+      "source_split": "train",
+      "title": "minutes played ; w",
+      "sha256": "77a1171737e5f7856d29a20bff725b807722032985aeac40cfae27d1e0fcccd6"
+    },
+    {
+      "source_split": "train",
+      "title": "losses ; t , t / ot",
+      "sha256": "9703c5a6149b8fba8a63d8c09cb9049a3002b2834d19bae0f5920949b1a390f7"
+    },
+    {
+      "source_split": "train",
+      "title": "overtime losses ; ga",
+      "sha256": "e6a610375384a494e7b09d3c141430322c050a3f2972cadc0a5077c94de0229c"
+    },
+    {
+      "source_split": "train",
+      "title": "goals @-@ against average ; so",
+      "sha256": "b19578e86f4694a5dca6e0c33e6e73c7a1ad803ec120fcfbbd8207dacf8fbd16"
+    },
+    {
+      "source_split": "train",
+      "title": "shots against ; sv",
+      "sha256": "c5586b3aa138d3c109f0b6bc18f9c53052f7c17ab4c26f5c170f51c9e90ad248"
+    },
+    {
+      "source_split": "train",
+      "title": "globalization and women in china",
+      "sha256": "5ae80d777def0c4e41396d9b101152b259a6ca2cf216846a8fe6048c1d4c6d79"
+    },
+    {
+      "source_split": "train",
+      "title": "keen johnson",
+      "sha256": "2a1f3f5386a21f1ac318e43056f6ddbc34de2cd654ad5f010683963da924a292"
+    },
+    {
+      "source_split": "train",
+      "title": "pitfour estate",
+      "sha256": "5b4ca1db8d61617d6930dd84bd2f7c805e2d6a284553cf83ed6acc13f65d771d"
+    },
+    {
+      "source_split": "train",
+      "title": "juan jos\u00e9 castelli",
+      "sha256": "f0c683e587e2fc746d3106352ee2dd63cf39127db1dce046ab752b89c1a0e74b"
+    },
+    {
+      "source_split": "train",
+      "title": "bat 'leth",
+      "sha256": "06771bcf5ce00d6d96ac4e435ebb46e019f3b030f14f9b0599b5bc8e210ccd59"
+    },
+    {
+      "source_split": "train",
+      "title": "the negro motorist green book",
+      "sha256": "5f72c3b29586c49e80a6409432bd5acc6cb38edafda37883d90557244d9f855e"
+    },
+    {
+      "source_split": "train",
+      "title": "trinity ( nuclear test )",
+      "sha256": "7568ce9af4a20f152ed449a169212c4365d06ff164577049bc8e605e31341922"
+    },
+    {
+      "source_split": "train",
+      "title": "taiko",
+      "sha256": "75de5a18fabc0ad68a2df8ad426a4db8c49f12c4100eb342ab0824ca550cc255"
+    },
+    {
+      "source_split": "train",
+      "title": "protein",
+      "sha256": "0c56ac82407c0ae0a242ce2866345c7b08ad138f5ddb61fa4e78c1755c3b8a59"
+    },
+    {
+      "source_split": "train",
+      "title": "stuart milner @-@ barry",
+      "sha256": "8ff823f7a2852dc55d529422cf35c95446e75223d1d6029ce4182dd44aa788c6"
+    },
+    {
+      "source_split": "train",
+      "title": "fuji @-@ class battleship",
+      "sha256": "dbe9cf3d33595dfcdb6d20618ce1427275343bc0140bb3b666155d9ccd51567b"
+    },
+    {
+      "source_split": "train",
+      "title": "russian battleship oslyabya",
+      "sha256": "792ae099af2514ff3dcacc2e16e15fd36de288406f4d5ef92a33cc7f47a51e35"
+    },
+    {
+      "source_split": "train",
+      "title": "70th infantry division ( united kingdom )",
+      "sha256": "145ef0f3993cd5570be7522dc8d7f6bc7747c5a373584bec94f2c093881b8849"
+    },
+    {
+      "source_split": "train",
+      "title": "romney literary society",
+      "sha256": "6fc3a7f8da7dd8f0bdd8a065fe8b4a2f03b636add522a4a28a67c5be84a13ef1"
+    },
+    {
+      "source_split": "train",
+      "title": "florence nagle",
+      "sha256": "027f037dd83d2652bdd519b1030de23d7b178733ee5f001ae01f0a418b0e0c47"
+    },
+    {
+      "source_split": "train",
+      "title": "hymns for the amusement of children",
+      "sha256": "a71f1197121dcbff66d72ae028bef9bb482a8b2c34d4d35f23aff33090d3a287"
+    },
+    {
+      "source_split": "train",
+      "title": "allied naval bombardments of japan during world war ii",
+      "sha256": "03ef89436d4821f9eccae11e218b7d9a247051bfdef1da68c30cf55c54be2c48"
+    },
+    {
+      "source_split": "train",
+      "title": "34 , fn",
+      "sha256": "3dc7c8f2f1c5cd83e5e6f6ad09113a37cdc356d2f302683e5f7ab3d7b5f65964"
+    },
+    {
+      "source_split": "train",
+      "title": "battle of kalavrye",
+      "sha256": "c9596fa89f4cbbb413a208bb66af7861826ec87352bc55e6d01454b2676dc7a1"
+    },
+    {
+      "source_split": "train",
+      "title": "university of the philippines los ba\u00f1os college of forestry and natural resources",
+      "sha256": "cc785473e18eed34acd16f574a196eb8cc5cd88060f4560c72de19a544bd70b3"
+    },
+    {
+      "source_split": "train",
+      "title": "mahan @-@ class destroyer",
+      "sha256": "2478e974045f40ea73c07c919dd298e68d694c2a692e99b7c9f3d29ccce6c09c"
+    },
+    {
+      "source_split": "train",
+      "title": "matches drawn ; l",
+      "sha256": "baea7fcc1e9bfce86443ce2bc39ab67ef2c43a61784cb91896fbf2badf5b087c"
+    },
+    {
+      "source_split": "train",
+      "title": "nikolai podgorny",
+      "sha256": "d7ab862dba09aef301214bf9f4944de1f5ace1dca3245f34a581987cf69d4bad"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; g",
+      "sha256": "126c6b9f87295f3b7e3e1c0b7df0399f5bc5696eca72946011e8dab451f9caf9"
+    },
+    {
+      "source_split": "train",
+      "title": "assists ; pts",
+      "sha256": "ee33c294b77aa2eb405de3e2089e28e505ca43f310a55ffec8a1380598fab683"
+    },
+    {
+      "source_split": "train",
+      "title": "god of war ( series )",
+      "sha256": "04bf7e3effeba5d8f3bdfb015ade298d9c59d583772908f3389677e02f7206c5"
+    },
+    {
+      "source_split": "train",
+      "title": "money in the bank ( 2011 )",
+      "sha256": "e39e112c3bc04e0294564f034c0f1ed8219a38b83d5cbd4824f7fc0e217f9025"
+    },
+    {
+      "source_split": "train",
+      "title": "battle of labuan",
+      "sha256": "e392a6f6970bb848c53a7603e0a0283a3e650ca26322a986be5d8faafa4b7ad4"
+    },
+    {
+      "source_split": "train",
+      "title": "united states institute of peace headquarters",
+      "sha256": "f3ec3421f8fee046ba23f48ba86b3b2e94b29efb915acb745dc73d3ab60896fc"
+    },
+    {
+      "source_split": "train",
+      "title": "casino royale ( novel )",
+      "sha256": "9c7f7a39177055c9990982d662f36f9b00db9420f7d4686f98653041b4e51b02"
+    },
+    {
+      "source_split": "train",
+      "title": "sms kaiser barbarossa",
+      "sha256": "f42fd36fde1810e4b65b7ff2a1d74b23a49fe7055d2f9ba263814a8c0993d0f8"
+    },
+    {
+      "source_split": "train",
+      "title": "history of york city f.c. ( 1980 \u2013 present )",
+      "sha256": "3819ee79712c4ed27aa32f33cc2e7a0fb4653158a8de19ae8c1a81fc3025e455"
+    },
+    {
+      "source_split": "train",
+      "title": "sind sparrow",
+      "sha256": "062379b9a2f35ce1816689087f6c5b77db4014158fcd958f7711040a4b069f21"
+    },
+    {
+      "source_split": "train",
+      "title": "independent women 's forum",
+      "sha256": "a2d785e31b21f420115794267d9194eefa46fe813fc6672eb9ee793980a28a32"
+    },
+    {
+      "source_split": "train",
+      "title": "brunei at the 2004 summer olympics",
+      "sha256": "a7d832f30734ce801af4949b807250c839b3d0fa7f0ff83e835aa1ea76668d66"
+    },
+    {
+      "source_split": "train",
+      "title": "literary hall",
+      "sha256": "b80681da7fdcb29762f6989219624e1fb6b12d05eb88ab5f6968856f583d9f01"
+    },
+    {
+      "source_split": "train",
+      "title": "sh\u014dkaku @-@ class aircraft carrier",
+      "sha256": "8b7f96f7ab96a85306adf81c03ed544267734d6c89ef928735de64a7ff319d9c"
+    },
+    {
+      "source_split": "train",
+      "title": "sms k\u00f6nigsberg ( 1905 )",
+      "sha256": "e57f9cf422b9e37f3ada48a21641d9f2ec43e3d1499827c1908cb0fd82ad3381"
+    },
+    {
+      "source_split": "train",
+      "title": "new wave of british heavy metal",
+      "sha256": "d1069e555f3c73f907f828c6731df17e1c9a26a4f7f31919a4c3e13660ae714c"
+    },
+    {
+      "source_split": "train",
+      "title": "james a. garfield",
+      "sha256": "6f28b8dd4ea02e9dca08581808b7001e5653d4f43cd47306159efb8beb897596"
+    },
+    {
+      "source_split": "train",
+      "title": "mackensen @-@ class battlecruiser",
+      "sha256": "5364f86e9f8222224ce60a3048d16acdd06fe497c29416d0c8c41119e3de6eb4"
+    },
+    {
+      "source_split": "train",
+      "title": "mark oliphant",
+      "sha256": "a823360fbbe8ed6b6f2274695f417b24240670d2ca0b7417735025241c24f9d8"
+    },
+    {
+      "source_split": "train",
+      "title": "borscht",
+      "sha256": "8bfa5e1ba465a81390643ad123cd12ce8452c9d2d8569f86501d90f190ca5116"
+    },
+    {
+      "source_split": "train",
+      "title": "kauri gum",
+      "sha256": "4476afb743f4db98bc289a3b59b293f8a3a5b59ca76fac5e0cbc929e7eec3ba9"
+    },
+    {
+      "source_split": "train",
+      "title": "mariano moreno",
+      "sha256": "42241b863f8ec6c01164cbf9e041026ca9962fae64ff3a2f131e957114bed640"
+    },
+    {
+      "source_split": "train",
+      "title": "burger king legal issues",
+      "sha256": "c05efcbb66df0872374b90d93f4fed1f821a79751cc0db88861390e53ee82ef4"
+    },
+    {
+      "source_split": "train",
+      "title": "burger king legal issues",
+      "sha256": "c05efcbb66df0872374b90d93f4fed1f821a79751cc0db88861390e53ee82ef4"
+    },
+    {
+      "source_split": "train",
+      "title": "champion ; ( r )",
+      "sha256": "5d811c06eecabeaf6f94b89aaab93f0c7f46895dd2545b4764fb823899e4e449"
+    },
+    {
+      "source_split": "train",
+      "title": "promoted ; ( e )",
+      "sha256": "6d3689a3ceb80d79248abc65c0d267fd5260c0a0b8bb5b42dacdfbe219133cd6"
+    },
+    {
+      "source_split": "train",
+      "title": "play @-@ off winner ; ( a )",
+      "sha256": "83bf56b62bbb4ebe29563caae9d6cf094e29421b6ee8b87d0813e65a137dce93"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the phase of tournament indicated ; ( tq )",
+      "sha256": "97610541a0836f44f07e31d3c926fe62c8a4748aff0161ace55eef09f7932689"
+    },
+    {
+      "source_split": "train",
+      "title": "qualified to the relegation tournament indicated ; ( dq )",
+      "sha256": "479004b2c86aafb26b48fd4358099a3521c3174159cf6a0cedce047ff7b078b8"
+    },
+    {
+      "source_split": "train",
+      "title": "henry burrell ( admiral )",
+      "sha256": "2c577a3f5c87803723b369b2f4e1730c16741d5c2d48bb9047b5909f5f4bbcd1"
+    },
+    {
+      "source_split": "train",
+      "title": "2015 vuelta a espa\u00f1a",
+      "sha256": "f8922d6d5d9c353e9a7bfe3effe09cefab9db6ff5ca83fe290a54f9887578b6c"
+    },
+    {
+      "source_split": "train",
+      "title": "john plagis",
+      "sha256": "30d54ce23faf4e857f372abcd4b3f6e2a4693d862ed13e8b277813b4b4b9be66"
+    },
+    {
+      "source_split": "train",
+      "title": "yugoslav monitor sava",
+      "sha256": "8ece5d85f9e728607a18f0d1b67026e56ecdf4e885411fe5b19f4589be4fd0ad"
+    },
+    {
+      "source_split": "train",
+      "title": "operation mascot",
+      "sha256": "c7deba77d05c2c29f0f8959d14aa1e4bf2aec59d1470d72c3cf79e4008e2d954"
+    },
+    {
+      "source_split": "train",
+      "title": "mortimer wheeler",
+      "sha256": "fd0aaa7a95617e9a23773fd60ae4f6ea0f43962de5f11e620496c676e801366a"
+    },
+    {
+      "source_split": "train",
+      "title": "jack crawford ( cricketer )",
+      "sha256": "1574e06e8769c7f12a829f9065971676484c042163ac27eef5fa5adb4774e419"
+    },
+    {
+      "source_split": "train",
+      "title": "hastings line",
+      "sha256": "404057f225b98323aafe1173bfc514ccbd4b40e0571adc921f5905ec64cbfcf7"
+    },
+    {
+      "source_split": "train",
+      "title": "adenosine triphosphate",
+      "sha256": "569cb6a1fb0ff048e642fb46d979691767e03cca776e0cdc0717ee841613f7eb"
+    },
+    {
+      "source_split": "train",
+      "title": "nagato @-@ class battleship",
+      "sha256": "bdd897205512436a61abe55f99ff7d23d7dac063031fec64baf8ed9141fa4257"
+    },
+    {
+      "source_split": "train",
+      "title": "freedom from want ( painting )",
+      "sha256": "7f7010000b0f94002db89f541c7e6a41016bd1d5dd8f8309074411c1644023e7"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; g",
+      "sha256": "126c6b9f87295f3b7e3e1c0b7df0399f5bc5696eca72946011e8dab451f9caf9"
+    },
+    {
+      "source_split": "train",
+      "title": "assists ; pts",
+      "sha256": "c8e1c17d27ad1cc96b13936f05a5da150d6355e9e195bc6b18a45e9c25410508"
+    },
+    {
+      "source_split": "train",
+      "title": "plus / minus ; pim",
+      "sha256": "08a49ba63f4fdc815680e082a77d98f385865e8eee9b3f267bdb97da096e7959"
+    },
+    {
+      "source_split": "train",
+      "title": "games played ; toi",
+      "sha256": "539760afe7f58070392fc44e381a606217635411df58136e88199f025b50f145"
+    },
+    {
+      "source_split": "train",
+      "title": "wins ; l",
+      "sha256": "e5fca74f5a6219971c52f0bdea4c04bc8a226f65f5af37e93b109cd81064ca9a"
+    },
+    {
+      "source_split": "train",
+      "title": "overtime losses ; ga",
+      "sha256": "4d1102a9b54215351f1ef308564f17a1d3535359a0186bbade5910da3b4dbf13"
+    },
+    {
+      "source_split": "train",
+      "title": "saves ; sv %",
+      "sha256": "b861dd41e8837bdd5085e97213b865c9e8d86a2326b5690b782d4ae8eca12a8d"
+    },
+    {
+      "source_split": "train",
+      "title": "persuasion ( 1995 film )",
+      "sha256": "48f096f0d9c7a6c4b6f1c5c560f7b0e43f818b5990f3af8783bbe60c452343ea"
+    },
+    {
+      "source_split": "train",
+      "title": "james morris iii",
+      "sha256": "290fab0425d1515ba07c34a1c4cc88198f54322415357127e7ed902c57b22b15"
+    },
+    {
+      "source_split": "train",
+      "title": "international finance corporation",
+      "sha256": "599fa37b501b6e5dd322d8a30913ed202a40b4894fe8669b53c811bbe1dd92e5"
+    },
+    {
+      "source_split": "train",
+      "title": "isidor isaac rabi",
+      "sha256": "c570490b1072b80691ca095359e751038ab748a4adb709ada7cf8f14062ec602"
+    },
+    {
+      "source_split": "train",
+      "title": "boeing chinook ( uk variants )",
+      "sha256": "d110a0920cb96c75caecb8db907b0031adc84757f3b303aaf9c6e9944e05a5c3"
+    },
+    {
+      "source_split": "train",
+      "title": "morpholino",
+      "sha256": "6f2b0291e7e5dea821fcce535c6e4712fde6ac36b9051f0830336ae52de82e8e"
+    },
+    {
+      "source_split": "train",
+      "title": "from the doctor to my son thomas",
+      "sha256": "f009bd20b911f6efe653e23d0a7fda204fe0b068ea4b32e9ca689baf81464fe0"
+    },
+    {
+      "source_split": "train",
+      "title": "grayrigg derailment",
+      "sha256": "d55a0ed09e94c583538408a134c8db24290b710c15e0a227f9d633157777cfcd"
+    },
+    {
+      "source_split": "train",
+      "title": "battle of malvern hill",
+      "sha256": "1f4633f5ad180eade57cc593332a4edcad82b0c01504155ea4ca5fc3af26c8a1"
+    },
+    {
+      "source_split": "train",
+      "title": "the fab five ( film )",
+      "sha256": "e4b07da60323c0d13ab0d7251584897e31efb5cfe694ccbdda3b47842a51ab87"
+    },
+    {
+      "source_split": "train",
+      "title": "chevrolet volt",
+      "sha256": "0cfc460b523a42f2ab949ff003ea49f9ec1c3e2ae8285137bd782c049b79b25e"
+    }
+  ],
+  "vocab_size": 8192,
+  "tokenizer_sha256": "60549f8698154b706ad09b21d170e3953cb93b6f31b7ba87230061f1a3027c6b",
+  "splits": {
+    "train": {
+      "documents": 27470,
+      "tokens": 127367189,
+      "sha256": "51784b8c6b6cbb16243f7102fc0ae1cffb0995f77b0ee83e7943950f500566e8"
+    },
+    "calibration": {
+      "documents": 1398,
+      "tokens": 6449738,
+      "sha256": "b7642317b1de7824c0713dfe596ae08d9ab02588d3ed3c619b5f98de3729849e"
+    },
+    "validation": {
+      "documents": 60,
+      "tokens": 282338,
+      "sha256": "32f86afb6d8a99fd35b1481251264c19427544443f59ccd12662fbb7c608c196"
+    },
+    "test": {
+      "documents": 62,
+      "tokens": 323334,
+      "sha256": "d37fd31c2f71a70669cb26064c794da3a72dc7fa82300d1d722f556b613abd82"
+    }
+  }
+}

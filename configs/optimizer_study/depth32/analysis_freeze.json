@@ -1,0 +1,12 @@
+{
+  "utc": "2026-10-22T19:39:54.979728+00:00",
+  "scope": "Added-depth analysis code implements the previously frozen confirmation protocol. Frozen during the first full run, before any full depth32 validation result. No depth form or optimizer setting is selected. Four synthetic checks passed.",
+  "sha256": {
+    "scripts/optimizer_study/depth32/analyze.py": "1ea7059cc3851681da8c8ccd09f02b17e512ddb7b3b829da21de109cfd198ca0",
+    "src/depthresearch/optimizer_study/confirmation/__init__.py": "99bf654761651337748bbc15adb33d3b828d6af472d068260fa6947ba26a1d70",
+    "src/depthresearch/optimizer_study/confirmation/scaling.py": "ee0b2ea86a9ac1a13a43109fd4c12b89221d023e3116c5390d14c5e61ac34e5b",
+    "tests/optimizer_study/confirmation/test_scaling.py": "259e979d9966fc57d708592161111c44dcfd189872c681663e629e39b0745f3f",
+    "configs/optimizer_study/depth32/confirmation_protocol.json": "d022140f159bc45260273ebc2d0dd8f7d413db2e5719da8d5e8f820600f2304b",
+    "results/optimizer_study/scaling_analysis.json": "6de66396d6a5baecd298d6c81ff83be31d5d85a651ed1108d20a4135f59e3600"
+  }
+}

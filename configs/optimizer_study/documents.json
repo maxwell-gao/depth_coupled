@@ -1,0 +1,650 @@
+{
+  "fit": [
+    {
+      "split": "calibration",
+      "id": 434,
+      "sha256": "1714ff38ad65981248093d79c8fb1f44fa527e5ff01c981fda5e8d85f7e6c5d1",
+      "start": 1973800,
+      "windows": [
+        3049,
+        957
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 687,
+      "sha256": "6ac7a082112149f78018ae72c2cf98ae44d40510a590fd8b5d8f9f26aec19264",
+      "start": 3079275,
+      "windows": [
+        988,
+        1035
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 823,
+      "sha256": "88ec4ec232f494ea744cf0bb0110650ee2b71cc44e1dfe88dd4999a319416e66",
+      "start": 3696861,
+      "windows": [
+        884,
+        983
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 440,
+      "sha256": "be3ab511d717d265a09a9258337a32732419aeca856c80cd6bf3b0ea398056f8",
+      "start": 2003516,
+      "windows": [
+        1957,
+        1506
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1124,
+      "sha256": "950fe0e9e42e4a00164526eb32e23fa9e71f6cc804dfd9f76259ca81e1cbf0aa",
+      "start": 5100811,
+      "windows": [
+        2028,
+        6201
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1090,
+      "sha256": "52b7db619fd44da2d4beec2a25ce0167716fe24ebcfe35a141868c163c4adafc",
+      "start": 4900258,
+      "windows": [
+        142,
+        2528
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 41,
+      "sha256": "9a88037b1dfc8338fdbf7d0a3b1e2bc32db7ecd82f02f0eed9a5f5090d1823e4",
+      "start": 191460,
+      "windows": [
+        10681,
+        8344
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 492,
+      "sha256": "5c9fbd5103fd2cc7fa48f80786c98c02ff5cc16e40469ec5c3525deae9fd8fa8",
+      "start": 2233422,
+      "windows": [
+        879,
+        669
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1084,
+      "sha256": "465b1f2e4fd5fb5af717a54ed2de7284bce182db3533167c31e4740c9915d289",
+      "start": 4872868,
+      "windows": [
+        1906,
+        1681
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 307,
+      "sha256": "446f2d1ec4966249a177921bfa45bf10bd94a6cc37eebb81083456a5efb8d223",
+      "start": 1301056,
+      "windows": [
+        2740,
+        1380
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 85,
+      "sha256": "9ddec971f57e145a61df2ac23a44464c5a111d770011662cbe72a38b23972d2e",
+      "start": 406484,
+      "windows": [
+        747,
+        2865
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 959,
+      "sha256": "62386d26585eb4c0ff08e591813ef28e5169e4f67031789ce0e69c4bfa0ba38d",
+      "start": 4380719,
+      "windows": [
+        1546,
+        1877
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 95,
+      "sha256": "57c69a3156764be76dea72f3e610d551194ed8b261dfa5443d5c77ff7f10c39e",
+      "start": 443365,
+      "windows": [
+        5386,
+        4086
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1080,
+      "sha256": "3bfb150582e7177c0d10a67cf7b505d7a4350a6e47479230864e4ab1bb996114",
+      "start": 4859878,
+      "windows": [
+        707,
+        304
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 261,
+      "sha256": "49437e048ea1e0f58918b4922b5b46779e896c99285eb3f7182c31e8ee55f953",
+      "start": 1132556,
+      "windows": [
+        17147,
+        2456
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 30,
+      "sha256": "c7a2044b17b9ce48d50d73fa58da10970335ec4afa57590dbf8e842a4f612025",
+      "start": 120859,
+      "windows": [
+        3095,
+        2084
+      ]
+    }
+  ],
+  "selection": [
+    {
+      "split": "calibration",
+      "id": 127,
+      "sha256": "ea23f0a9c7bc5952f219cdf16b71a9876908513cffe377bc5eb4068bf1884629",
+      "start": 585563,
+      "windows": [
+        602,
+        47
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 435,
+      "sha256": "543f2cac9cd3e5f626250eeb37b4ab8872dae19ded2c0bbca2ab4a4349087073",
+      "start": 1979604,
+      "windows": [
+        676,
+        3072
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 511,
+      "sha256": "749d55b040cf0e084a649ab3d4ecad0502b2f9a59eae1797eb73e573d27a3666",
+      "start": 2316097,
+      "windows": [
+        1465,
+        1327
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1177,
+      "sha256": "1d664f42f1fbe0aa4d03465a88d2cfb822ec6b394e61f6e9cc4b7464ea2de692",
+      "start": 5383465,
+      "windows": [
+        348,
+        284
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 769,
+      "sha256": "7209d98dd06feccd5bf89518e935dad3ddfaec7828ffec91285ac7f8ebec7dbb",
+      "start": 3445718,
+      "windows": [
+        4797,
+        2643
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 815,
+      "sha256": "cec1d2ac0f0db4b59ca000213ba234c87b653e89a6fc244aa5786cb8896f1ab1",
+      "start": 3666480,
+      "windows": [
+        1629,
+        164
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 970,
+      "sha256": "a7a0df4a23ade1a97563ecb034718ed9691a9a8260d6585b36bab73a2ee650fc",
+      "start": 4427131,
+      "windows": [
+        733,
+        1
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 929,
+      "sha256": "5b005599fa989e79e769e17c22a00401b697d7f4b2766add7ace1d71565f90bc",
+      "start": 4223531,
+      "windows": [
+        2707,
+        3573
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1167,
+      "sha256": "87e20fc30e5f1c28060b4761531b80066e583db7f1f5e81b254cc28fd9974416",
+      "start": 5330332,
+      "windows": [
+        1349,
+        2361
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1208,
+      "sha256": "12dcc9ff441d7238bd11cf196e463eb12529decd7dec1bb92610d2762349e73d",
+      "start": 5530349,
+      "windows": [
+        568,
+        2594
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 923,
+      "sha256": "54f35db9d569f57c39f2c242cb2cc5dd4ad70089ec8fc6342b7d484812ba4c47",
+      "start": 4196129,
+      "windows": [
+        1501,
+        1821
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 200,
+      "sha256": "4913fdbf48a7a9b211f1e2e717d875256d3d7c8c7f2c88c043861d24356f86ff",
+      "start": 876821,
+      "windows": [
+        1278,
+        359
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1215,
+      "sha256": "3c56e5caa490bebd1f5f1ef8541d7790d37b6f333e7a36c8855796f502cf9bc6",
+      "start": 5570973,
+      "windows": [
+        6815,
+        6979
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 448,
+      "sha256": "adbdd3d677b69829d861c5319404bce4a43bb5284a54c934651f6c5d9c5fd7b9",
+      "start": 2039086,
+      "windows": [
+        58,
+        75
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 508,
+      "sha256": "cfb2b935830425c0ca8cfecdd13ceba97b4ff16b439081c8fe64ec44260ee731",
+      "start": 2294981,
+      "windows": [
+        1234,
+        507
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 236,
+      "sha256": "b61e07f181d652c6d877601c7981c9aad36f4387ebd6a16ca7f7fede4fcb7b06",
+      "start": 1019488,
+      "windows": [
+        1703,
+        2438
+      ]
+    }
+  ],
+  "utility": [
+    {
+      "split": "calibration",
+      "id": 438,
+      "sha256": "ef3a49210c7ddf0181ebda11579c1b68ffe1e9e2ece7ed340dfdb3a95f72e958",
+      "start": 1994987,
+      "windows": [
+        647,
+        3913
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1193,
+      "sha256": "4235e5ee9565e1d2e03e85af3e09e1577dd0291d2c569d9f2b89d56f3e52492f",
+      "start": 5451965,
+      "windows": [
+        674,
+        953
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 206,
+      "sha256": "69083e85f57bc75d5d81204908cb7730b3263d9e410c7008c7c4800697cfea73",
+      "start": 896658,
+      "windows": [
+        107,
+        45
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 372,
+      "sha256": "0a0906d25ed91500611acc5c0e9a45fa8c98742ed5fce5cacad4388e1cc99bc0",
+      "start": 1636778,
+      "windows": [
+        6334,
+        302
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 707,
+      "sha256": "e9842c75c0f75d9e640e9431e00bd98e7ca3afc46db3b7faced6744bbcb3aa04",
+      "start": 3177005,
+      "windows": [
+        5126,
+        3410
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 476,
+      "sha256": "79a2a295783e81885519b5f93452d4dff83928ed00ef9fdb48b4802e769e5228",
+      "start": 2145618,
+      "windows": [
+        735,
+        1021
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 235,
+      "sha256": "522b11d259a7f0a6f8aee35042796a75abc388af6cc7a2e3a6d1021a08255dcc",
+      "start": 1017854,
+      "windows": [
+        1432,
+        991
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1268,
+      "sha256": "971b4dbc5c93b27d77bf70bbf903dc6d6e0de7e39c5955fec76ba29ee1c9bf92",
+      "start": 5847995,
+      "windows": [
+        2409,
+        1604
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 1345,
+      "sha256": "942c8f49680396b4e3ccda8d50777eb31755cacf2d5db9df7752b991cb87f344",
+      "start": 6238680,
+      "windows": [
+        3317,
+        58
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 518,
+      "sha256": "b350cdd44428d7ea18e0e178db0854c71eb5db20148d95dc9c8937150536c6cc",
+      "start": 2342018,
+      "windows": [
+        1235,
+        1653
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 755,
+      "sha256": "84a33e4a26c01e62853f053b7452412144b8bb447a115e44148c02db55b7a937",
+      "start": 3383616,
+      "windows": [
+        73,
+        1353
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 485,
+      "sha256": "714fbd40d7aa0da4790b0ddad57e1703a9e438cb0412f6e144aaa67964a740ba",
+      "start": 2201885,
+      "windows": [
+        1795,
+        1891
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 392,
+      "sha256": "693411bc5f40f5108e6f452ffaec35f2f4825ad07ad04da9367ab5e90b0ea9d1",
+      "start": 1742303,
+      "windows": [
+        9819,
+        3303
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 239,
+      "sha256": "9863c969840bb18ea4e4c6206411fd4a8d95c7ccc1ccad9e57b8a3cf8102c14c",
+      "start": 1023507,
+      "windows": [
+        2622,
+        6440
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 303,
+      "sha256": "284aebcb8aee71756726b752a028cab3c18560cb985104ebdcceeda07a457edd",
+      "start": 1284506,
+      "windows": [
+        229,
+        3160
+      ]
+    },
+    {
+      "split": "calibration",
+      "id": 942,
+      "sha256": "dc990878907a5e14c9a3348b3577da2daab1aa6a2cd4562878dbabfda7668c21",
+      "start": 4301665,
+      "windows": [
+        8643,
+        4056
+      ]
+    }
+  ],
+  "final": [
+    {
+      "split": "test",
+      "id": 51,
+      "sha256": "0d2bb6a657cb8212bb6ff424b473387f3e7da4abd00ac49bd222e77900b7eff1",
+      "start": 283865,
+      "windows": [
+        2839,
+        2557
+      ]
+    },
+    {
+      "split": "test",
+      "id": 37,
+      "sha256": "37217cb9788eef56ced2878a3e205ab63b3beba207a1af826831d545cbd37047",
+      "start": 197924,
+      "windows": [
+        3436,
+        5781
+      ]
+    },
+    {
+      "split": "test",
+      "id": 61,
+      "sha256": "f7ff80d52c0579d6ec5dc857faf087288b5a1c9131b8d77872b2637082a3d044",
+      "start": 318704,
+      "windows": [
+        1250,
+        641
+      ]
+    },
+    {
+      "split": "test",
+      "id": 56,
+      "sha256": "138086b9731dd27f3b577a0a9a20228ac038b0c0c12bfa2ffa08c3f7c436d832",
+      "start": 292505,
+      "windows": [
+        3257,
+        1891
+      ]
+    },
+    {
+      "split": "test",
+      "id": 50,
+      "sha256": "434656431c1733b4c2551b7dc68b8ab60bf0809e68c810ba27850e050e37071a",
+      "start": 280191,
+      "windows": [
+        3232,
+        1126
+      ]
+    },
+    {
+      "split": "test",
+      "id": 55,
+      "sha256": "95a8adea7cf977f2934aa56054123cedf6c299554002fbbd056117c393c70f3e",
+      "start": 291330,
+      "windows": [
+        68,
+        702
+      ]
+    },
+    {
+      "split": "test",
+      "id": 17,
+      "sha256": "e4b19c96f76bc25512aff6142ed63f1906d8c4a47efa0aa8258222dbc54d5c96",
+      "start": 89903,
+      "windows": [
+        1017,
+        456
+      ]
+    },
+    {
+      "split": "test",
+      "id": 20,
+      "sha256": "8c49731de4ab8ed965c6dc0c0ad5e8561307b4121fd4ad3fea4279d546e113da",
+      "start": 101413,
+      "windows": [
+        3351,
+        3791
+      ]
+    },
+    {
+      "split": "test",
+      "id": 6,
+      "sha256": "3ac2a17fa7814a2e20cfb51b1ed510421d4826df5b97940ce67823d2615aa51d",
+      "start": 25418,
+      "windows": [
+        1738,
+        11157
+      ]
+    },
+    {
+      "split": "test",
+      "id": 19,
+      "sha256": "02e0036a32fc682a945bbac724ed260ab81b51ed23444a55388da07e470aae5e",
+      "start": 96469,
+      "windows": [
+        1536,
+        2527
+      ]
+    },
+    {
+      "split": "test",
+      "id": 24,
+      "sha256": "b771212e43175f379fa61e646270fc9754283a8c9ddcecaf542f23c1dbe08c8c",
+      "start": 127679,
+      "windows": [
+        2604,
+        190
+      ]
+    },
+    {
+      "split": "test",
+      "id": 32,
+      "sha256": "ecd486a3ea3c53e29f3dffbf6eaa631283be948ff3ca1ad1957c87bacb013f41",
+      "start": 164838,
+      "windows": [
+        706,
+        6832
+      ]
+    },
+    {
+      "split": "test",
+      "id": 45,
+      "sha256": "de86d004cb2a26590bcd104a2d90069d70856198483c28319c43417312f9df38",
+      "start": 264058,
+      "windows": [
+        385,
+        1255
+      ]
+    },
+    {
+      "split": "test",
+      "id": 15,
+      "sha256": "aa0fcbf239d06dc4af43add2fe768504a286d905f72f8a129418bdc788292128",
+      "start": 79276,
+      "windows": [
+        1560,
+        1107
+      ]
+    },
+    {
+      "split": "test",
+      "id": 8,
+      "sha256": "cdba9c480aefcd8d2852805042277dc752f0213e09b22f5a67cb453b63555313",
+      "start": 41215,
+      "windows": [
+        3019,
+        5964
+      ]
+    },
+    {
+      "split": "test",
+      "id": 16,
+      "sha256": "35a0f294bbbf5f4ef534be291174cca4038936997eab0888af69a9c70e638490",
+      "start": 81387,
+      "windows": [
+        2129,
+        7301
+      ]
+    }
+  ]
+}

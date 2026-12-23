@@ -1,0 +1,33 @@
+{
+  "utc": "2026-10-23T02:29:15.697471+00:00",
+  "type": "Independent source reference before utility measurements",
+  "reason": "The saved checkpoint optimizer mapping can share CPU step tensors with the loaded optimizer. A temporary direction step mutates that mapping, although the actual optimizer is restored. The old check compares against a changed reference.",
+  "cpu_evidence": "Both model and optimizer match an independent before snapshot. The original checkpoint optimizer mapping differs. Four regression cases pass and retain rejection of actual damage.",
+  "change": "A new case launcher deep-copies the checkpoint before calling the unchanged preparation function. The copy cost is inside preparation wall time. All original frozen sources and source checkpoint files remain unchanged.",
+  "failed_job_preserved": "results/optimizer_study/utility_pilot_d8_s22_t20480_module1",
+  "failed_gpu_hours": 0.001970406103840408,
+  "question": "Does the unchanged numerical and cost pilot pass with an independent source reference?",
+  "hypothesis_scope": "Implementation validity only. No allocation or predictor is selected.",
+  "measurement": "Original two-step pilot, all methods and original numerical, memory and cost gates.",
+  "expected_result": "Reference isolation removes the false mismatch while real state changes still fail.",
+  "rejection": "Any remaining numerical, cost or memory failure stops the queue for review. Scientific thresholds cannot change.",
+  "hard_limit_seconds": 300,
+  "gpus": 1,
+  "estimated_gpu_hours_upper_bound": 0.08611111111111111,
+  "retry_limit": "One new isolated-reference pilot. No automatic retry.",
+  "pilot_job": "utility_pilot_d8_s22_t20480_isolated1",
+  "pilot_manifest": "results/optimizer_study/utility_pilot_isolated1_manifest.json",
+  "sha256": {
+    "scripts/optimizer_study/runtime/utility_case.py": "c480dbf09283963934a8aa99b74193047576dab36e6d79807567b30bdeeef045",
+    "scripts/optimizer_study/runtime/utility_queue_isolated.py": "603a93e4b56deccea5b70dbce2a0d4a372c885051b915334ad036d18166e2087",
+    "tests/optimizer_study/utility/test_source_reference.py": "e900075337fc6106a63ef1af0ea4c22a924bc0ce00f866550003e5b5cc28d77c",
+    "configs/optimizer_study/utility/runtime_amendment.json": "79eb5568c9f436f78cc53a417a6a4d65a1f4e22e3d19d577e791e6076e6e4e5a",
+    "configs/optimizer_study/utility/pilot_freeze.json": "ca906044c6b1d43321d986cef17d2463f00e14f1f39530d8c866cf16967721ba",
+    "results/optimizer_study/utility_implementation/source_state_alias_diagnosis.json": "596e9bc70d9b6878bd2eb51fca65d5276d79fffd470a1d607ad28a485a7f5506",
+    "results/optimizer_study/utility_implementation/state_reference_tests.log": "4052203a885930775308d4af9315d2aa28ec2c1d697a8512332369c0bbe079f3",
+    "results/optimizer_study/utility_pilot_d8_s22_t20480_module1/console.log": "80cfbcfd64bd48e9ff4a6869a84db52fa18e14457c494c9dbce9ebba48fdf1e9",
+    "results/optimizer_study/utility_pilot_d8_s22_t20480_module1/exit.json": "9339ce8c19abe3dfe7c9a04009efd01474d22ae4b821388231ca895fa422ec34",
+    "results/optimizer_study/utility_pilot_d8_s22_t20480_module1/manifest.json": "7a8ef1bd9add97bb14c361637272f04f15d3b86719c16c086a5bab86c67a2ad3",
+    "results/optimizer_study/utility_pilot_d8_s22_t20480_module1/source.zip": "88e283f51c3b7e702dc828ebf7fe1ba7a66cbc889e4b54f08d10a71b47244901"
+  }
+}

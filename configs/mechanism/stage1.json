@@ -1,0 +1,12 @@
+{
+  "question": "Did observed leading modes move, or did the frozen predictor move away from stable targets?",
+  "hypotheses": ["H-A", "H-B", "H-C"],
+  "measurement": "Pair original test probes by depth, seed, direction, and document. Compare normalized Gram matrices and frozen predictions at 16384 and 32768. Report leading-mode squared sine, principal angles for top two modes, eigenvalues, eigengaps, effective rank, and relative matrix distance. Compare frozen early prediction with late target as a persistence control.",
+  "expected": "Target drift indicates changed directional geometry. Prediction drift with stable targets indicates a failed feature-to-target map.",
+  "rejection": "Neither pattern is consistent across seeds and depths. No mechanism is identified from observational matrix drift alone.",
+  "uncertainty": "2000 paired hierarchical seed then document bootstrap replicates. Preserve paired depths and direction batches.",
+  "status": "Exploratory reuse of prior test results; no independent confirmation claim.",
+  "estimated_gpu_hours": 0,
+  "new_study_gpu_cap": 12,
+  "training": "No new training. Stop for a report if staged probes do not give a reliable explanation. No optimizer or learning-rate search."
+}

@@ -1,0 +1,7 @@
+{
+  "total_gpu_hours":400,
+  "historical_gpu_hours":21.531068734557937,
+  "accounting":"Conservatively include both completed prior studies in the total 400 GPU-hour cap. Their original ledgers and reports remain unchanged.",
+  "stage_limits":{"calibration":30,"training":220,"geometry":70,"scaling":30,"conditional":50},
+  "conditional_rule":"Do not launch conditional jobs without a saved positive independent structure-and-utility gate. No optimizer intervention follows from a difference in geometry alone."
+}

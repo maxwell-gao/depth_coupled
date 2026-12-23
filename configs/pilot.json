@@ -1,0 +1,13 @@
+{
+  "hypothesis": "An 8-layer decoder learns natural-text next-token prediction with stable memory and loss on four A100 GPUs.",
+  "expected": "Finite loss, lower validation NLL at the last checkpoint than at step one, and stable step time.",
+  "failure": "Nonfinite loss, out-of-memory failure, or no reduction in validation NLL. Do not expand model depth until investigated.",
+  "purpose": "Correctness and throughput only. No H1 hypothesis test or learning-rate search.",
+  "model": {"layers": 8, "width": 256, "heads": 4, "context": 128, "vocab": 8192},
+  "training": {"steps": 200, "batch_per_gpu": 16, "seed": 11, "lr": 0.0003, "warmup": 20, "precision": "bf16 autocast with fp32 weights"},
+  "initialization": "Linear and embedding weights use normal standard deviation 0.02. Attention projection weights use the same scale. Biases are zero. LayerNorm keeps its default initialization.",
+  "time_limit_seconds": 900,
+  "gpu_count": 4,
+  "data": "WikiText-103 article-separated train and validation files. Final test is not evaluated.",
+  "output": "Save steps 100 and 200 with AdamW state and per-evaluation metrics."
+}

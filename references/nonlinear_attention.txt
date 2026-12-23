@@ -1,0 +1,645 @@
+Emergent Inverse-Depth Scaling From Nonlinearity In Attention Zirui Peng † † thanks: Work done during an internship at MIT. Affiliation: Department of Physics, Peking University Yizhou Liu Affiliation: Department of Physics, Massachusetts Institute of Technology, Cambridge, MA Ziming Liu Affiliation: College of AI, Tsinghua University Jeff Gore Affiliation: Department of Physics, Massachusetts Institute of Technology, Cambridge, MA Affiliation: Corresponding author: gore@mit.edu Abstract Scaling laws describe power-law improvements in model performance with
+dataset size and parameter count, yet their underlying mechanisms are not
+fully understood. To explain the parameter count scaling, existing
+theory posits power-law scaling with model depth. In linear-attention models, 1 1 1 Here, linear attention means that attention scores are computed directly as query–key inner products and that the model contains no nonlinear components. this scaling is tied to a power-law data spectrum: unable to selectively
+attend to relevant tokens, these models learn according to global spectral
+strength, with stronger directions learned before weaker ones. Large language
+models, however, can be strongly nonlinear. Here, we show that nonlinear
+attention yields inverse-depth decay of loss across all tested data
+spectra. Nonlinearity enables attention to focus selectively on relevant
+tokens, allowing strong and weak spectral directions to be learned in
+parallel. Similar focusing across layers motivates a connection to the
+central limit theorem: shared error across layers sets the loss plateau,
+while aggregation turns layer-specific differences
+into continued gains with depth. Our findings suggest that depth
+scaling may arise from nonlinearity in attention, which allows large language
+models to focus locally and may make the global covariance structure less
+relevant. Figure 1: The nonlinear-attention model can yield inverse-depth scaling across all tested data spectra. This overview compares depth-dependent performance across models and tasks.
+Colors distinguish data spectra, and all panels are plotted on a log-log scale. 1 Introduction Neural scaling laws describe how model loss decreases with the size
+of the dataset and the model, providing a practical basis for predicting performance and
+allocating computational resources ( Hestness et al., 2017 ; Kaplan et al., 2020 ; Hoffmann et al., 2022 ) .
+Despite their predictive success, these laws remain largely empirical, and the
+mechanisms underlying their behavior are not fully understood. Clarifying their origins could
+help establish the scope of these laws
+and reveal how scaling can be made more efficient. Recent theoretical work has begun to examine model-size scaling more closely
+by separating the roles of width and depth ( Bahri et al., 2024 ; Liu et al., 2025 ; Bordelon et al., 2026 ) . Increasing width provides more representational capacity within
+each layer, whereas increasing depth adds successive processing steps;
+the two can therefore improve performance through different mechanisms.
+Here, we focus on how models use additional layers and how this gives rise
+to scaling with depth. Previous work on linear-attention models ties
+power-law depth scaling to a power-law data spectrum ( Bordelon et al., 2026 ) . Yet it does not account for nonlinear attention in practical
+large language models. In contrast, empirical work on these models suggests that
+inverse-depth scaling can arise through an
+ensemble of layers with similar behavior ( Liu et al., 2026a ) , without
+explaining the underlying reason for this layerwise similarity. We therefore ask: Our research question: How does nonlinearity in attention affect depth scaling and its underlying
+mechanisms? We study this question in the common setting of in-context learning (ICL),
+where a model uses examples in its context to make predictions for a new
+query. Our tasks model the second half of an induction head’s computation:
+retrieving the token that matches the query and copying its associated
+value ( Elhage et al., 2021 ; Olsson et al., 2022 ; Lv et al., 2025 ) . To isolate the role of nonlinearity, we
+compare controlled Transformers with linear or nonlinear attention across
+independently varied data spectra. Figure 1 summarizes the resulting picture. In an easy task,
+the linear-attention model follows a spectrum-dependent power law, while a
+single-layer nonlinear-attention model is enough to solve the task. In a
+difficult task, the linear-attention model quickly plateaus, whereas the
+nonlinear-attention model exhibits inverse-depth loss scaling. Unlike the
+linear-attention model, which cannot selectively focus on relevant tokens,
+the nonlinear-attention model can attend to them directly, allowing strong
+and weak spectral directions to be learned in parallel and enabling better
+utilization of depth. Further analysis decomposes the loss into
+cross-layer and within-layer terms and connects this decomposition to the
+central limit theorem. The asymptotic
+behavior of these terms explains the origins of the loss plateau and the
+reducible loss. Finally, we relax several simplifying assumptions of the controlled setup to
+move closer to standard Transformers and observe similar signs of
+inverse-depth scaling. These results suggest that nonlinearity in attention
+can be a plausible source of depth scaling in real models and may make
+scaling less dependent on the global covariance structure of the data. Our contributions are the following: • We discover that nonlinearity in attention can qualitatively affect
+depth scaling, enabling emergent
+inverse-depth loss scaling across all tested spectra. • We explain how nonlinear attention enables parallel learning of
+strong and weak spectral directions, in contrast to the sequential learning
+behavior of linear-attention models. • We connect inverse-depth scaling to the central limit theorem
+through a loss decomposition that identifies the origins of the loss
+plateau and the gains from depth. 2 Problem Setup 2.1 Task Setup In-context learning is a common setting in which predictions rely on
+interactions among context tokens. These interactions expose the structure
+of the data, providing a useful setting for studying the origins of
+depth scaling. We consider a controlled ICL
+problem in which each context contains P P inputs 𝒙 i ∈ ℝ d {\bm{x}}_{i}\in\mathbb{R}^{d} with labels generated by a teacher vector 𝜷 ∈ ℝ d {\bm{\beta}}\in\mathbb{R}^{d} : y i = 𝜷 ⊤ 𝒙 i , i = 1 , … , P . y_{i}={\bm{\beta}}^{\top}{\bm{x}}_{i},\qquad i=1,\ldots,P. (1) Let λ k \lambda_{k} and ω k \omega_{k} denote the eigenvalues of the input and teacher
+covariances, respectively. To control input and task structure independently,
+we vary these spectra as λ k ∝ k − a , ω k ∝ k − b , k = 1 , … , d . \lambda_{k}\propto k^{-a},\qquad\omega_{k}\propto k^{-b},\qquad k=1,\ldots,d. (2) Here, a , b ≥ 0 a,b\geq 0 are the input-spectrum and teacher-spectrum exponents,
+respectively. They independently control how rapidly the corresponding
+variances decay across feature directions. Setting either exponent to zero
+gives an isotropic covariance for the corresponding distribution. In natural language, different contexts may share similar features but
+express them along different directions. Following Bordelon et al. (2026) , we model this variation by independently sampling
+an orthogonal rotation matrix O ∈ ℝ d × d O\in\mathbb{R}^{d\times d} for each context.
+Conditioned on O O , the input and teacher covariances are Σ = Cov ⁡ ( 𝒙 i ∣ O ) = O ​ diag ⁡ ( λ 1 , … , λ d ) ​ O ⊤ , Ω = Cov ⁡ ( 𝜷 ∣ O ) = O ​ diag ⁡ ( ω 1 , … , ω d ) ​ O ⊤ . \begin{gathered}\Sigma=\operatorname{Cov}({\bm{x}}_{i}\mid O)=O\operatorname{diag}(\lambda_{1},\ldots,\lambda_{d})O^{\top},\\
+\Omega=\operatorname{Cov}({\bm{\beta}}\mid O)=O\operatorname{diag}(\omega_{1},\ldots,\omega_{d})O^{\top}.\end{gathered} (3) Conditioned on O O , we sample the teacher vector independently of the
+context and test inputs, which are drawn i.i.d.: 𝜷 ∼ 𝒩 ⁡ ( 𝟎 , Ω ) , 𝒙 1 , … , 𝒙 P , 𝒙 test ​ ∼ i . i . d . ​ 𝒩 ​ ( 𝟎 , Σ ) . \begin{gathered}{\bm{\beta}}\sim\mathcal{N}\!\left(\bm{0},\Omega\right),\\
+{\bm{x}}_{1},\ldots,{\bm{x}}_{P},{\bm{x}}_{\mathrm{test}}\overset{\mathrm{i.i.d.}}{\sim}\mathcal{N}\!\left(\bm{0},\Sigma\right).\end{gathered} (4) Figure 2: Both tasks model the second half of an induction head: the easy task copies the most relevant token’s label, while the difficult task averages the labels of the top- k k relevant tokens. The model must therefore infer the relevant directions from each context
+rather than rely on fixed directions across contexts. We first construct an easy task using a widely studied ICL setting ( Garg et al., 2022 ; von Oswald et al., 2023 ; Ahn et al., 2023 ; Bordelon et al., 2026 ) .
+Given context inputs and their teacher-generated labels, the model must
+predict the label assigned to a test input by the same teacher.
+Following Bordelon et al. (2026) , we consider the infinite-context limit P → ∞ P\to\infty , in which a context token can be found arbitrarily close to
+the test token. The task can therefore be approximated by retrieving the
+closest context token and copying its label. This retrieval-and-copying
+operation corresponds to the second half of an induction-head circuit
+identified in language models ( Elhage et al., 2021 ; Olsson et al., 2022 ; Lv et al., 2025 ) .
+The task can thus be viewed, in an idealized sense, as an exact-match problem: 𝒙 test = 𝒙 j , y test ∗ = y j , j ∈ { 1 , … , P } , P → ∞ . {\bm{x}}_{\mathrm{test}}={\bm{x}}_{j},\qquad y^{*}_{\mathrm{test}}=y_{j},\qquad j\in\{1,\ldots,P\},\quad P\to\infty. (5) However, in practical ICL and language settings, prediction often requires combining information
+from multiple context tokens rather than retrieving a single one. Motivated
+by this need, we construct a difficult task that extends
+this induction-head-inspired operation from top- 1 1 retrieval to top- k k aggregation. We measure relevance by cosine similarity and average the
+selected labels. The selected index set and target are defined by S k ​ ( 𝒙 test ) \displaystyle S_{k}({\bm{x}}_{\mathrm{test}}) = TopK i ∈ { 1 , … , P } ⁡ 𝒙 i ⊤ ​ 𝒙 test ‖ 𝒙 i ‖ ​ ‖ 𝒙 test ‖ , \displaystyle=\operatorname{TopK}_{i\in\{1,\ldots,P\}}\frac{{\bm{x}}_{i}^{\top}{\bm{x}}_{\mathrm{test}}}{\|{\bm{x}}_{i}\|\,\|{\bm{x}}_{\mathrm{test}}\|}, (6) y test ∗ \displaystyle y^{*}_{\mathrm{test}} = 1 k ​ ∑ i ∈ S k ​ ( 𝒙 test ) y i . \displaystyle=\frac{1}{k}\sum_{i\in S_{k}({\bm{x}}_{\mathrm{test}})}y_{i}. Here, TopK \operatorname{TopK} returns the indices of the k k largest scores. Figure 2 summarizes these induction-head-inspired
+top- 1 1 copying and top- k k aggregation tasks. (a) Fixed a = 2 a=2 (b) Fixed b = 2 b=2 (c) Normalized mode-wise loss Figure 3: On the easy task, the linear-attention model exhibits spectrum-dependent
+depth scaling and learns spectral modes sequentially.
+(a) Varying b b at fixed a = 2 a=2 . (b) Varying a a at fixed b = 2 b=2 .
+Dashed curves show power-law fits, with the corresponding exponents indicated.
+(c) Normalized loss of representative spectral modes. Values below 2 % 2\% are displayed at the threshold marked by the dashed line. (a) Fixed b = 0 b=0 (b) Fixed a = 0 a=0 (c) Top- 1 1 attention mass, ( 1 , 0 ) (1,0) Figure 4: A single nonlinear-attention layer solves the easy task by focusing
+on the matching token. (a) Varying a a at fixed b = 0 b=0 . (b) Varying b b at fixed a = 0 a=0 .
+(c) Top- 1 1 attention mass approaches one during training. (a) Fixed a = 0 a=0 (b) Fixed b = 0 b=0 Figure 5: On the difficult task, linear attention rapidly reaches a
+spectrum-dependent loss plateau with little benefit from further depth. (a) Varying b b at fixed a = 0 a=0 . (b) Varying a a at fixed b = 0 b=0 . (a) Fixed a = 0 a=0 (b) Fixed b = 0 b=0 (c) Shared-error term C L C_{L} at fixed b = 0 b=0 (d) Disagreement term A L − C L A_{L}-C_{L} at fixed b = 0 b=0 Figure 6: On the difficult task, nonlinear attention yields
+inverse-depth decay across all tested data spectra. (a) Varying b b at fixed a = 0 a=0 . (b) Varying a a at fixed b = 0 b=0 .
+(c,d) C L C_{L} and A L − C L A_{L}-C_{L} converge to
+spectrum-dependent constants. (a) Mode-wise raw loss (b) Normalized mode-wise reducible loss Figure 7: With nonlinear attention, strong and weak spectral modes are learned
+in parallel. (a) Different modes are learned at similar rates.
+(b) Normalized mode-wise reducible losses nearly collapse onto a common curve, indicating
+parallel learning across modes. 2.2 Model Setup Large language models combine positional encodings, multiple attention
+heads, MLP blocks, normalization, and task-specific readouts. While important
+in practice, these components make it difficult to isolate the mechanisms
+underlying depth scaling. Building on Bordelon et al. (2026) , we therefore
+use a simplified architecture that retains the components needed for
+context-dependent retrieval and label propagation, allowing a controlled
+comparison between linear and nonlinear attention. Embeddings. Each context provides P P input–label pairs ( 𝒙 i , y i ) ({\bm{x}}_{i},y_{i}) , where the teacher vector 𝜷 {\bm{\beta}} generates y i y_{i} from 𝒙 i {\bm{x}}_{i} according to equation 1 . The model has access to all
+context input–label pairs and the test input, but cannot access the test
+label. The corresponding entry at the test position is initialized to zero.
+We collect the token inputs and the
+observed labels into X = [ 𝒙 1 , … , 𝒙 P , 𝒙 test ] ∈ ℝ d × ( P + 1 ) , 𝒚 in = ( y 1 , … , y P , 0 ) ∈ ℝ 1 × ( P + 1 ) . X=[{\bm{x}}_{1},\ldots,{\bm{x}}_{P},{\bm{x}}_{\mathrm{test}}]\in\mathbb{R}^{d\times(P+1)},\qquad{\bm{y}}^{\mathrm{in}}=(y_{1},\ldots,y_{P},0)\in\mathbb{R}^{1\times(P+1)}. (7) Let N ≥ d N\geq d denote the hidden dimension, avoiding a representational
+bottleneck. Each token state lies in ℝ N \mathbb{R}^{N} . With encoder matrices W x ∈ ℝ N × d W_{x}\in\mathbb{R}^{N\times d} and W y ∈ ℝ N × 1 W_{y}\in\mathbb{R}^{N\times 1} , we encode
+input and label information into separate streams: H x = W x ​ X ∈ ℝ N × ( P + 1 ) , H y 0 = W y ​ 𝒚 in ∈ ℝ N × ( P + 1 ) . H_{x}=W_{x}X\in\mathbb{R}^{N\times(P+1)},\qquad H_{y}^{0}=W_{y}{\bm{y}}^{\mathrm{in}}\in\mathbb{R}^{N\times(P+1)}. (8) This encoding separates the input features used for token matching from
+the labels to be propagated. The input features determine which context
+tokens are relevant to the query, and attention passes their label
+information to the test token. The model has L L residual layers, indexed by ℓ ∈ { 1 , … , L } \ell\in\{1,\ldots,L\} .
+At each layer, attention uses the input features to determine how label
+information is propagated. For simplicity, we first keep H x H_{x} fixed
+across layers, while H y ℓ H_{y}^{\ell} is updated as label information is passed
+among tokens. We use layer-specific
+query and key matrices W q ℓ , W k ℓ ∈ ℝ N × N W_{q}^{\ell},W_{k}^{\ell}\in\mathbb{R}^{N\times N} and a
+shared value matrix W v ∈ ℝ N × N W_{v}\in\mathbb{R}^{N\times N} . Thus, each layer can
+select relevant tokens differently while using a common transformation
+to propagate label information. Nonlinear attention. We first define the model with nonlinear attention. We apply pre-norm to the
+input-stream hidden state for better training stability and alignment with
+practical models, and denote the normalized state by H ^ x \widehat{H}_{x} .
+At layer ℓ \ell , the
+query, key, and value representations are Q ℓ = W q ℓ H ^ x , K ℓ = W k ℓ H ^ x , V ℓ = W v H y ℓ − 1 , Q ℓ , K ℓ , V ℓ ∈ ℝ N × ( P + 1 ) . Q^{\ell}=W_{q}^{\ell}\widehat{H}_{x},\qquad K^{\ell}=W_{k}^{\ell}\widehat{H}_{x},\qquad V^{\ell}=W_{v}H_{y}^{\ell-1},\qquad Q^{\ell},K^{\ell},V^{\ell}\in\mathbb{R}^{N\times(P+1)}. (9) Let 𝖬 \mathsf{M} denote the attention-mask matrix. The attention matrix and residual
+update are A ℓ \displaystyle A^{\ell} = 𝖬 ⊙ softmax ⁡ ( ( Q ℓ ) ⊤ ​ K ℓ ) ∈ ℝ ( P + 1 ) × ( P + 1 ) , \displaystyle=\mathsf{M}\odot\operatorname{softmax}\!\left((Q^{\ell})^{\top}K^{\ell}\right)\in\mathbb{R}^{(P+1)\times(P+1)}, (10) H y ℓ \displaystyle H_{y}^{\ell} = H y ℓ − 1 + 1 L ​ V ℓ ​ ( A ℓ ) ⊤ ∈ ℝ N × ( P + 1 ) . \displaystyle=H_{y}^{\ell-1}+\frac{1}{L}V^{\ell}(A^{\ell})^{\top}\in\mathbb{R}^{N\times(P+1)}. Linear attention. The linear-attention model removes nonlinearities and retains the raw bilinear
+attention scores. Its attention matrix and residual update are A ℓ \displaystyle A^{\ell} = 1 P ​ N ​ 𝖬 ⊙ ( ( Q ℓ ) ⊤ ​ K ℓ ) ∈ ℝ ( P + 1 ) × ( P + 1 ) , \displaystyle=\frac{1}{PN}\mathsf{M}\odot\left((Q^{\ell})^{\top}K^{\ell}\right)\in\mathbb{R}^{(P+1)\times(P+1)}, (11) H y ℓ \displaystyle H_{y}^{\ell} = H y ℓ − 1 + 1 L ​ V ℓ ​ ( A ℓ ) ⊤ ∈ ℝ N × ( P + 1 ) . \displaystyle=H_{y}^{\ell-1}+\frac{1}{L}V^{\ell}(A^{\ell})^{\top}\in\mathbb{R}^{N\times(P+1)}. Attention masks. As in large language models, we use attention masks to control information
+flow between tokens. For the linear-attention model, we adopt the masking
+scheme of Bordelon et al. (2026) , allowing successive layers to extract
+and propagate information at different levels of granularity. For the nonlinear-attention model, we
+initially disable context updates to focus on how different
+layers retrieve information from a fixed context. In both models, the test
+token can attend to all context tokens to access their label information.
+Note that in the nonlinear-attention model, softmax is computed only over
+tokens that can be attended to, so disabled positions do not affect the distribution.
+Further details on the masks and context updates are given in
+Appendix C.3 . Output and loss. We obtain the prediction by applying a linear readout W o ∈ ℝ 1 × N W_{o}\in\mathbb{R}^{1\times N} to the final test-token state h y , test L h_{y,\mathrm{test}}^{L} . The model is trained to minimize the mean squared
+error over independently sampled contexts: y ^ L = W o ​ h y , test L , ℛ L = 𝔼 context ​ [ ( y ^ L − y ∗ ) 2 ] . \widehat{y}_{L}=W_{o}h_{y,\mathrm{test}}^{L},\qquad\mathcal{R}_{L}=\mathbb{E}_{\mathrm{context}}\!\left[(\widehat{y}_{L}-y^{*})^{2}\right]. (12) Throughout, ℛ L \mathcal{R}_{L} denotes the evaluation mean squared error of a
+depth- L L model; we write ℛ L ​ ( a , b ) \mathcal{R}_{L}(a,b) when making its dependence on
+the data-spectrum exponents explicit. All models are trained until the loss has converged. In
+Appendix C , we relax
+several simplifying assumptions to better reflect the architectures of
+standard Transformers and large language models, and extend our
+experiments and analyses to these settings. 3 Easy Task Analysis 3.1 Linear-Attention Model Figure 3 (a,b) shows that the
+linear-attention model’s loss on the easy task decreases with depth
+according to a power law across all tested settings, with an exponent
+that depends on the data spectra. Heuristically, we can interpret the depth- L L linear-attention model’s output as a
+polynomial in the data covariance: y ^ L = 𝜷 ⊤ ​ p L ​ ( Σ ) ​ 𝒙 test , p L ​ ( Σ ) = ∑ r = 1 L a r ​ Σ r . \widehat{y}_{L}={\bm{\beta}}^{\top}p_{L}(\Sigma){\bm{x}}_{\mathrm{test}},\qquad p_{L}(\Sigma)=\sum_{r=1}^{L}a_{r}\Sigma^{r}. (13) The target is y ∗ = 𝜷 ⊤ ​ 𝒙 test . y^{*}={\bm{\beta}}^{\top}{\bm{x}}_{\mathrm{test}}. (14) Therefore, the model needs to approximate the identity map with p L ​ ( Σ ) p_{L}(\Sigma) ; Appendix A.1 derives this
+covariance-polynomial representation.
+Greater depth allows the model to use higher powers of the covariance,
+incorporating information at different levels of granularity to improve
+the approximation. The asymptotic behavior of this approximation gives rise
+to power-law depth scaling.
+Different data spectra change the covariance Σ \Sigma in the polynomial, leading to different convergence rates with depth. This produces
+spectrum-dependent depth scaling. This mechanism also has a feature-learning interpretation. We decompose the
+power-law input covariance into individual spectral modes and normalize each
+mode’s loss, which allows us to compare how fully each
+mode has been learned. Small k k indexes stronger features
+with large eigenvalues, whereas large k k indexes weaker features with small
+eigenvalues. Figure 3 (c) reveals a clear
+separation in their learning dynamics: stronger modes are learned almost
+perfectly within a few layers, while weaker modes require substantially greater
+depth. Appendix A.4 further shows that
+individual modes can converge exponentially at different characteristic
+depths, with their superposition yielding spectrum-dependent power-law scaling. 3.2 Nonlinear-Attention Model We next evaluate the nonlinear-attention model on the easy task. Figure 4 (a,b) shows that a single-layer
+nonlinear-attention model achieves zero loss on the easy task across all
+tested data spectra. Unlike the spectrum-dependent improvement
+of the linear-attention model, its performance does not improve further
+with depth. The key distinction is that nonlinear attention can selectively focus on
+the relevant token in each context, whereas linear attention cannot fully
+exclude contributions from irrelevant tokens. During training, the queries
+and keys attain large norms, amplifying differences between attention
+logits and placing softmax in an effectively low-temperature regime.
+Almost all attention is then assigned to the matching token, allowing its
+label to be copied in a single layer. Figure 4 (c) supports
+this explanation: during training, attention shifts from a nearly uniform
+distribution toward the top- 1 1 token, whose attention mass approaches one. The same
+qualitative behavior holds across the tested spectra. 4 Difficult Task Analysis 4.1 Linear-Attention Model We next evaluate the linear-attention model on the difficult task.
+Here, we choose k = 2 k=2 as a representative case of top- k k aggregation.
+Figure 5 (a,b) shows that the loss reaches a
+spectrum-dependent plateau within one or two layers. Unlike the continued
+improvement on the easy task, additional depth provides little further
+benefit. Intuitively, the selected tokens vary across contexts, so their average
+fluctuates around a shared mean. The target therefore contains a predictable
+component and a context-specific deviation. Linear attention can capture
+the shared component, but lacks the context-specific token selection needed
+to fully recover the deviation. This leaves an irreducible loss that sets
+the plateau. We analyze the reducible part using the covariance-polynomial formulation
+in Section 3.1 . The prediction retains the same form,
+while the predictable target has the leading-order form y ^ L = 𝜷 ⊤ ​ p L ​ ( Σ ) ​ 𝒙 test , y ¯ ∗ ∝ 𝜷 ⊤ ​ Σ ​ 𝒙 test , \widehat{y}_{L}={\bm{\beta}}^{\top}p_{L}(\Sigma){\bm{x}}_{\mathrm{test}},\qquad\overline{y}^{*}\propto{\bm{\beta}}^{\top}\Sigma{\bm{x}}_{\mathrm{test}}, (15) Unlike the identity map in the easy task, this leading target can already
+be represented by a degree-one polynomial. Additional depth therefore
+provides little further reduction in loss.
+Appendix A.3 provides the geometric
+illustration, detailed derivation, and comparison between predicted and
+measured loss floors. 4.2 Nonlinear-Attention Model We next evaluate the nonlinear-attention model on the same difficult task
+with k = 2 k=2 . Figure 6 (a,b) shows that additional
+depth continues to reduce the loss, in contrast to the rapid saturation
+of the linear-attention model. To quantify this depth dependence, we fit the evaluation loss to ℛ L ​ ( a , b ) = L 0 ​ ( a , b ) + c ⁡ ( a , b ) ​ L − α ⁡ ( a , b ) , \mathcal{R}_{L}(a,b)=L_{0}(a,b)+c(a,b)L^{-\alpha(a,b)}, (16) by minimizing squared residuals between the logarithms of the observed and
+modeled losses. The fitted exponents shown in
+Figure 6 (a,b) are close to one across the tested
+data spectra, indicating emergent inverse-depth scaling in the deep regime. With input and label information carried in separate streams and context
+states fixed across layers, our model admits an equivalent parallel
+representation: each layer forms a prediction from the same context, and
+the final output averages these predictions. Increasing depth therefore
+increases the number of predictors in the ensemble, suggesting an analogy
+with the central limit theorem, where averaging layer-specific fluctuations can
+yield a 1 / L 1/L decay in squared error.
+To distinguish the error reduced by ensembling from the error that remains,
+we derive the exact loss decomposition ℛ L ​ ( a , b ) = C L ​ ( a , b ) + A L ​ ( a , b ) − C L ​ ( a , b ) L . \mathcal{R}_{L}(a,b)=C_{L}(a,b)+\frac{A_{L}(a,b)-C_{L}(a,b)}{L}. (17) Here, C L C_{L} measures error shared across predictors, whereas A L − C L A_{L}-C_{L} measures pairwise differences between their errors. A detailed derivation
+is provided in Appendix B .
+Figure 6 (c,d) tracks these two terms across
+different data spectra. As depth increases, both converge to
+spectrum-dependent constants: C L ​ ( a , b ) ⟶ C ∞ ​ ( a , b ) , A L ​ ( a , b ) − C L ​ ( a , b ) ⟶ Δ ∞ ​ ( a , b ) , L → ∞ . C_{L}(a,b)\longrightarrow C_{\infty}(a,b),\qquad A_{L}(a,b)-C_{L}(a,b)\longrightarrow\Delta_{\infty}(a,b),\qquad L\to\infty. (18) The loss plateau and the depth-dependent improvement have different
+origins. The error shared across predictors cannot be
+canceled by ensembling and sets the irreducible loss within this ensemble.
+For the top- 2 2 task, this shared error reflects the mismatch between
+smooth softmax attention and the sharp target distribution ( 1 / 2 , 1 / 2 , 0 , … , 0 ) (1/2,1/2,0,\ldots,0) , which is difficult to match consistently across
+contexts. In contrast, A L − C L A_{L}-C_{L} quantifies error variation across predictors.
+Ensembling allows these errors to partially cancel,
+reducing their contribution by a factor of 1 / L 1/L and enabling continued
+improvement with depth.
+Detailed derivations and attention-mass diagnostics
+are provided in Appendices B and D.2 , respectively. We again examine individual spectral modes and normalize their excess losses
+to compare relative learning progress. Figure 7 (a)
+shows similar improvement rates across modes, and the normalized curves in
+panel (b) nearly collapse. In contrast to the linear-attention model’s
+sequential learning, nonlinear attention can focus directly on relevant
+tokens in each context and improve strong and weak features in parallel,
+even without context updates that expose progressively finer-grained
+information. Building on our analysis of the differences between linear and nonlinear
+attention, we further compare their irreducible losses on the difficult
+task. Table 1 shows that the nonlinear-attention
+model achieves a substantially lower loss floor, clearly outperforming
+the linear-attention model. Table 1: Nonlinear-attention models achieve substantially lower irreducible
+loss than linear-attention models on the difficult task. ( a , b ) (a,b) ( 0 , 0 ) (0,0) ( 0 , 0.25 ) (0,0.25) ( 0 , 0.5 ) (0,0.5) ( 0 , 1 ) (0,1) ( 0.25 , 0 ) (0.25,0) ( 0.5 , 0 ) (0.5,0) ( 1 , 0 ) (1,0) Nonlinear L 0 L_{0} 2.007 1.268 0.836 0.424 1.255 0.798 0.341 Linear L 0 L_{0} 59.853 23.055 9.766 2.504 22.962 9.501 2.120 We extend our setup toward standard Transformers by encoding inputs and labels
+in a shared space, untying the value matrix, and updating context states across
+layers. We observe similar signs of inverse-depth scaling
+(Appendix C ). These results suggest that this mechanism may
+also contribute to depth scaling in realistic models with nonlinear
+attention, where data structure need not be the dominant factor. 5 Related Work Empirical neural scaling laws relate loss to model size and dataset size, supporting performance prediction and resource allocation ( Hestness et al., 2017 ; Kaplan et al., 2020 ; Hoffmann et al., 2022 ) .
+Theoretical explanations have related them to data geometry and covariance
+spectra ( Sharma and Kaplan, 2022 ; Bahri et al., 2024 ) .
+More recent work identifies mechanisms arising from representation
+superposition and the dynamics of learning peaked distributions ( Liu et al., 2025 ; Liu et al., 2026b ; Kühn et al., 2026 ) .
+Despite these advances, much of the literature treats model size as an
+aggregate quantity rather than resolving the different contributions of
+width and depth. As a key component of model-size scaling, depth has been studied through
+several complementary accounts of how networks utilize layers.
+Compositional learning builds complex representations by successively
+combining simpler features, making hierarchical structure more efficiently
+learnable ( Bengio et al., 2013 ; LeCun et al., 2015 ; Poggio et al., 2017 ; Cagnetta et al., 2024 ) .
+The dynamical-systems perspective treats residual layers as discrete steps
+of an ordinary differential equation ( E, 2017 ; Haber and Ruthotto, 2018 ; Chen et al., 2018 ; Sander et al., 2022 ; Chizat, 2025 ) .
+The ensemble-averaging perspective views depth as the aggregation of
+related predictors ( Veit et al., 2016 ; Lu et al., 2020 ; Liu et al., 2026a ) .
+These perspectives explain how networks use depth but do not fully explain
+the origins of depth scaling. We examine how nonlinearity in attention
+shapes its underlying mechanisms and resulting scaling laws. More directly, Bordelon et al. (2026) build on the established ICL
+regression setting ( Garg et al., 2022 ; von Oswald et al., 2023 ) to derive
+spectrum-dependent depth scaling for deep linear-attention models. A line of
+theoretical work has largely focused on analytically tractable
+linear models ( Ahn et al., 2023 ; Zhang et al., 2024 ; Lu et al., 2025 ) , leaving the
+mechanisms through which nonlinear attention affects depth scaling unresolved. Liu et al. (2026a) report inverse-depth scaling in LLMs
+and connect it to ensemble averaging, without explaining why this
+ensemble-like behavior emerges. Liu and Gore (2026) further argue
+that generic mechanisms may determine scaling exponents, while data and
+architecture affect the coefficients.
+Our work complements these studies
+by explaining how nonlinear attention enables ensemble-like behavior
+across layers and gives rise to inverse-depth scaling. 6 Discussion Our results identify nonlinearity in attention as a source of depth scaling
+beyond power-law data spectra.
+Nonlinear attention can focus directly on relevant tokens in each context,
+allowing strong and weak spectral directions to be learned in parallel.
+Linear attention lacks this selective ability, tying its learning dynamics
+to global spectral strength.
+Similar focusing across layers supports an ensemble interpretation:
+aggregation reduces layer-specific errors while leaving a shared loss
+floor, connecting inverse-depth improvement to the central limit theorem.
+These findings suggest that practical depth scaling
+can originate from attention nonlinearity rather than data structure alone. Our study has many limitations.
+Our simplified architecture omits components of full LLMs, so the
+identified mechanism is not guaranteed to operate in those models.
+Although architectural extensions show similar scaling signals, a clear
+theoretical account of their mechanisms is still lacking.
+Our experiments are restricted to ICL tasks, leaving
+generalization to real-world datasets and broader task classes untested.
+The identified mechanism need not be universal or dominant, and other
+processes may produce different scaling or interact with it.
+Our analysis also does not address how depth scaling couples to model width
+and dataset size. Aggregation also raises a question about how efficiently depth is used.
+If a few layers perform the essential computation while others mainly
+average residual errors, separate parameters at every layer may be wasteful.
+Looped Transformers reuse parameters across depth ( Dehghani et al., 2019 ; Geiping et al., 2025 ) and may retain
+aggregation benefits with fewer parameters. Testing this possibility could
+guide more parameter-efficient use of depth in future language models. AI Use Statement We used generative AI tools to support brainstorming, articulate candidate
+mathematical claims, generate code under explicit human instructions, and
+assist with language editing. We did not use generative AI to generate
+synthetic datasets, conduct data analysis, or write mathematical proofs.
+All AI-assisted ideas and writing were critically reviewed by the authors,
+and all AI-generated code was independently inspected and verified. The
+authors performed the data analysis and mathematical proofs and take full
+responsibility for the final content of this work. References Ahn et al. (2023) K. Ahn, X. Cheng, H. Daneshmand, and S. Sra Transformers learn to implement preconditioned gradient descent for in-context learning . In Advances in Neural Information Processing Systems , Vol. 36 , pp. 45614–45650 . External Links: Document Cited by: §2.1 , §5 . Bahri et al. (2024) Y. Bahri, E. Dyer, J. Kaplan, J. Lee, and U. Sharma Explaining neural scaling laws . Proceedings of the National Academy of Sciences 121 ( 27 ), pp. e2311878121 . External Links: Document Cited by: §1 , §5 . Bengio et al. (2013) Y. Bengio, A. Courville, and P. Vincent Representation learning: a review and new perspectives . IEEE Transactions on Pattern Analysis and Machine Intelligence 35 ( 8 ), pp. 1798–1828 . External Links: Document Cited by: §5 . Bordelon et al. (2026) B. Bordelon, M. Letey, and C. Pehlevan Theory of scaling laws for in-context regression: depth, width, context and time . In International Conference on Learning Representations , Cited by: §A.1 , §A.2 , §A.2 , §A.2 , §A.2 , §C.3 , §1 , §2.1 , §2.1 , §2.2 , §2.2 , §5 . Cagnetta et al. (2024) F. Cagnetta, L. Petrini, U. M. Tomasini, A. Favero, and M. Wyart How deep neural networks learn compositional data: the random hierarchy model . Physical Review X 14 ( 3 ), pp. 031001 . External Links: Document Cited by: §5 . Chen et al. (2018) R. T. Q. Chen, Y. Rubanova, J. Bettencourt, and D. Duvenaud Neural ordinary differential equations . In Advances in Neural Information Processing Systems , Vol. 31 , pp. 6571–6583 . Cited by: §5 . Chizat and Bach (2018) L. Chizat and F. Bach On the global convergence of gradient descent for over-parameterized models using optimal transport . In Advances in Neural Information Processing Systems , Vol. 31 , pp. 3040–3050 . Cited by: Appendix B . Chizat (2025) L. Chizat The hidden width of deep ResNets: tight error bounds and phase diagram . arXiv preprint arXiv:2509.10167 . Cited by: §5 . Dehghani et al. (2019) M. Dehghani, S. Gouws, O. Vinyals, J. Uszkoreit, and Ł. Kaiser Universal transformers . In International Conference on Learning Representations , Cited by: §6 . E (2017) W. E A proposal on machine learning via dynamical systems . Communications in Mathematics and Statistics 5 , pp. 1–11 . External Links: Document Cited by: §5 . Elhage et al. (2021) N. Elhage, N. Nanda, C. Olsson, T. Henighan, N. Joseph, B. Mann, A. Askell, Y. Bai, A. Chen, T. Conerly, N. DasSarma, D. Drain, D. Ganguli, Z. Hatfield-Dodds, D. Hernandez, A. Jones, J. Kernion, L. Lovitt, K. Ndousse, D. Amodei, T. Brown, J. Clark, J. Kaplan, S. McCandlish, and C. Olah A mathematical framework for transformer circuits . Transformer Circuits Thread . External Links: Link Cited by: §1 , §2.1 . Garg et al. (2022) S. Garg, D. Tsipras, P. Liang, and G. Valiant What can transformers learn in-context? a case study of simple function classes . In Advances in Neural Information Processing Systems , Vol. 35 , pp. 30583–30598 . External Links: Document Cited by: §2.1 , §5 . Geiping et al. (2025) J. Geiping, S. McLeish, N. Jain, J. Kirchenbauer, S. Singh, B. R. Bartoldson, B. Kailkhura, A. Bhatele, and T. Goldstein Scaling up test-time compute with latent reasoning: a recurrent depth approach . In Advances in Neural Information Processing Systems , Vol. 38 , pp. 46242–46293 . External Links: Document Cited by: §6 . Haber and Ruthotto (2018) E. Haber and L. Ruthotto Stable architectures for deep neural networks . Inverse Problems 34 ( 1 ), pp. 014004 . External Links: Document Cited by: §5 . Hestness et al. (2017) J. Hestness, S. Narang, N. Ardalani, G. Diamos, H. Jun, H. Kianinejad, Md. M. A. Patwary, Y. Yang, and Y. Zhou Deep learning scaling is predictable, empirically . arXiv preprint arXiv:1712.00409 . Cited by: §1 , §5 . Hoffmann et al. (2022) J. Hoffmann, S. Borgeaud, A. Mensch, E. Buchatskaya, T. Cai, E. Rutherford, D. de Las Casas, L. A. Hendricks, J. Welbl, A. Clark, T. Hennigan, E. Noland, K. Millican, G. van den Driessche, B. Damoc, A. Guy, S. Osindero, K. Simonyan, E. Elsen, O. Vinyals, J. Rae, and L. Sifre An empirical analysis of compute-optimal large language model training . In Advances in Neural Information Processing Systems , Vol. 35 , pp. 30016–30030 . External Links: Document Cited by: §1 , §5 . Kaplan et al. (2020) J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei Scaling laws for neural language models . arXiv preprint arXiv:2001.08361 . Cited by: §1 , §5 . Kühn et al. (2026) M. Kühn, Y. Thelge, and B. Rosenow A boundary-layer mechanism for one-third scaling in online softmax classification . arXiv preprint arXiv:2605.22341 . Cited by: §5 . LeCun et al. (2015) Y. LeCun, Y. Bengio, and G. Hinton Deep learning . Nature 521 , pp. 436–444 . External Links: Document Cited by: §5 . Liu and Gore (2026) Y. Liu and J. Gore Neural scaling universality: if exponents are fixed, time to understand coefficients . arXiv preprint arXiv:2606.25008 . Cited by: §5 . Liu et al. (2026a) Y. Liu, S. Kangaslahti, Z. Liu, and J. Gore Inverse depth scaling from most layers being similar . In Proceedings of the 43rd International Conference on Machine Learning , Vol. 306 , pp. 77093–77118 . External Links: Link Cited by: §1 , §5 , §5 . Liu et al. (2025) Y. Liu, Z. Liu, and J. Gore Superposition yields robust neural scaling . In Advances in Neural Information Processing Systems , Vol. 38 , pp. 176757–176793 . External Links: Document Cited by: §1 , §5 . Liu et al. (2026b) Y. Liu, Z. Liu, C. Pehlevan, and J. Gore Universal one-third time scaling in learning peaked distributions . In Proceedings of the 43rd International Conference on Machine Learning , Vol. 306 , pp. 77529–77558 . External Links: Link Cited by: §5 . Lu et al. (2020) Y. Lu, C. Ma, Y. Lu, J. Lu, and L. Ying A mean-field analysis of deep ResNet and beyond: towards provable optimization via overparameterization from depth . In Proceedings of the 37th International Conference on Machine Learning , Vol. 119 , pp. 6426–6436 . External Links: Link Cited by: §5 . Lu et al. (2025) Y. M. Lu, M. Letey, J. A. Zavatone-Veth, A. Maiti, and C. Pehlevan Asymptotic theory of in-context learning by linear attention . Proceedings of the National Academy of Sciences 122 ( 28 ), pp. e2502599122 . External Links: Document Cited by: §5 . Lv et al. (2025) A. Lv, R. Xie, X. Sun, Z. Kang, and R. Yan Language models “grok” to copy . In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 2: Short Papers) , pp. 735–741 . External Links: Document Cited by: §1 , §2.1 . Mei et al. (2018) S. Mei, A. Montanari, and P. Nguyen A mean field view of the landscape of two-layer neural networks . Proceedings of the National Academy of Sciences 115 ( 33 ), pp. E7665–E7671 . External Links: Document Cited by: Appendix B . Olsson et al. (2022) C. Olsson, N. Elhage, N. Nanda, N. Joseph, N. DasSarma, T. Henighan, B. Mann, A. Askell, Y. Bai, A. Chen, T. Conerly, D. Drain, D. Ganguli, Z. Hatfield-Dodds, D. Hernandez, S. Johnston, A. Jones, J. Kernion, L. Lovitt, K. Ndousse, D. Amodei, T. Brown, J. Clark, J. Kaplan, S. McCandlish, and C. Olah In-context learning and induction heads . arXiv preprint arXiv:2209.11895 . Cited by: §1 , §2.1 . Poggio et al. (2017) T. Poggio, H. Mhaskar, L. Rosasco, B. Miranda, and Q. Liao Why and when can deep—but not shallow—networks avoid the curse of dimensionality: a review . International Journal of Automation and Computing 14 ( 5 ), pp. 503–519 . External Links: Document Cited by: §5 . Rotskoff and Vanden-Eijnden (2018) G. M. Rotskoff and E. Vanden-Eijnden Parameters as interacting particles: long time convergence and asymptotic error scaling of neural networks . In Advances in Neural Information Processing Systems , Vol. 31 , pp. 7146–7155 . Cited by: Appendix B . Sander et al. (2022) M. E. Sander, P. Ablin, and G. Peyré Do residual neural networks discretize neural ordinary differential equations? . In Advances in Neural Information Processing Systems , Vol. 35 , pp. 36520–36532 . External Links: Document Cited by: §5 . Sharma and Kaplan (2022) U. Sharma and J. Kaplan Scaling laws from the data manifold dimension . Journal of Machine Learning Research 23 ( 9 ), pp. 1–34 . Cited by: §5 . Veit et al. (2016) A. Veit, M. J. Wilber, and S. Belongie Residual networks behave like ensembles of relatively shallow networks . In Advances in Neural Information Processing Systems , Vol. 29 , pp. 550–558 . Cited by: §5 . von Oswald et al. (2023) J. von Oswald, E. Niklasson, E. Randazzo, J. Sacramento, A. Mordvintsev, A. Zhmoginov, and M. Vladymyrov Transformers learn in-context by gradient descent . In Proceedings of the 40th International Conference on Machine Learning , Vol. 202 , pp. 35151–35174 . External Links: Link Cited by: §2.1 , §5 . Zhang et al. (2024) R. Zhang, S. Frei, and P. L. Bartlett Trained transformers learn linear models in-context . Journal of Machine Learning Research 25 ( 49 ), pp. 1–55 . Cited by: §5 . Appendix A Linear-Attention Model Theory A.1 Covariance Polynomials in the Linear-Attention Model We first derive the theory of the linear-attention model on the easy task. In general, its
+output is an ordered matrix polynomial of degree at most L L in the data
+covariance. The isotropic setting analyzed by Bordelon et al. (2026) then follows as a special case of our theory. Let U U collect the context inputs, q q denote the query, and S S be the
+empirical input covariance: U = [ 𝒙 1 , … , 𝒙 P ] ∈ ℝ d × P , q = 𝒙 test ∈ ℝ d , y = U ⊤ 𝜷 , S = 1 P U U ⊤ . \begin{gathered}U=[{\bm{x}}_{1},\ldots,{\bm{x}}_{P}]\in\mathbb{R}^{d\times P},\qquad q={\bm{x}}_{\mathrm{test}}\in\mathbb{R}^{d},\\
+y=U^{\top}{\bm{\beta}},\qquad S=\frac{1}{P}UU^{\top}.\end{gathered} (19) The input and teacher covariances are Σ = O ​ diag ⁡ ( λ 1 , … , λ d ) ​ O ⊤ , Ω = O ​ diag ⁡ ( ω 1 , … , ω d ) ​ O ⊤ , \begin{gathered}\Sigma=O\operatorname{diag}(\lambda_{1},\ldots,\lambda_{d})O^{\top},\\
+\Omega=O\operatorname{diag}(\omega_{1},\ldots,\omega_{d})O^{\top},\end{gathered} where the random orthogonal rotation O O is fixed within a context and
+sampled independently across contexts. Contexts therefore share the
+same spectra but express their features in different directions.
+Within each context, conditioning on O O , the context inputs and test token
+are sampled identically and independently, while the teacher vector is
+sampled independently from its corresponding distribution: 𝒙 1 , … , 𝒙 P , 𝒙 test ​ ∼ i . i . d . ​ 𝒩 ​ ( 0 , Σ ) , 𝜷 ∼ 𝒩 ⁡ ( 0 , Ω ) . {\bm{x}}_{1},\ldots,{\bm{x}}_{P},{\bm{x}}_{\mathrm{test}}\overset{\mathrm{i.i.d.}}{\sim}\mathcal{N}(0,\Sigma),\qquad{\bm{\beta}}\sim\mathcal{N}(0,\Omega). Define the effective query–key matrix B ℓ = 1 N W x ⊤ ( W k ℓ ) ⊤ W q ℓ W x , ℓ = 1 , … , L , B_{\ell}=\frac{1}{N}W_{x}^{\top}(W_{k}^{\ell})^{\top}W_{q}^{\ell}W_{x},\qquad\ell=1,\ldots,L, (20) where N N is the hidden-state dimension. Before masking, token i i assigns context token j j the weight ( W q ℓ ​ W x ​ 𝒙 i ) ⊤ ​ ( W k ℓ ​ W x ​ 𝒙 j ) N ​ P = 𝒙 j ⊤ ​ B ℓ ​ 𝒙 i P . \frac{(W_{q}^{\ell}W_{x}{\bm{x}}_{i})^{\top}(W_{k}^{\ell}W_{x}{\bm{x}}_{j})}{NP}=\frac{{\bm{x}}_{j}^{\top}B_{\ell}{\bm{x}}_{i}}{P}. Separate the context and test label states as H y ℓ = [ Z ℓ , h ℓ ] , Z ℓ ∈ ℝ N × P , h ℓ ∈ ℝ N . H_{y}^{\ell}=[Z_{\ell},h_{\ell}],\qquad Z_{\ell}\in\mathbb{R}^{N\times P},\quad h_{\ell}\in\mathbb{R}^{N}. The linear-attention mask defined in Section 2.2 gives Z 0 \displaystyle Z_{0} = W y 𝜷 ⊤ U , h 0 = 0 , \displaystyle=W_{y}{\bm{\beta}}^{\top}U,\qquad h_{0}=0, (21) Z ℓ \displaystyle Z_{\ell} = Z ℓ − 1 − 1 L ​ P ​ W v ​ Z ℓ − 1 ​ U ⊤ ​ B ℓ ​ U , \displaystyle=Z_{\ell-1}-\frac{1}{LP}W_{v}Z_{\ell-1}U^{\top}B_{\ell}U, h ℓ \displaystyle h_{\ell} = h ℓ − 1 + 1 L ​ P ​ W v ​ Z ℓ − 1 ​ U ⊤ ​ B ℓ ​ q . \displaystyle=h_{\ell-1}+\frac{1}{LP}W_{v}Z_{\ell-1}U^{\top}B_{\ell}q. Write Z ℓ = F ℓ ​ U Z_{\ell}=F_{\ell}U , where F ℓ F_{\ell} maps inputs to context label states.
+Substituting U ​ U ⊤ / P = S UU^{\top}/P=S yields F 0 \displaystyle F_{0} = W y 𝜷 ⊤ , F ℓ ∈ ℝ N × d , \displaystyle=W_{y}{\bm{\beta}}^{\top},\qquad F_{\ell}\in\mathbb{R}^{N\times d}, (22) F ℓ \displaystyle F_{\ell} = F ℓ − 1 − 1 L ​ W v ​ F ℓ − 1 ​ S ​ B ℓ , \displaystyle=F_{\ell-1}-\frac{1}{L}W_{v}F_{\ell-1}SB_{\ell}, h ℓ − h ℓ − 1 \displaystyle h_{\ell}-h_{\ell-1} = ( F ℓ − 1 − F ℓ ) ​ q . \displaystyle=(F_{\ell-1}-F_{\ell})q. Therefore, the output is y ^ L = W o ​ ∑ ℓ = 1 L ( F ℓ − 1 − F ℓ ) ​ q = W o ​ ( F 0 − F L ) ​ q . \widehat{y}_{L}=W_{o}\sum_{\ell=1}^{L}(F_{\ell-1}-F_{\ell})q=W_{o}(F_{0}-F_{L})q. (23) The first two steps show how the polynomial is built: F 1 \displaystyle F_{1} = W y ​ 𝜷 ⊤ − 1 L ​ W v ​ W y ​ 𝜷 ⊤ ​ S ​ B 1 , \displaystyle=W_{y}{\bm{\beta}}^{\top}-\frac{1}{L}W_{v}W_{y}{\bm{\beta}}^{\top}SB_{1}, F 2 \displaystyle F_{2} = W y ​ 𝜷 ⊤ − 1 L ​ W v ​ W y ​ 𝜷 ⊤ ​ ( S ​ B 1 + S ​ B 2 ) \displaystyle=W_{y}{\bm{\beta}}^{\top}-\frac{1}{L}W_{v}W_{y}{\bm{\beta}}^{\top}(SB_{1}+SB_{2}) + 1 L 2 ​ W v 2 ​ W y ​ 𝜷 ⊤ ​ S ​ B 1 ​ S ​ B 2 . \displaystyle+\frac{1}{L^{2}}W_{v}^{2}W_{y}{\bm{\beta}}^{\top}SB_{1}SB_{2}. With readout coefficients m r = W o W v r W y , r = 1 , … , L , m_{r}=W_{o}W_{v}^{r}W_{y},\qquad r=1,\ldots,L, substitution into the output gives 𝒫 L ( S ) = ∑ r = 1 L ( − 1 ) r − 1 ​ m r L r ∑ 1 ≤ ℓ 1 < ⋯ < ℓ r ≤ L S B ℓ 1 ⋯ S B ℓ r . \mathcal{P}_{L}(S)=\sum_{r=1}^{L}\frac{(-1)^{r-1}m_{r}}{L^{r}}\sum_{1\leq\ell_{1}<\cdots<\ell_{r}\leq L}SB_{\ell_{1}}\cdots SB_{\ell_{r}}. (24) The prediction and easy-task target are y ^ L = 𝜷 ⊤ ​ 𝒫 L ​ ( S ) ​ q , y ∗ = 𝜷 ⊤ ​ q . \widehat{y}_{L}={\bm{\beta}}^{\top}\mathcal{P}_{L}(S)q,\qquad y^{*}={\bm{\beta}}^{\top}q. (25) Thus learning the easy task amounts to approximating the identity on
+the relevant input directions. Define 𝒟 L ​ ( S ) = I d − 𝒫 L ​ ( S ) . \mathcal{D}_{L}(S)=I_{d}-\mathcal{P}_{L}(S). Averaging over the teacher at fixed inputs gives 𝔼 𝜷 [ ( y ^ L − y ∗ ) 2 ∣ U , q , O ] \displaystyle\mathbb{E}_{{\bm{\beta}}}[(\widehat{y}_{L}-y^{*})^{2}\mid U,q,O] = 𝔼 𝜷 [ ( 𝜷 ⊤ 𝒟 L ( S ) q ) 2 ∣ U , q , O ] \displaystyle=\mathbb{E}_{{\bm{\beta}}}[({\bm{\beta}}^{\top}\mathcal{D}_{L}(S)q)^{2}\mid U,q,O] = q ⊤ 𝒟 L ( S ) ⊤ 𝔼 [ 𝜷 𝜷 ⊤ ∣ U , q , O ] 𝒟 L ( S ) q \displaystyle=q^{\top}\mathcal{D}_{L}(S)^{\top}\mathbb{E}[{\bm{\beta}}{\bm{\beta}}^{\top}\mid U,q,O]\mathcal{D}_{L}(S)q = q ⊤ ​ 𝒟 L ​ ( S ) ⊤ ​ Ω ​ 𝒟 L ​ ( S ) ​ q . \displaystyle=q^{\top}\mathcal{D}_{L}(S)^{\top}\Omega\mathcal{D}_{L}(S)q. The evaluation loss ℛ L \mathcal{R}_{L} defined in
+equation 12 is therefore ℛ L \displaystyle\mathcal{R}_{L} = 𝔼 ⁡ [ ( y ^ L − y ∗ ) 2 ] \displaystyle=\mathbb{E}[(\widehat{y}_{L}-y^{*})^{2}] (26) = 𝔼 U , q , O ​ [ q ⊤ ​ 𝒟 L ​ ( S ) ⊤ ​ Ω ​ 𝒟 L ​ ( S ) ​ q ] . \displaystyle=\mathbb{E}_{U,q,O}[q^{\top}\mathcal{D}_{L}(S)^{\top}\Omega\mathcal{D}_{L}(S)q]. A.2 Constrained and Free Polynomial Depth Scaling Repeated updates. Following the repeated-update construction of Bordelon et al. (2026) , we
+impose isotropic matching and align the shared value map with the label
+embedding: B ℓ = κ ​ I d ( ℓ = 1 , … , L ) , W v ​ W y = v ​ W y . B_{\ell}=\kappa I_{d}\quad(\ell=1,\ldots,L),\qquad W_{v}W_{y}=vW_{y}. (27) Each degree- r r product in equation 24 then equals κ r ​ S r \kappa^{r}S^{r} , and there are ( L r ) \binom{L}{r} choices of r r layers. Hence 𝒫 L ​ ( S ) = ∑ r = 1 L ( − 1 ) r − 1 ​ m r L r ​ ( L r ) ​ κ r ​ S r = p L ​ ( S ) , p L ( λ ) = ∑ r = 1 L a r λ r , a r = ( − 1 ) r − 1 ( L r ) ( κ / L ) r m r . \begin{gathered}\mathcal{P}_{L}(S)=\sum_{r=1}^{L}\frac{(-1)^{r-1}m_{r}}{L^{r}}\binom{L}{r}\kappa^{r}S^{r}=p_{L}(S),\\
+p_{L}(\lambda)=\sum_{r=1}^{L}a_{r}\lambda^{r},\qquad a_{r}=(-1)^{r-1}\binom{L}{r}(\kappa/L)^{r}m_{r}.\end{gathered} (28) In the infinite-context limit P → ∞ P\to\infty , we use S ≈ Σ S\approx\Sigma . Thus I d − p L ​ ( Σ ) = O ​ diag ⁡ ( 1 − p L ​ ( λ 1 ) , … , 1 − p L ​ ( λ d ) ) ​ O ⊤ . I_{d}-p_{L}(\Sigma)=O\operatorname{diag}\bigl(1-p_{L}(\lambda_{1}),\ldots,1-p_{L}(\lambda_{d})\bigr)O^{\top}. Using 𝔼 ⁡ [ q ​ q ⊤ ∣ O ] = Σ \mathbb{E}[qq^{\top}\mid O]=\Sigma in
+equation 26 gives the population-covariance
+approximation ℛ L pop \mathcal{R}_{L}^{\mathrm{pop}} to ℛ L \mathcal{R}_{L} : ℛ L pop \displaystyle\mathcal{R}_{L}^{\mathrm{pop}} = 𝔼 O ​ tr ⁡ [ 𝒟 L ​ ( Σ ) ⊤ ​ Ω ​ 𝒟 L ​ ( Σ ) ​ Σ ] \displaystyle=\mathbb{E}_{O}\operatorname{tr}\!\left[\mathcal{D}_{L}(\Sigma)^{\top}\Omega\mathcal{D}_{L}(\Sigma)\Sigma\right] (29) = 𝔼 O ​ tr ⁡ [ O ​ diag ⁡ ( λ k ​ ω k ​ [ 1 − p L ​ ( λ k ) ] 2 ) k = 1 d ​ O ⊤ ] \displaystyle=\mathbb{E}_{O}\operatorname{tr}\!\left[O\operatorname{diag}\!\left(\lambda_{k}\omega_{k}[1-p_{L}(\lambda_{k})]^{2}\right)_{k=1}^{d}O^{\top}\right] = ∑ k = 1 d λ k ​ ω k ​ [ 1 − p L ​ ( λ k ) ] 2 . \displaystyle=\sum_{k=1}^{d}\lambda_{k}\omega_{k}[1-p_{L}(\lambda_{k})]^{2}. Define r L ​ ( λ ) = 1 − p L ​ ( λ ) r_{L}(\lambda)=1-p_{L}(\lambda) . Since p L ​ ( 0 ) = 0 p_{L}(0)=0 , we have r L ​ ( 0 ) = 1 r_{L}(0)=1 , and therefore deg ⁡ r L ≤ L , r L ​ ( 0 ) = 1 , ℛ L pop = ∑ k = 1 d λ k ​ ω k ​ r L ​ ( λ k ) 2 . \deg r_{L}\leq L,\qquad r_{L}(0)=1,\qquad\mathcal{R}_{L}^{\mathrm{pop}}=\sum_{k=1}^{d}\lambda_{k}\omega_{k}r_{L}(\lambda_{k})^{2}. (30) For a specific data spectrum, write λ k = c λ k − a , ω k = c ω k − b , a ≥ 0 , b ≥ 0 , ζ = a + b − 1 a ( a > 0 ) . \begin{gathered}\lambda_{k}=c_{\lambda}k^{-a},\qquad\omega_{k}=c_{\omega}k^{-b},\\
+a\geq 0,\qquad b\geq 0,\qquad\zeta=\frac{a+b-1}{a}\quad(a>0).\end{gathered} where c λ , c ω > 0 c_{\lambda},c_{\omega}>0 and λ 1 = c λ \lambda_{1}=c_{\lambda} .
+For a > 0 a>0 , the change of variables from feature index to eigenvalue is k = ( c λ / λ ) 1 / a , | d ​ k d ​ λ | = c λ 1 / a a ​ λ − 1 − 1 / a . k=(c_{\lambda}/\lambda)^{1/a},\qquad\left|\frac{dk}{d\lambda}\right|=\frac{c_{\lambda}^{1/a}}{a}\lambda^{-1-1/a}. Substituting into equation 30 and replacing the sum by
+its continuum integral gives ℛ L pop \displaystyle\mathcal{R}_{L}^{\mathrm{pop}} = c λ ​ c ω ​ ∑ k = 1 d k − ( a + b ) ​ r L ​ ( c λ ​ k − a ) 2 \displaystyle=c_{\lambda}c_{\omega}\sum_{k=1}^{d}k^{-(a+b)}r_{L}(c_{\lambda}k^{-a})^{2} (31) ≈ c λ ​ c ω ​ ∫ 1 d k − ( a + b ) ​ r L ​ ( c λ ​ k − a ) 2 ​ 𝑑 k \displaystyle\approx c_{\lambda}c_{\omega}\int_{1}^{d}k^{-(a+b)}r_{L}(c_{\lambda}k^{-a})^{2}\,dk = c ω ​ c λ 1 − ζ a ​ ∫ λ d λ 1 λ ζ − 1 ​ r L ​ ( λ ) 2 ​ d λ . \displaystyle=\frac{c_{\omega}c_{\lambda}^{1-\zeta}}{a}\int_{\lambda_{d}}^{\lambda_{1}}\lambda^{\zeta-1}r_{L}(\lambda)^{2}\,d\lambda. For a + b > 1 a+b>1 , we have ζ > 0 \zeta>0 , which makes the continuum weight integrable
+at zero. When d d is sufficiently large, λ d \lambda_{d} is close to zero and the
+finite-dimensional cutoff does not yet affect the loss. We may then approximate
+the dense spectrum by a measure on [ 0 , λ 1 ] [0,\lambda_{1}] . This gives ℛ L pop ∝ ∫ 0 λ 1 λ ζ − 1 ​ r L ​ ( λ ) 2 ​ 𝑑 λ . \mathcal{R}_{L}^{\mathrm{pop}}\propto\int_{0}^{\lambda_{1}}\lambda^{\zeta-1}r_{L}(\lambda)^{2}\,d\lambda. (32) Because W v W_{v} is shared across layers, m r = W o ​ W v r ​ W y ∝ v r , γ = κ ​ v . m_{r}=W_{o}W_{v}^{r}W_{y}\propto v^{r},\qquad\gamma=\kappa v. Optimizing W o ​ W y W_{o}W_{y} to 1 1 allows the repeated-update construction to
+solve the easy task in the large-depth limit. Substituting into
+equation 28 gives p L ​ ( λ ) = ∑ r = 1 L ( − 1 ) r − 1 ​ ( L r ) ​ ( γ ​ λ / L ) r = 1 − ( 1 − γ ​ λ / L ) L , r L ​ ( λ ) = ( 1 − γ ​ λ / L ) L . \begin{gathered}p_{L}(\lambda)=\sum_{r=1}^{L}(-1)^{r-1}\binom{L}{r}(\gamma\lambda/L)^{r}=1-(1-\gamma\lambda/L)^{L},\\
+r_{L}(\lambda)=(1-\gamma\lambda/L)^{L}.\end{gathered} (33) For the residual to vanish as L → ∞ L\to\infty , the scalar updates must
+contract rather than amplify positive-eigenvalue directions. At the
+largest eigenvalue this requires | 1 − γ λ 1 / L | < 1 ⟺ 0 < γ < 2 ​ L λ 1 . |1-\gamma\lambda_{1}/L|<1\quad\Longleftrightarrow\quad 0<\gamma<\frac{2L}{\lambda_{1}}. Using the optimal-scale estimate of Bordelon et al. (2026) , γ ∗ ≈ L λ 1 , γ ∗ L ≈ 1 λ 1 , \gamma^{*}\approx\frac{L}{\lambda_{1}},\qquad\frac{\gamma^{*}}{L}\approx\frac{1}{\lambda_{1}}, the continuum loss becomes, with u = 2 ​ L ​ λ / λ 1 u=2L\lambda/\lambda_{1} , ℛ L con \displaystyle\mathcal{R}_{L}^{\mathrm{con}} ≈ c ω ​ c λ 1 − ζ a ​ ∫ 0 λ 1 λ ζ − 1 ​ ( 1 − λ / λ 1 ) 2 ​ L ​ 𝑑 λ \displaystyle\approx\frac{c_{\omega}c_{\lambda}^{1-\zeta}}{a}\int_{0}^{\lambda_{1}}\lambda^{\zeta-1}(1-\lambda/\lambda_{1})^{2L}\,d\lambda (34) ∼ c ω ​ c λ 1 − ζ a ​ ( λ 1 2 ​ L ) ζ ​ ∫ 0 ∞ u ζ − 1 ​ e − u ​ 𝑑 u \displaystyle\sim\frac{c_{\omega}c_{\lambda}^{1-\zeta}}{a}\left(\frac{\lambda_{1}}{2L}\right)^{\zeta}\int_{0}^{\infty}u^{\zeta-1}e^{-u}\,du ∝ L − ζ . \displaystyle\propto L^{-\zeta}. Here, ℛ L con \mathcal{R}_{L}^{\mathrm{con}} denotes the loss of the repeated-update
+reference within the population approximation. This exponent is consistent with the
+result of Bordelon et al. (2026) . Free polynomials. We then derive the depth-scaling exponent when the polynomial coefficients are
+free by removing the repeated-update conditions in
+equation 27 . We assume only that the depth- L L predictor is an arbitrary polynomial in Σ \Sigma of degree at most L L .
+Substitution into
+equation 26 gives the freely optimized
+population-polynomial reference ℛ L free \mathcal{R}_{L}^{\mathrm{free}} : 𝒫 L ( Σ ) = p L ( Σ ) , deg p L ≤ L , p L ( 0 ) = 0 , S ≈ Σ , ℛ L pop = ∑ k = 1 d λ k ​ ω k ​ [ 1 − p L ​ ( λ k ) ] 2 , ℛ L free ∝ min deg ⁡ r ≤ L r ⁡ ( 0 ) = 1 ∫ 0 λ 1 λ ζ − 1 r ( λ ) 2 d λ , r = 1 − p L . \begin{gathered}\mathcal{P}_{L}(\Sigma)=p_{L}(\Sigma),\qquad\deg p_{L}\leq L,\qquad p_{L}(0)=0,\qquad S\approx\Sigma,\\
+\mathcal{R}_{L}^{\mathrm{pop}}=\sum_{k=1}^{d}\lambda_{k}\omega_{k}[1-p_{L}(\lambda_{k})]^{2},\\
+\mathcal{R}_{L}^{\mathrm{free}}\propto\min_{\begin{subarray}{c}\deg r\leq L\\
+r(0)=1\end{subarray}}\int_{0}^{\lambda_{1}}\lambda^{\zeta-1}r(\lambda)^{2}\,d\lambda,\qquad r=1-p_{L}.\end{gathered} (35) Let ϕ n \phi_{n} be a degree- n n polynomial orthonormal under this weight: ∫ 0 λ 1 λ ζ − 1 ​ ϕ n ​ ( λ ) ​ ϕ m ​ ( λ ) ​ 𝑑 λ = δ n ​ m , \int_{0}^{\lambda_{1}}\lambda^{\zeta-1}\phi_{n}(\lambda)\phi_{m}(\lambda)\,d\lambda=\delta_{nm}, where δ n ​ m \delta_{nm} equals one for n = m n=m and zero otherwise. Expanding
+the residual and using r ⁡ ( 0 ) = 1 r(0)=1 gives r ( λ ) = ∑ n = 0 L d n ϕ n ( λ ) , ∑ n = 0 L d n ϕ n ( 0 ) = 1 , ∫ 0 λ 1 λ ζ − 1 ​ r ​ ( λ ) 2 ​ d λ = ∑ n = 0 L d n 2 . \begin{gathered}r(\lambda)=\sum_{n=0}^{L}d_{n}\phi_{n}(\lambda),\qquad\sum_{n=0}^{L}d_{n}\phi_{n}(0)=1,\\
+\int_{0}^{\lambda_{1}}\lambda^{\zeta-1}r(\lambda)^{2}\,d\lambda=\sum_{n=0}^{L}d_{n}^{2}.\end{gathered} Cauchy–Schwarz now gives the minimum directly: 1 \displaystyle 1 = ( ∑ n = 0 L d n ​ ϕ n ​ ( 0 ) ) 2 \displaystyle=\left(\sum_{n=0}^{L}d_{n}\phi_{n}(0)\right)^{2} (36) ≤ ( ∑ n = 0 L d n 2 ) ​ ( ∑ n = 0 L ϕ n ​ ( 0 ) 2 ) . \displaystyle\leq\left(\sum_{n=0}^{L}d_{n}^{2}\right)\left(\sum_{n=0}^{L}\phi_{n}(0)^{2}\right). Equality is attained by coefficients proportional to the endpoint values: d n ∗ = ϕ n ​ ( 0 ) ∑ m = 0 L ϕ m ​ ( 0 ) 2 , ℛ L free ∝ [ ∑ n = 0 L ϕ n ​ ( 0 ) 2 ] − 1 . d_{n}^{*}=\frac{\phi_{n}(0)}{\sum_{m=0}^{L}\phi_{m}(0)^{2}},\qquad\mathcal{R}_{L}^{\mathrm{free}}\propto\left[\sum_{n=0}^{L}\phi_{n}(0)^{2}\right]^{-1}. (37) For this weight, the basis consists of shifted Jacobi polynomials: ϕ n ​ ( λ ) = 2 ​ n + ζ λ 1 ζ ​ P n ( ζ − 1 , 0 ) ​ ( 1 − 2 ​ λ / λ 1 ) , \phi_{n}(\lambda)=\sqrt{\frac{2n+\zeta}{\lambda_{1}^{\zeta}}}\,P_{n}^{(\zeta-1,0)}(1-2\lambda/\lambda_{1}), (38) where P n ( ζ − 1 , 0 ) P_{n}^{(\zeta-1,0)} is the degree- n n Jacobi polynomial.
+Using its value at 1 1 gives ϕ n ​ ( 0 ) 2 \displaystyle\phi_{n}(0)^{2} = 2 ​ n + ζ λ 1 ζ ​ [ Γ ⁡ ( n + ζ ) Γ ⁡ ( ζ ) ​ Γ ​ ( n + 1 ) ] 2 \displaystyle=\frac{2n+\zeta}{\lambda_{1}^{\zeta}}\left[\frac{\Gamma(n+\zeta)}{\Gamma(\zeta)\Gamma(n+1)}\right]^{2} ∼ 2 λ 1 ζ ​ Γ ​ ( ζ ) 2 ​ n 2 ​ ζ − 1 . \displaystyle\sim\frac{2}{\lambda_{1}^{\zeta}\Gamma(\zeta)^{2}}\,n^{2\zeta-1}. Consequently, ∑ n = 0 L ϕ n ​ ( 0 ) 2 \displaystyle\sum_{n=0}^{L}\phi_{n}(0)^{2} ∼ 2 λ 1 ζ ​ Γ ​ ( ζ ) 2 ​ ∫ 0 L n 2 ​ ζ − 1 ​ 𝑑 n \displaystyle\sim\frac{2}{\lambda_{1}^{\zeta}\Gamma(\zeta)^{2}}\int_{0}^{L}n^{2\zeta-1}\,dn (39) = L 2 ​ ζ ζ ​ λ 1 ζ ​ Γ ​ ( ζ ) 2 . \displaystyle=\frac{L^{2\zeta}}{\zeta\lambda_{1}^{\zeta}\Gamma(\zeta)^{2}}. The two polynomial families therefore give ℛ L con ∝ L − ζ , ℛ L free ∝ L − 2 ​ ζ , ζ = a + b − 1 a . \mathcal{R}_{L}^{\mathrm{con}}\propto L^{-\zeta},\qquad\mathcal{R}_{L}^{\mathrm{free}}\propto L^{-2\zeta},\qquad\zeta=\frac{a+b-1}{a}. (40) Table 2 compares these reference
+exponents with the measured values. Table 2: Measured depth-scaling exponents of the linear-attention model on
+the easy task lie between two reference values. ( a , b ) (a,b) Constrained ζ \zeta Measured α \alpha Free 2 ​ ζ 2\zeta ( 2 , 0.5 ) (2,0.5) 0.750 0.750 1.121 1.121 1.500 1.500 ( 2 , 1 ) (2,1) 1.000 1.000 1.485 1.485 2.000 2.000 ( 2 , 1.5 ) (2,1.5) 1.250 1.250 1.684 1.684 2.500 2.500 ( 2 , 2 ) (2,2) 1.500 1.500 1.987 1.987 3.000 3.000 ( 0.5 , 2 ) (0.5,2) 3.000 3.000 3.310 3.310 6.000 6.000 ( 1 , 2 ) (1,2) 2.000 2.000 2.552 2.552 4.000 4.000 ( 1.5 , 2 ) (1.5,2) 1.667 1.667 2.163 2.163 3.333 3.333 The actual model is less constrained than the repeated-update construction
+of Bordelon et al. (2026) , which relies on the two conditions in
+equation 27 , but it is not as unconstrained as the idealized
+free polynomial, whose coefficients are optimized independently. It is
+therefore reasonable for the measured exponents to lie between these two
+reference values. Note that this theoretical analysis has several requirements, including the
+population-covariance approximation S ≈ Σ S\approx\Sigma , corresponding to P → ∞ P\to\infty ; a dense spectrum with ζ > 0 \zeta>0 ; and a sufficiently large
+spectral range λ 1 / λ d \lambda_{1}/\lambda_{d} . At the evaluated depths, repeated
+updates require 1 ≪ L ≪ λ 1 / λ d 1\ll L\ll\lambda_{1}/\lambda_{d} , whereas free polynomials
+require 1 ≪ L ≪ λ 1 / λ d 1\ll L\ll\sqrt{\lambda_{1}/\lambda_{d}} . A.3 Predicting the Linear-Model Loss Floor In this subsection, we characterize the predictable component of the
+difficult-task target and the resulting irreducible loss floor for the
+linear-attention model. We further validate these theoretical predictions
+using Monte Carlo estimates. For a test token q q sampled independently of the context inputs, the
+difficult-task target is S k ​ ( q ) = TopK 1 ≤ i ≤ P ⁡ q ⊤ ​ 𝒙 i ‖ q ‖ ​ ‖ 𝒙 i ‖ , t = 1 k ∑ i ∈ S k ​ ( q ) 𝒙 i ∈ ℝ d , y ∗ = 𝜷 ⊤ t . \begin{gathered}S_{k}(q)=\operatorname{TopK}_{1\leq i\leq P}\frac{q^{\top}{\bm{x}}_{i}}{\|q\|\,\|{\bm{x}}_{i}\|},\\
+t=\frac{1}{k}\sum_{i\in S_{k}(q)}{\bm{x}}_{i}\in\mathbb{R}^{d},\qquad y^{*}={\bm{\beta}}^{\top}t.\end{gathered} (41) From Appendix A.1 , assuming S ≈ Σ S\approx\Sigma , y ^ L = 𝜷 ⊤ p L ( Σ ) q , p L ( Σ ) = ∑ r = 1 L a r Σ r . \displaystyle\widehat{y}_{L}={\bm{\beta}}^{\top}p_{L}(\Sigma)q,\qquad p_{L}(\Sigma)=\sum_{r=1}^{L}a_{r}\Sigma^{r}. (42) Write u L ​ ( q ) = p L ​ ( Σ ) ​ q u_{L}(q)=p_{L}(\Sigma)q . Since y ^ L − y ∗ = 𝜷 ⊤ ​ ( u L − t ) \widehat{y}_{L}-y^{*}={\bm{\beta}}^{\top}(u_{L}-t) , averaging first over the
+independent teacher gives 𝔼 𝜷 [ ( y ^ L − y ∗ ) 2 ∣ U , q , O ] \displaystyle\mathbb{E}_{{\bm{\beta}}}[(\widehat{y}_{L}-y^{*})^{2}\mid U,q,O] = ( t − u L ) ⊤ ​ 𝔼 ​ [ 𝜷 ​ 𝜷 ⊤ ∣ O ] ​ ( t − u L ) \displaystyle=(t-u_{L})^{\top}\mathbb{E}[{\bm{\beta}}{\bm{\beta}}^{\top}\mid O](t-u_{L}) = ( t − u L ) ⊤ ​ Ω ​ ( t − u L ) . \displaystyle=(t-u_{L})^{\top}\Omega(t-u_{L}). Thus ℛ L pop = 𝔼 ​ ‖ t − u L ‖ Ω 2 \mathcal{R}_{L}^{\mathrm{pop}}=\mathbb{E}\|t-u_{L}\|_{\Omega}^{2} ,
+where ‖ z ‖ Ω 2 = z ⊤ ​ Ω ​ z \|z\|_{\Omega}^{2}=z^{\top}\Omega z .
+At fixed q , O q,O , the selected target t t varies across contexts, whereas u L u_{L} does not. Separate its conditional mean from this variation: t ¯ = 𝔼 [ t ∣ q , O ] , δ = t − t ¯ , 𝔼 [ δ ∣ q , O ] = 0 . \begin{gathered}\bar{t}=\mathbb{E}[t\mid q,O],\qquad\delta=t-\bar{t},\\
+\mathbb{E}[\delta\mid q,O]=0.\end{gathered} Substituting t − u L = δ + ( t ¯ − u L ) t-u_{L}=\delta+(\bar{t}-u_{L}) and expanding gives ‖ t − u L ‖ Ω 2 = ‖ δ ‖ Ω 2 + ‖ t ¯ − u L ‖ Ω 2 + 2 ​ δ ⊤ ​ Ω ​ ( t ¯ − u L ) . \|t-u_{L}\|_{\Omega}^{2}=\|\delta\|_{\Omega}^{2}+\|\bar{t}-u_{L}\|_{\Omega}^{2}+2\delta^{\top}\Omega(\bar{t}-u_{L}). The cross term vanishes after conditioning because Ω \Omega and t ¯ − u L \bar{t}-u_{L} are fixed given q , O q,O : 𝔼 ⁡ [ δ ⊤ ​ Ω ​ ( t ¯ − p L ​ ( Σ ) ​ q ) ] \displaystyle\mathbb{E}\!\left[\delta^{\top}\Omega\bigl(\bar{t}-p_{L}(\Sigma)q\bigr)\right] = 𝔼 [ 𝔼 [ δ ∣ q , O ] ⊤ Ω ( t ¯ − p L ( Σ ) q ) ] \displaystyle=\mathbb{E}\!\left[\mathbb{E}[\delta\mid q,O]^{\top}\Omega\bigl(\bar{t}-p_{L}(\Sigma)q\bigr)\right] = 0 . \displaystyle=0. Hence the population risk separates into ℛ L pop \displaystyle\mathcal{R}_{L}^{\mathrm{pop}} = 𝔼 ​ ‖ t − p L ​ ( Σ ) ​ q ‖ Ω 2 \displaystyle=\mathbb{E}\|t-p_{L}(\Sigma)q\|_{\Omega}^{2} (43) = 𝔼 ​ ‖ δ ‖ Ω 2 ⏟ context-specific variation + 𝔼 ​ ‖ t ¯ − p L ​ ( Σ ) ​ q ‖ Ω 2 ⏟ polynomial approximation error . \displaystyle=\underbrace{\mathbb{E}\|\delta\|_{\Omega}^{2}}_{\text{context-specific variation}}+\underbrace{\mathbb{E}\|\bar{t}-p_{L}(\Sigma)q\|_{\Omega}^{2}}_{\text{polynomial approximation error}}. We denote the first term by ℛ irr \mathcal{R}_{\mathrm{irr}} . It is independent of
+the polynomial degree, whereas increasing the degree can reduce only the
+second term. Predictable component of the difficult-task target. Section 4.1 states that the predictable component is
+approximately proportional to Σ ​ q \Sigma q . We now derive this result by
+approximating cosine-similarity ranking with the inner-product scores s i = q ⊤ ​ 𝒙 i s_{i}=q^{\top}{\bm{x}}_{i} . Conditional on q , O q,O , the pair ( 𝒙 i , s i ) ({\bm{x}}_{i},s_{i}) is jointly
+Gaussian, with 𝔼 [ s i ∣ q , O ] = 0 , Var ( s i ∣ q , O ) = q ⊤ Σ q = : V ( q ) , Cov ( 𝒙 i , s i ∣ q , O ) = Σ q . \mathbb{E}[s_{i}\mid q,O]=0,\qquad\operatorname{Var}(s_{i}\mid q,O)=q^{\top}\Sigma q=:V(q),\qquad\operatorname{Cov}({\bm{x}}_{i},s_{i}\mid q,O)=\Sigma q. The Gaussian conditioning formula therefore gives 𝔼 [ 𝒙 i ∣ s i , q , O ] = Cov ( 𝒙 i , s i ∣ q , O ) Var ⁡ ( s i ∣ q , O ) s i = Σ ​ q V ⁡ ( q ) s i . \mathbb{E}[{\bm{x}}_{i}\mid s_{i},q,O]=\frac{\operatorname{Cov}({\bm{x}}_{i},s_{i}\mid q,O)}{\operatorname{Var}(s_{i}\mid q,O)}s_{i}=\frac{\Sigma q}{V(q)}s_{i}. (44) Let s ( 1 ) ≥ ⋯ ≥ s ( P ) s_{(1)}\geq\cdots\geq s_{(P)} be the ordered scores, and let 𝒙 ( j ) {\bm{x}}_{(j)} denote the input attaining s ( j ) s_{(j)} . Since z i = s i / V ⁡ ( q ) z_{i}=s_{i}/\sqrt{V(q)} are independent standard normal variables, define γ P , k = 𝔼 ⁡ [ 1 k ​ ∑ j = 1 k z ( j ) ] . \gamma_{P,k}=\mathbb{E}\!\left[\frac{1}{k}\sum_{j=1}^{k}z_{(j)}\right]. Applying equation 44 to the k k selected inputs
+and averaging over their ordered scores gives t ¯ ​ ( q ) \displaystyle\bar{t}(q) = 𝔼 [ 1 k ∑ j = 1 k 𝒙 ( j ) | q , O ] \displaystyle=\mathbb{E}\!\left[\frac{1}{k}\sum_{j=1}^{k}{\bm{x}}_{(j)}\Bigm|q,O\right] (45) = Σ ​ q V ⁡ ( q ) 𝔼 [ 1 k ∑ j = 1 k s ( j ) | q , O ] = γ P , k Σ ​ q q ⊤ ​ Σ ​ q . \displaystyle=\frac{\Sigma q}{V(q)}\mathbb{E}\!\left[\frac{1}{k}\sum_{j=1}^{k}s_{(j)}\Bigm|q,O\right]=\gamma_{P,k}\frac{\Sigma q}{\sqrt{q^{\top}\Sigma q}}. To remove the remaining query-dependent denominator, note that
+for q ∼ 𝒩 ⁡ ( 0 , Σ ) q\sim\mathcal{N}(0,\Sigma) , 𝔼 ⁡ [ V ⁡ ( q ) ∣ O ] = tr ⁡ ( Σ 2 ) , Var ⁡ ( V ⁡ ( q ) ∣ O ) = 2 ​ tr ⁡ ( Σ 4 ) . \mathbb{E}[V(q)\mid O]=\operatorname{tr}(\Sigma^{2}),\qquad\operatorname{Var}(V(q)\mid O)=2\operatorname{tr}(\Sigma^{4}). When 2 ​ tr ⁡ ( Σ 4 ) / tr ⁡ ( Σ 2 ) 2 ≪ 1 2\operatorname{tr}(\Sigma^{4})/\operatorname{tr}(\Sigma^{2})^{2}\ll 1 ,
+we can replace V ⁡ ( q ) V(q) by its mean. Combining this with the cosine-to-score
+approximation yields t ¯ ​ ( q ) ≈ c ​ Σ ​ q , c = γ P , k tr ⁡ ( Σ 2 ) . \bar{t}(q)\approx c\Sigma q,\qquad c=\frac{\gamma_{P,k}}{\sqrt{\operatorname{tr}(\Sigma^{2})}}. Since the teacher is independent of the selected inputs given q , O q,O , 𝔼 [ y ∗ ∣ q , 𝜷 , O ] = 𝜷 ⊤ 𝔼 [ t ∣ q , O ] ≈ c 𝜷 ⊤ Σ q . \begin{gathered}\mathbb{E}[y^{*}\mid q,{\bm{\beta}},O]={\bm{\beta}}^{\top}\mathbb{E}[t\mid q,O]\approx c\,{\bm{\beta}}^{\top}\Sigma q.\end{gathered} (46) Thus, the predictable component is proportional to Σ ​ q \Sigma q and can already
+be represented by the degree-one polynomial p 1 ​ ( Σ ) = c ​ Σ p_{1}(\Sigma)=c\Sigma . Higher
+polynomial degrees cannot remove the context-specific variation in
+equation 43 , explaining both the rapid saturation
+and the nonzero loss floor of the linear-attention model. An explicit expression for the irreducible loss. Let 𝐚 = ( a 1 , … , a L ) ⊤ \mathbf{a}=(a_{1},\ldots,a_{L})^{\top} collect the polynomial coefficients and
+define Φ L ( q ) = [ Σ q , … , Σ L q ] , p L ( Σ ) q = Φ L ( q ) 𝐚 . \displaystyle\Phi_{L}(q)=[\Sigma q,\ldots,\Sigma^{L}q],\qquad p_{L}(\Sigma)q=\Phi_{L}(q)\mathbf{a}. (47) The corresponding population loss expands as ℛ L pop ​ ( 𝐚 ) \displaystyle\mathcal{R}_{L}^{\mathrm{pop}}(\mathbf{a}) = 𝔼 ​ ‖ t − Φ L ​ ( q ) ​ 𝐚 ‖ Ω 2 \displaystyle=\mathbb{E}\|t-\Phi_{L}(q)\mathbf{a}\|_{\Omega}^{2} (48) = 𝔼 ⁡ [ t ⊤ ​ Ω ​ t ] − 2 ​ 𝐚 ⊤ ​ 𝔼 ​ [ Φ L ​ ( q ) ⊤ ​ Ω ​ t ] \displaystyle=\mathbb{E}[t^{\top}\Omega t]-2\mathbf{a}^{\top}\mathbb{E}[\Phi_{L}(q)^{\top}\Omega t] + 𝐚 ⊤ ​ 𝔼 ​ [ Φ L ​ ( q ) ⊤ ​ Ω ​ Φ L ​ ( q ) ] ​ 𝐚 \displaystyle+\mathbf{a}^{\top}\mathbb{E}[\Phi_{L}(q)^{\top}\Omega\Phi_{L}(q)]\mathbf{a} = T − 2 ​ 𝐚 ⊤ ​ h + 𝐚 ⊤ ​ G ​ 𝐚 , \displaystyle=T-2\mathbf{a}^{\top}h+\mathbf{a}^{\top}G\mathbf{a}, where T = 𝔼 ⁡ [ t ⊤ ​ Ω ​ t ] , h = 𝔼 ⁡ [ Φ L ​ ( q ) ⊤ ​ Ω ​ t ] , G = 𝔼 ⁡ [ Φ L ​ ( q ) ⊤ ​ Ω ​ Φ L ​ ( q ) ] . T=\mathbb{E}[t^{\top}\Omega t],\qquad h=\mathbb{E}[\Phi_{L}(q)^{\top}\Omega t],\qquad G=\mathbb{E}[\Phi_{L}(q)^{\top}\Omega\Phi_{L}(q)]. (49) In particular, the entries of the Gram matrix are determined by the spectra: G r ​ s = 𝔼 ⁡ [ ( Σ r ​ q ) ⊤ ​ Ω ​ ( Σ s ​ q ) ] = tr ⁡ ( Ω ​ Σ r + s + 1 ) , 1 ≤ r , s ≤ L . G_{rs}=\mathbb{E}[(\Sigma^{r}q)^{\top}\Omega(\Sigma^{s}q)]=\operatorname{tr}(\Omega\Sigma^{r+s+1}),\qquad 1\leq r,s\leq L. (50) Differentiating equation 48 with respect to 𝐚 \mathbf{a} gives the normal equations G ​ 𝐚 = h G\mathbf{a}=h . Hence 𝐚 ∗ = G † ​ h , ℛ L , ∗ pop = T − h ⊤ ​ G † ​ h . \mathbf{a}_{*}=G^{\dagger}h,\qquad\mathcal{R}_{L,*}^{\mathrm{pop}}=T-h^{\top}G^{\dagger}h. (51) The decomposition in equation 43 also gives min 𝐚 ⁡ ℛ L pop ​ ( 𝐚 ) = ℛ irr + min 𝐚 ⁡ 𝔼 ​ ‖ t ¯ − Φ L ​ ( q ) ​ 𝐚 ‖ Ω 2 . \min_{\mathbf{a}}\mathcal{R}_{L}^{\mathrm{pop}}(\mathbf{a})=\mathcal{R}_{\mathrm{irr}}+\min_{\mathbf{a}}\mathbb{E}\|\bar{t}-\Phi_{L}(q)\mathbf{a}\|_{\Omega}^{2}. (52) Under the degree-one approximation t ¯ ≈ c ​ Σ ​ q \bar{t}\approx c\Sigma q in
+equation 46 , the second term is negligible.
+Combining equation 51 and
+equation 52 therefore gives the explicit prediction ℛ irr ≈ T − h ⊤ ​ G † ​ h . \mathcal{R}_{\mathrm{irr}}\approx T-h^{\top}G^{\dagger}h. (53) We evaluate this prediction by Monte Carlo sampling in the original cosine
+task. We independently sample n n query–rotation–context triples. For sample i i , t i t_{i} is the resulting cosine-selected target and Ω i = O i ​ diag ⁡ ( ω 1 , … , ω d ) ​ O i ⊤ \Omega_{i}=O_{i}\operatorname{diag}(\omega_{1},\ldots,\omega_{d})O_{i}^{\top} .
+The hats below denote empirical estimates computed from these samples: T ^ = 1 n ∑ i = 1 n t i ⊤ Ω i t i , h ^ = 1 n ∑ i = 1 n Φ L ( q i ) ⊤ Ω i t i , G ^ = 1 n ∑ i = 1 n Φ L ( q i ) ⊤ Ω i Φ L ( q i ) , ℛ ^ irr = T ^ − h ^ ⊤ G ^ † h ^ . \begin{gathered}\widehat{T}=\frac{1}{n}\sum_{i=1}^{n}t_{i}^{\top}\Omega_{i}t_{i},\qquad\widehat{h}=\frac{1}{n}\sum_{i=1}^{n}\Phi_{L}(q_{i})^{\top}\Omega_{i}t_{i},\\
+\widehat{G}=\frac{1}{n}\sum_{i=1}^{n}\Phi_{L}(q_{i})^{\top}\Omega_{i}\Phi_{L}(q_{i}),\qquad\widehat{\mathcal{R}}_{\mathrm{irr}}=\widehat{T}-\widehat{h}^{\top}\widehat{G}^{\dagger}\widehat{h}.\end{gathered} (54) Table 3 compares this Monte Carlo prediction
+of equation 53 with the actual loss plateau of
+the trained model. Their close agreement validates the predicted irreducible
+floor. Table 3: The theoretically predicted irreducible loss closely matches the
+actual loss plateau of the linear-attention model. ( a , b ) (a,b) Theory-predicted loss Measured loss Difference k = 2 k=2 ( 0 , 0 ) (0,0) 59.3714 ± 0.0213 59.3714\pm 0.0213 59.8502 0.80 % 0.80\% ( 0.25 , 0.25 ) (0.25,0.25) 9.7004 ± 0.0049 9.7004\pm 0.0049 9.7387 0.39 % 0.39\% ( 0.5 , 0.5 ) (0.5,0.5) 2.2715 ± 0.0061 2.2715\pm 0.0061 2.3274 2.40 % 2.40\% ( 1 , 0.25 ) (1,0.25) 1.2246 ± 0.0106 1.2246\pm 0.0106 1.2259 0.11 % 0.11\% ( 1 , 1 ) (1,1) 0.4975 ± 0.0102 0.4975\pm 0.0102 0.5036 1.22 % 1.22\% k = 16 k=16 ( 0.5 , 0.5 ) (0.5,0.5) 0.3218 ± 0.0042 0.3218\pm 0.0042 0.3083 4.38 % 4.38\% ( 1 , 0 ) (1,0) 0.4481 ± 0.0086 0.4481\pm 0.0086 0.4452 0.67 % 0.67\% ( 1 , 0.25 ) (1,0.25) 0.3186 ± 0.0085 0.3186\pm 0.0085 0.3222 1.11 % 1.11\% ( 1.25 , 0 ) (1.25,0) 0.3595 ± 0.0090 0.3595\pm 0.0090 0.3659 1.75 % 1.75\% Geometric interpretation. We now provide a heuristic geometric picture of the predictable component
+and irreducible loss, using the top- 2 2 task as an example. In
+Figure 8 , the horizontal ray represents the
+query x test x_{\mathrm{test}} . The black vectors O ​ x 1 → \overrightarrow{Ox_{1}} and O ​ x 2 → \overrightarrow{Ox_{2}} are the two selected context inputs, and their average
+is the green target O ​ t → = ( x 1 + x 2 ) / 2 \overrightarrow{Ot}=(x_{1}+x_{2})/2 . The blue vector O ​ C → \overrightarrow{OC} represents the conditional mean t ¯ \bar{t} , whereas the
+red vector C ​ t → = t − t ¯ \overrightarrow{Ct}=t-\bar{t} is the context-specific residual.
+Linear attention can approximate the predictable blue component through the
+population covariance, but it lacks the context-specific selection required
+to follow the red residual for each realized context. This residual therefore
+produces the irreducible loss floor. Figure 8: The linear-attention model captures only the average predictable
+component of the difficult-task target. The green target is the average of
+the two selected inputs. Blue shows the best predictable component O ​ C → \overrightarrow{OC} ; red shows the context-specific residual. A.4 Power Laws from Mode-Wise Exponential Decay As a heuristic model of Figure 3 (c),
+we show how exponential decay at different rates can combine into a
+power law. Let feature k k have initial loss weight w k ≥ 0 w_{k}\geq 0 and
+characteristic depth τ k > 0 \tau_{k}>0 : ℛ k ( L ) = w k e − L / τ k , ℛ L = ∑ k w k e − L / τ k . \mathcal{R}_{k}(L)=w_{k}e^{-L/\tau_{k}},\qquad\mathcal{R}_{L}=\sum_{k}w_{k}e^{-L/\tau_{k}}. Assume the loss-weighted distribution of characteristic depths follows
+a power law, ρ ⁡ ( τ ) = C ​ τ − β \rho(\tau)=C\tau^{-\beta} for τ ≥ τ 0 > 0 \tau\geq\tau_{0}>0 , with C > 0 C>0 and β > 1 \beta>1 . The aggregate loss is ℛ L ≈ ∫ τ 0 ∞ ρ ( τ ) e − L / τ d τ . \mathcal{R}_{L}\approx\int_{\tau_{0}}^{\infty}\rho(\tau)e^{-L/\tau}\,d\tau. (55) With x = L / τ x=L/\tau and d ​ τ = − L ​ x − 2 ​ d ​ x d\tau=-Lx^{-2}\,dx , this becomes ℛ L \displaystyle\mathcal{R}_{L} ≈ C ​ L 1 − β ​ ∫ 0 L / τ 0 x β − 2 ​ e − x ​ 𝑑 x \displaystyle\approx CL^{1-\beta}\int_{0}^{L/\tau_{0}}x^{\beta-2}e^{-x}\,dx (56) ∼ C Γ ( β − 1 ) L − ( β − 1 ) , L ≫ τ 0 . \displaystyle\sim C\Gamma(\beta-1)L^{-(\beta-1)},\qquad L\gg\tau_{0}. Thus exponential convergence of individual features produces power-law
+depth scaling when their characteristic depths have a broad power-law
+distribution. Stronger features converge first, while weaker features
+continue to contribute as depth increases. Appendix B Nonlinear-Attention Model Theory In this section, we derive the loss decomposition for the
+nonlinear-attention model on the difficult task studied in
+Section 4.2 . We first introduce the notation. Throughout this section, 𝔼 \mathbb{E} denotes
+an expectation over contexts. Let L L be the number of layers and P P the
+number of context tokens.
+We use ℓ = 1 , … , L \ell=1,\ldots,L for layers and i = 1 , … , P i=1,\ldots,P for tokens.
+Write k k for the number of labels selected by the
+top- k k task. We measure the relevance of each context token to the test
+token using cosine similarity: s i = 𝒙 test ⊤ ​ 𝒙 i ‖ 𝒙 test ‖ 2 ​ ‖ 𝒙 i ‖ 2 , s i ( 1 ) ≥ ⋯ ≥ s i ( P ) , S k = { i ( 1 ) , … , i ( k ) } . \begin{gathered}s_{i}=\frac{{\bm{x}}_{\mathrm{test}}^{\top}{\bm{x}}_{i}}{\|{\bm{x}}_{\mathrm{test}}\|_{2}\|{\bm{x}}_{i}\|_{2}},\\
+s_{i_{(1)}}\geq\cdots\geq s_{i_{(P)}},\qquad S_{k}=\{i_{(1)},\ldots,i_{(k)}\}.\end{gathered} (57) Thus S k S_{k} contains the k k context indices closest to the test token.
+For the label column y = ( y 1 , … , y P ) ⊤ y=(y_{1},\ldots,y_{P})^{\top} , define the target row t k = ( t k , 1 , … , t k , P ) t_{k}=(t_{k,1},\ldots,t_{k,P}) by t k , i = { 1 / k , i ∈ S k , 0 , i ∉ S k , y ∗ = t k ​ y = 1 k ​ ∑ i ∈ S k y i . \begin{gathered}t_{k,i}=\begin{cases}1/k,&i\in S_{k},\\
+0,&i\notin S_{k},\end{cases}\\
+y^{*}=t_{k}y=\frac{1}{k}\sum_{i\in S_{k}}y_{i}.\end{gathered} (58) Let p ℓ ​ i p_{\ell i} be the attention weight from the test token to context
+token i i at layer ℓ \ell , with softmax normalized over the P P context sources
+since the test token does not attend to itself: p ℓ = ( p ℓ ​ 1 , … , p ℓ ​ P ) , ∑ i = 1 P p ℓ ​ i = 1 . p_{\ell}=(p_{\ell 1},\ldots,p_{\ell P}),\qquad\sum_{i=1}^{P}p_{\ell i}=1. (59) With fixed context states, each layer reads the same label column y y .
+The common scalar gain g L g_{L} includes the value map and readout: y ^ L = 1 L ​ ∑ ℓ = 1 L f ℓ , f ℓ = g L ​ p ℓ ​ y = g L ​ ∑ i = 1 P p ℓ ​ i ​ y i , g L = W o ​ W v ​ W y . \begin{gathered}\widehat{y}_{L}=\frac{1}{L}\sum_{\ell=1}^{L}f_{\ell},\\
+f_{\ell}=g_{L}p_{\ell}y=g_{L}\sum_{i=1}^{P}p_{\ell i}y_{i},\\
+g_{L}=W_{o}W_{v}W_{y}.\end{gathered} (60) Define the layer error relative to the same target as e ℓ = f ℓ − y ∗ e_{\ell}=f_{\ell}-y^{*} .
+For L > 1 L>1 , assuming finite expected squared errors, let A L = 1 L ​ ∑ ℓ = 1 L 𝔼 ⁡ [ e ℓ 2 ] , C L = 1 L ⁡ ( L − 1 ) ​ ∑ ℓ ≠ m 𝔼 ⁡ [ e ℓ ​ e m ] . \begin{gathered}A_{L}=\frac{1}{L}\sum_{\ell=1}^{L}\mathbb{E}[e_{\ell}^{2}],\\
+C_{L}=\frac{1}{L(L-1)}\sum_{\ell\neq m}\mathbb{E}[e_{\ell}e_{m}].\end{gathered} (61) The second sum is over ordered distinct pairs. Since y ^ L − y ∗ = L − 1 ​ ∑ ℓ e ℓ \widehat{y}_{L}-y^{*}=L^{-1}\sum_{\ell}e_{\ell} , expanding the square gives ℛ L \displaystyle\mathcal{R}_{L} = 𝔼 ⁡ [ ( y ^ L − y ∗ ) 2 ] \displaystyle=\mathbb{E}[(\widehat{y}_{L}-y^{*})^{2}] (62) = 1 L 2 ​ [ ∑ ℓ 𝔼 ⁡ [ e ℓ 2 ] + ∑ ℓ ≠ m 𝔼 ⁡ [ e ℓ ​ e m ] ] \displaystyle=\frac{1}{L^{2}}\left[\sum_{\ell}\mathbb{E}[e_{\ell}^{2}]+\sum_{\ell\neq m}\mathbb{E}[e_{\ell}e_{m}]\right] = A L L + L − 1 L ​ C L \displaystyle=\frac{A_{L}}{L}+\frac{L-1}{L}C_{L} = C L + A L − C L L . \displaystyle=C_{L}+\frac{A_{L}-C_{L}}{L}. Expanding pairwise differences and using equation 61 , ∑ ℓ ≠ m 𝔼 ⁡ [ ( e ℓ − e m ) 2 ] \displaystyle\sum_{\ell\neq m}\mathbb{E}[(e_{\ell}-e_{m})^{2}] = 2 ​ ( L − 1 ) ​ ∑ ℓ 𝔼 ⁡ [ e ℓ 2 ] − 2 ​ ∑ ℓ ≠ m 𝔼 ⁡ [ e ℓ ​ e m ] \displaystyle=2(L-1)\sum_{\ell}\mathbb{E}[e_{\ell}^{2}]-2\sum_{\ell\neq m}\mathbb{E}[e_{\ell}e_{m}] = 2 ​ L ​ ( L − 1 ) ​ ( A L − C L ) . \displaystyle=2L(L-1)(A_{L}-C_{L}). Dividing by 2 ​ L ​ ( L − 1 ) 2L(L-1) gives A L − C L = 1 2 ​ L ​ ( L − 1 ) ​ ∑ ℓ ≠ m 𝔼 ⁡ [ ( e ℓ − e m ) 2 ] ≥ 0 . A_{L}-C_{L}=\frac{1}{2L(L-1)}\sum_{\ell\neq m}\mathbb{E}[(e_{\ell}-e_{m})^{2}]\geq 0. (63) C L C_{L} captures the error shared across layers, whereas A L − C L A_{L}-C_{L} measures
+their disagreement. Averaging reduces the latter contribution to ( A L − C L ) / L (A_{L}-C_{L})/L . The shared component cannot be removed through aggregation
+and therefore gives rise to the irreducible loss, while differences among
+layer errors can partially cancel and produce the reducible loss. Importantly, this decomposition does not by itself imply inverse-depth scaling. We first establish the emergence of inverse-depth scaling empirically through systematic experiments and rigorous power-law fitting, and then use the decomposition to identify the components and mechanisms underlying this behavior. This decomposition relies on the parallel interpretation of our controlled
+model: the layers act as independently parameterized predictors whose
+aggregate forms the final output. A layerwise decomposition is therefore
+natural in this setting. In the generalized settings considered below,
+however, it is neither the only possible decomposition nor necessarily the
+most natural one. For example, when inputs and labels share a single stream,
+the model becomes cascaded and each layer depends on the preceding layers.
+A mean-field treatment ( Mei et al., 2018 ; Chizat and Bach, 2018 ; Rotskoff and Vanden-Eijnden, 2018 ) may then be more appropriate, separating each layer’s output into a mean
+component coupled to the other layers and a layer-specific fluctuation.
+Developing a rigorous decomposition for
+more complex systems, including large language models, remains an important
+direction for understanding the role of depth in realistic models. Appendix C Generalized Model Experiments and Analysis We now relax some design choices from the controlled model in
+Section 2.2 to move the architecture closer to standard
+Transformers and LLMs. First, the original two-stream encoding separates token
+matching from label propagation: queries and keys interact only with the
+input stream, whereas values and the output map interact only with the label
+stream. Second, all layers share a value matrix, which improves training
+stability and keeps the model concise. Third, the nonlinear-attention model
+initially keeps the context states fixed, isolating the process by which
+different layers retrieve relevant information from the context. In the
+following subsections, we relax these assumptions one at a time and conduct
+analogous experiments and analyses for each extension. C.1 Encoding Input and Label Information into One Space Section 2.2 initializes separate input and label streams, H x = W x ​ X H_{x}=W_{x}X and H y 0 = W y ​ 𝒚 in H_{y}^{0}=W_{y}{\bm{y}}^{\mathrm{in}} . In standard LLMs, token and
+label information are commonly encoded in a shared representation space. We
+therefore embed both sources of information in a shared token state: H 0 = W x ​ X + W y ​ 𝒚 in ∈ ℝ N × ( P + 1 ) . H^{0}=W_{x}X+W_{y}{\bm{y}}^{\mathrm{in}}\in\mathbb{R}^{N\times(P+1)}. (64) Queries, keys, and values are now all computed from the same evolving state: Q ℓ = W q ℓ ​ H ℓ − 1 , K ℓ = W k ℓ ​ H ℓ − 1 , V ℓ = W v ​ H ℓ − 1 . Q^{\ell}=W_{q}^{\ell}H^{\ell-1},\qquad K^{\ell}=W_{k}^{\ell}H^{\ell-1},\qquad V^{\ell}=W_{v}H^{\ell-1}. (65) For nonlinear attention, the shared state is updated as A ℓ \displaystyle A^{\ell} = 𝖬 ⊙ softmax ⁡ ( ( Q ℓ ) ⊤ ​ K ℓ ) , \displaystyle=\mathsf{M}\odot\operatorname{softmax}\!\left((Q^{\ell})^{\top}K^{\ell}\right), (66) H ℓ \displaystyle H^{\ell} = H ℓ − 1 + 1 L ​ V ℓ ​ ( A ℓ ) ⊤ . \displaystyle=H^{\ell-1}+\frac{1}{L}V^{\ell}(A^{\ell})^{\top}. Thus token matching, information propagation, and residual updates all act
+within a common representation space, and each layer operates on the state
+produced by the preceding layers. To define the two decomposition terms in this cascaded model, let z ℓ = W o ​ h test ℓ z_{\ell}=W_{o}h_{\mathrm{test}}^{\ell} denote the test-token readout after
+layer ℓ \ell . Define the base readout and layer increments as b L = z 0 , d ℓ = z ℓ − z ℓ − 1 , y ^ L = b L + ∑ ℓ = 1 L d ℓ . b_{L}=z_{0},\qquad d_{\ell}=z_{\ell}-z_{\ell-1},\qquad\widehat{y}_{L}=b_{L}+\sum_{\ell=1}^{L}d_{\ell}. (67) We can express the final prediction as an average of effective layerwise
+predictors by setting f ℓ = b L + L ​ d ℓ , e ℓ = f ℓ − y ∗ , y ^ L − y ∗ = 1 L ​ ∑ ℓ = 1 L e ℓ . f_{\ell}=b_{L}+Ld_{\ell},\qquad e_{\ell}=f_{\ell}-y^{*},\qquad\widehat{y}_{L}-y^{*}=\frac{1}{L}\sum_{\ell=1}^{L}e_{\ell}. (68) For L > 1 L>1 , the shared-error and disagreement terms are then defined as C L \displaystyle C_{L} = 1 L ⁡ ( L − 1 ) ​ ∑ ℓ ≠ m 𝔼 ⁡ [ e ℓ ​ e m ] , \displaystyle=\frac{1}{L(L-1)}\sum_{\ell\neq m}\mathbb{E}[e_{\ell}e_{m}], (69) A L − C L \displaystyle A_{L}-C_{L} = 1 2 ​ L ​ ( L − 1 ) ​ ∑ ℓ ≠ m 𝔼 ⁡ [ ( e ℓ − e m ) 2 ] \displaystyle=\frac{1}{2L(L-1)}\sum_{\ell\neq m}\mathbb{E}[(e_{\ell}-e_{m})^{2}] = 1 L − 1 ​ ∑ ℓ = 1 L 𝔼 ⁡ [ ( f ℓ − y ^ L ) 2 ] . \displaystyle=\frac{1}{L-1}\sum_{\ell=1}^{L}\mathbb{E}[(f_{\ell}-\widehat{y}_{L})^{2}]. With these definitions, the loss retains the exact identity ℛ L = C L + A L − C L L . \mathcal{R}_{L}=C_{L}+\frac{A_{L}-C_{L}}{L}. (70) We evaluate this generalized model on the difficult task.
+Figure 9 shows that C L C_{L} and A L − C L A_{L}-C_{L} continue to approach finite constants, while the loss exhibits an approximate
+inverse-depth trend beyond moderate depth. Figure 9: The single-stream nonlinear-attention model exhibits a similar
+inverse-depth scaling signal. (a) The model is evaluated under isotropic data spectra. (b,c) The
+shared-error term C L C_{L} and disagreement term A L − C L A_{L}-C_{L} both approach finite
+constants with depth. C.2 Layer-Decoupled Value Matrices In standard LLMs, value matrices are typically parameterized independently
+across layers. We therefore replace the value matrix W v W_{v} shared in
+Section 2.2 with independently parameterized matrices W v ℓ W_{v}^{\ell} , giving Q ℓ = W q ℓ ​ H x , K ℓ = W k ℓ ​ H x , V ℓ = W v ℓ ​ H y ℓ − 1 . Q^{\ell}=W_{q}^{\ell}H_{x},\qquad K^{\ell}=W_{k}^{\ell}H_{x},\qquad V^{\ell}=W_{v}^{\ell}H_{y}^{\ell-1}. (71) This modification allows each layer to apply a distinct transformation to
+the retrieved label information. Let p ℓ p_{\ell} denote the attention weights from the test token to the context
+tokens, and let y y collect their labels. The corresponding layerwise
+predictor and error are g ℓ = W o ​ W v ℓ ​ W y , f ℓ = g ℓ ​ p ℓ ​ y , e ℓ = f ℓ − y ∗ , y ^ L = 1 L ​ ∑ ℓ = 1 L f ℓ . g_{\ell}=W_{o}W_{v}^{\ell}W_{y},\qquad f_{\ell}=g_{\ell}p_{\ell}y,\qquad e_{\ell}=f_{\ell}-y^{*},\qquad\widehat{y}_{L}=\frac{1}{L}\sum_{\ell=1}^{L}f_{\ell}. (72) For L > 1 L>1 , the shared-error and disagreement terms are C L \displaystyle C_{L} = 1 L ⁡ ( L − 1 ) ​ ∑ ℓ ≠ m 𝔼 ⁡ [ e ℓ ​ e m ] , \displaystyle=\frac{1}{L(L-1)}\sum_{\ell\neq m}\mathbb{E}[e_{\ell}e_{m}], (73) A L − C L \displaystyle A_{L}-C_{L} = 1 2 ​ L ​ ( L − 1 ) ​ ∑ ℓ ≠ m 𝔼 ⁡ [ ( e ℓ − e m ) 2 ] \displaystyle=\frac{1}{2L(L-1)}\sum_{\ell\neq m}\mathbb{E}[(e_{\ell}-e_{m})^{2}] = 1 2 ​ L ​ ( L − 1 ) ​ ∑ ℓ ≠ m 𝔼 ⁡ [ ( ( g ℓ ​ p ℓ − g m ​ p m ) ​ y ) 2 ] . \displaystyle=\frac{1}{2L(L-1)}\sum_{\ell\neq m}\mathbb{E}\!\left[\bigl((g_{\ell}p_{\ell}-g_{m}p_{m})y\bigr)^{2}\right]. The loss therefore retains the exact identity ℛ L = C L + A L − C L L . \mathcal{R}_{L}=C_{L}+\frac{A_{L}-C_{L}}{L}. (74) We evaluate this generalized model on the difficult task.
+Figure 10 shows that C L C_{L} and A L − C L A_{L}-C_{L} continue to approach finite constants, while the loss displays
+an approximate inverse-depth trend beyond moderate depth. Thus, the same
+inverse-depth scaling signal remains visible after relaxing the shared-value
+assumption. Figure 10: The nonlinear-attention model with layer-specific value matrices
+exhibits a similar inverse-depth scaling signal. (a) The model is evaluated
+under isotropic data spectra.
+(b,c) The shared-error term C L C_{L} and disagreement term A L − C L A_{L}-C_{L} both
+approach finite constants with depth. C.3 Allowing Context Updates in the Nonlinear-Attention Model Our linear-attention model in Section 2.2 follows Bordelon et al. (2026) , including their attention-masking scheme.
+Let 𝟏 P ∈ ℝ P \bm{1}_{P}\in\mathbb{R}^{P} denote the all-ones vector. For a single
+test token, their mask can be written as 𝖬 = ( − 𝟏 P ​ 𝟏 P ⊤ 𝟎 P × 1 𝟏 P ⊤ 0 ) , \mathsf{M}=\begin{pmatrix}-\bm{1}_{P}\bm{1}_{P}^{\top}&\bm{0}_{P\times 1}\\
+\bm{1}_{P}^{\top}&0\end{pmatrix}, (75) where the upper-left block governs context-to-context updates, while the
+lower-left block allows the test token to attend to the context tokens.
+Intuitively, this sign structure lets linear attention extract data structure
+at progressively finer spectral resolutions. The negative context-to-context
+block preferentially subtracts components shared by highly similar context
+tokens from their label states. Dominant spectral features produce larger
+similarity-weighted updates
+and are therefore resolved earlier, whereas weaker features persist until
+greater depth and can be learned in deeper layers. This behavior is
+consistent with the sequential mode learning in
+Figure 3 (c). By contrast, the positive
+test-to-context block allows retrieved information to accumulate in the test
+token’s label state, which is initialized at zero and updated across layers. To isolate how the test token retrieves and aggregates information from the
+context, the controlled nonlinear-attention model in
+Section 2.2 initially disables context updates by setting
+the upper-left block to zero: 𝖬 ⁡ ( 0 ) = ( 𝟎 P × P 𝟎 P × 1 𝟏 P ⊤ 0 ) . \mathsf{M}(0)=\begin{pmatrix}\bm{0}_{P\times P}&\bm{0}_{P\times 1}\\
+\bm{1}_{P}^{\top}&0\end{pmatrix}. (76) Standard Transformers, however, update context representations across layers.
+To examine how these updates affect the nonlinear-attention model, we
+parameterize the previously zero context-to-context block by a trainable
+scalar m m . Specifically, we use 𝖬 ⁡ ( m ) = ( m ​ 𝟏 P ​ 𝟏 P ⊤ 𝟎 P × 1 𝟏 P ⊤ 0 ) , \mathsf{M}(m)=\begin{pmatrix}m\bm{1}_{P}\bm{1}_{P}^{\top}&\bm{0}_{P\times 1}\\
+\bm{1}_{P}^{\top}&0\end{pmatrix}, (77) where the scalar m m is shared across all layers and learned jointly with the
+other model parameters. We evaluate this generalized model on the difficult task with isotropic data
+spectra, using top- 2 2 and top- 16 16 targets.
+Figure 11 (a,b) shows qualitatively
+different depth dependence. For top- 2 2 , the loss continues to decrease
+substantially with depth and exhibits a signal consistent with inverse-depth
+scaling. For top- 16 16 , by contrast, increasing depth does not improve the
+loss. The learned context-update scalar m m provides an additional diagnostic.
+Figure 11 (c,d) shows that the learned
+scalar m m varies substantially with depth for top- 2 2 , whereas for top- 16 16 it remains near the stable negative value − 2.3 -2.3 . Figure 11: Enabling context updates preserves an inverse-depth scaling signal
+on the top- 2 2 task but not on the top- 16 16 task. Under isotropic data
+spectra, (a) the top- 2 2 loss exhibits an inverse-depth scaling signal,
+whereas (b) the top- 16 16 loss quickly saturates.
+(c,d) The learned context-update scalar m m varies with
+depth for top- 2 2 but stabilizes for top- 16 16 . To interpret this task-dependent behavior, we first derive its exact effect in a
+two-layer model. Write the label state as H y ℓ = [ Z ℓ , h ℓ ] H_{y}^{\ell}=[Z_{\ell},h_{\ell}] , where Z ℓ ∈ ℝ N × P Z_{\ell}\in\mathbb{R}^{N\times P} contains
+the context states and h ℓ ∈ ℝ N h_{\ell}\in\mathbb{R}^{N} is the test-token state. Let y = ( y 1 , … , y P ) ⊤ y=(y_{1},\ldots,y_{P})^{\top} , so that Z 0 = W y ​ y ⊤ Z_{0}=W_{y}y^{\top} and h 0 = 0 h_{0}=0 . Without
+changing the mechanism of interest we take W v = I N W_{v}=I_{N} for simplicity. Let p ℓ ∈ ℝ 1 × P p_{\ell}\in\mathbb{R}^{1\times P} denote the test-to-context attention row at
+layer ℓ \ell , and let A 1 ∈ ℝ P × P A_{1}\in\mathbb{R}^{P\times P} denote the first layer’s
+context-to-context attention matrix. Applying equation 10 with the mask in
+equation 77 gives Z 1 \displaystyle Z_{1} = Z 0 + m 2 ​ Z 0 ​ A 1 ⊤ , \displaystyle=Z_{0}+\frac{m}{2}Z_{0}A_{1}^{\top}, (78) h 1 \displaystyle h_{1} = 1 2 ​ Z 0 ​ p 1 ⊤ , \displaystyle=\frac{1}{2}Z_{0}p_{1}^{\top}, h 2 \displaystyle h_{2} = h 1 + 1 2 ​ Z 1 ​ p 2 ⊤ . \displaystyle=h_{1}+\frac{1}{2}Z_{1}p_{2}^{\top}. Substituting Z 0 = W y ​ y ⊤ Z_{0}=W_{y}y^{\top} gives h 2 = W y ​ [ 1 2 ​ ( p 1 + p 2 ) ​ y + m 4 ​ p 2 ​ A 1 ​ y ] . h_{2}=W_{y}\!\left[\frac{1}{2}(p_{1}+p_{2})y+\frac{m}{4}p_{2}A_{1}y\right]. (79) Defining the scalar readout gain g = W o ​ W y g=W_{o}W_{y} , the prediction is y ^ 2 = g 2 ​ ( p 1 + p 2 ) ​ y + g ​ m 4 ​ p 2 ​ A 1 ​ y . \widehat{y}_{2}=\frac{g}{2}(p_{1}+p_{2})y+\frac{gm}{4}p_{2}A_{1}y. (80) The first term reads the original context labels directly. The second reads
+them after A 1 A_{1} has mixed information across context tokens. For arbitrary depth, the corresponding recursion is Z ℓ \displaystyle Z_{\ell} = Z ℓ − 1 ​ ( I P + m L ​ A ℓ ⊤ ) , \displaystyle=Z_{\ell-1}\left(I_{P}+\frac{m}{L}A_{\ell}^{\top}\right), (81) h ℓ \displaystyle h_{\ell} = h ℓ − 1 + 1 L ​ Z ℓ − 1 ​ p ℓ ⊤ . \displaystyle=h_{\ell-1}+\frac{1}{L}Z_{\ell-1}p_{\ell}^{\top}. Consequently, y ^ L = g L [ p 1 y + ∑ ℓ = 2 L p ℓ ( I P + m L A ℓ − 1 ) ⋯ ( I P + m L A 1 ) y ] . \widehat{y}_{L}=\frac{g}{L}\left[p_{1}y+\sum_{\ell=2}^{L}p_{\ell}\left(I_{P}+\frac{m}{L}A_{\ell-1}\right)\cdots\left(I_{P}+\frac{m}{L}A_{1}\right)y\right]. (82) Thus, context updates affect prediction through operators I P + ( m / L ) ​ A ℓ I_{P}+(m/L)A_{\ell} . Whether and how they improve depth utilization depends on the
+spectral structure of A ℓ A_{\ell} . Figure 12 visualizes the two context attention structures.
+For the top- 2 2 task, the measured A 1 A_{1} is nearly the identity. For the
+top- 16 16 task, the measured A 1 A_{1} is broader and flatter. This contrast is
+induced by the sharpness of the target distribution. The sharp top- 2 2 target
+requires the model to preserve the identities of a few selected tokens,
+favoring well-separated embeddings and a nearly identity
+attention map. The flatter top- 16 16 target instead favors stronger coupling
+across embeddings and therefore produces a broader attention map. Figure 12: The learned context-attention structure depends strongly on the
+aggregation target. The context-attention matrix A 1 A_{1} is
+(a) sharply concentrated on the diagonal for top- 2 2 task, but (b) distributed
+broadly across context tokens for top- 16 16 task. To quantify this contrast, we model
+each measured attention matrix by an identity component I P I_{P} and a
+uniform mixing component J P J_{P} . Specifically, for k ∈ { 2 , 16 } k\in\{2,16\} , we fit ρ k \rho_{k} by least squares in A 1 ( k ) ≈ ρ k ​ I P + ( 1 − ρ k ) ​ J P , J P := 𝟏 P ​ 𝟏 P ⊤ P . A_{1}^{(k)}\approx\rho_{k}I_{P}+(1-\rho_{k})J_{P},\qquad J_{P}:=\frac{\bm{1}_{P}\bm{1}_{P}^{\top}}{P}. (83) The identity term preserves each context embedding separately, whereas J P J_{P} replaces every embedding by their common average. The fitted results are ρ 2 \displaystyle\rho_{2} = 0.9999 , \displaystyle=0.9999, R top ​ - ​ 2 2 \displaystyle R_{\mathrm{top}\text{-}2}^{2} > 0.99999 , \displaystyle>0.99999, (84) ρ 16 \displaystyle\rho_{16} = 0.0989 , \displaystyle=0.0989, R top ​ - ​ 16 2 \displaystyle R_{\mathrm{top}\text{-}16}^{2} = 0.99996 . \displaystyle=0.99996. This model therefore confirms that the
+top- 2 2 matrix is almost exactly the identity, while the top- 16 16 matrix is
+dominated by uniform cross-token mixing. For top- 2 2 , the near-identity structure gives p 2 ​ A 1 ≈ p 2 p_{2}A_{1}\approx p_{2} , and y ^ 2 ≈ g 2 ​ p 1 ​ y + g 2 ​ ( 1 + m / 2 ) ​ p 2 ​ y . \widehat{y}_{2}\approx\frac{g}{2}p_{1}y+\frac{g}{2}(1+m/2)p_{2}y. (85) The context update therefore introduces no independent token-weighting
+direction: the prediction remains an aggregation of p 1 p_{1} and p 2 p_{2} .
+Accordingly, its loss remains close to that of the fixed-context model and
+still exhibits approximate inverse-depth scaling over the observed depth
+range. For top- 16 16 , let u = 𝟏 P ⊤ / P u=\bm{1}_{P}^{\top}/P . Since p 2 ​ 𝟏 P = 1 p_{2}\bm{1}_{P}=1 , we have p 2 ​ J P = u p_{2}J_{P}=u and hence p 2 ​ A 1 ≈ ρ 16 ​ p 2 + ( 1 − ρ 16 ) ​ u , p_{2}A_{1}\approx\rho_{16}p_{2}+(1-\rho_{16})u, (86) Equation 86 shows that the context update adds
+the uniform token-weighting direction u u , beyond the direct rows p 1 p_{1} and p 2 p_{2} . Defining p ¯ = ( p 1 + p 2 ) / 2 \bar{p}=(p_{1}+p_{2})/2 , the exact two-layer prediction is y ^ 2 = g ⁡ ( p ¯ + m 4 ​ p 2 ​ A 1 ) ​ y . \widehat{y}_{2}=g\left(\bar{p}+\frac{m}{4}p_{2}A_{1}\right)y. (87) A negative m m therefore produces a global shift that subtracts the common
+attention floor, rather than merely combining more direct attention rows. This
+additional degree of freedom allows the model to achieve low loss with few
+layers, explaining its early saturation. The same argument extends to
+models with more than two layers. This distinction is also relevant to language modeling. Many language tasks
+require focusing on only a few relevant tokens and learning a sparse and peaked
+distribution. In such regimes,
+context interactions may primarily reweight information that has already been
+selected. Depth utilization can therefore remain governed by selective
+retrieval and cross-layer aggregation, making the inverse-depth mechanism
+relevant even when context representations are not fixed. Overall, these generalized models exhibit inverse-depth scaling signals that
+are qualitatively consistent with the controlled-model analysis over the
+accessible depth ranges. Training these models at much greater depths is
+substantially more computationally expensive, preventing experiments on the
+same scale as those conducted for the controlled model. We therefore interpret
+these results as evidence of similar scaling signals, rather than as a
+definitive guarantee of asymptotic inverse-depth scaling. Their appearance
+under more realistic architectural choices nevertheless suggests that the
+mechanism may remain relevant to practical models. Appendix D More Experiments and Fitting Details This section supplements the controlled-model results with additional
+experiments and provides the fitting procedures used to quantify the observed
+depth-scaling laws. We report fits for both the easy and difficult tasks,
+analyze context-dependent token selection, test broader targets and data
+spectra, and examine the convergence of the shared-error term. D.1 Power-Law Fitting Procedures We use a common log-space fitting procedure to quantify the depth-scaling
+laws in Sections 3.1 and 4.2 . Each
+spectrum is fitted independently using ℛ L = L 0 + c ​ L − α , c > 0 , α > 0 , \mathcal{R}_{L}=L_{0}+cL^{-\alpha},\qquad c>0,\quad\alpha>0, (88) where L 0 L_{0} is the asymptotic loss floor and α \alpha is the decay exponent. For observations at depths { L i } \{L_{i}\} , we minimize the squared residuals
+between the logarithms of the observed and modeled losses: ( L ^ 0 , c ^ , α ^ ) = arg ⁡ min L 0 , c , α ​ ∑ i [ log ⁡ ℛ L i − log ⁡ ( L 0 + c ​ L i − α ) ] 2 . (\widehat{L}_{0},\widehat{c},\widehat{\alpha})=\underset{L_{0},c,\alpha}{\arg\min}\sum_{i}\left[\log\mathcal{R}_{L_{i}}-\log\!\left(L_{0}+cL_{i}^{-\alpha}\right)\right]^{2}. (89) For the easy task, we set L 0 = 0 L_{0}=0 . As shown in
+Appendix A.1 , given sufficient depth, width,
+dataset size, context length, and training time, the linear-attention model can
+solve this task exactly by using a covariance polynomial to approximate the
+identity map. For the difficult task, the decomposition in
+Appendix B contains an error component shared across layers, so
+we estimate L 0 L_{0} jointly with c c and α \alpha . D.2 Complementary Token Selection Across Contexts We further compare how nonlinear-attention models of different depths perform
+on the difficult task. We train an L = 1 L=1 model and an L = 256 L=256 model on the difficult task with k = 2 k=2 under identical conditions. We then sample 10,240 10{,}240 fresh contexts independently from the data distribution and
+evaluate both models on the same set. For each context, we order the tokens by their similarity to the test token.
+Under the parallel interpretation developed in Appendix B ,
+the final output aggregates the contributions of the individual layers. We
+therefore summarize their collective token selection by the aggregated attention
+distribution and compare it with the target distribution over the ordered
+tokens. Formally, p ¯ L ( c ) = 1 L ∑ ℓ = 1 L p ℓ ( c ) , p ∗ = ( 1 / 2 , 1 / 2 , 0 , … , 0 ) , E L ​ ( c ) = ‖ p ¯ L ​ ( c ) − p ∗ ‖ 2 2 . \begin{gathered}\bar{p}_{L}(c)=\frac{1}{L}\sum_{\ell=1}^{L}p_{\ell}(c),\qquad p^{*}=(1/2,1/2,0,\ldots,0),\\
+E_{L}(c)=\|\bar{p}_{L}(c)-p^{*}\|_{2}^{2}.\end{gathered} (90) Lower values indicate more accurate identification and weighting of the two
+target tokens. For each model separately, we sort the sampled contexts by E L ​ ( c ) E_{L}(c) and denote the q q th percentile by Q L ​ ( q ) Q_{L}(q) . Thus, small q q corresponds to contexts on which a model most closely matches the target
+distribution, whereas large q q probes its high-error tail. Figure 13 (a) compares the resulting error
+distributions. Panel (b) reports Δ ​ Q ​ ( q ) = Q 1 ​ ( q ) − Q 256 ​ ( q ) , \Delta Q(q)=Q_{1}(q)-Q_{256}(q), (91) Positive Δ ​ Q ​ ( q ) \Delta Q(q) therefore indicates that the deeper model has lower
+selection loss at percentile q q . The one-layer model is slightly more accurate on the contexts
+in its lowest-error tail, but its error grows much more rapidly across harder
+contexts. The 256 256 -layer model instead markedly reduces the upper tail,
+indicating more reliable token selection across the context distribution. This pattern follows from the fact that each query–key parameterization must
+serve the entire context distribution. With only one layer, a single selection
+rule may fit some contexts particularly well but cannot identify the correct
+top- 2 2 tokens uniformly. Greater depth supplies multiple independently
+parameterized rules whose errors can be complementary across contexts. Their
+aggregation improves coverage: for a context that is difficult for one rule,
+other layers may still identify the relevant tokens, thereby reducing the
+high-error tail. The slight advantage of the one-layer model at the lowest percentiles suggests
+a possible tradeoff between specialization and coverage. A single selection rule may
+become highly accurate on a limited subset of contexts, whereas complementary
+rules across layers can cover a broader range. This observation suggests a
+testable hypothesis for settings with finitely many or clustered context
+types: different layers may specialize in different context classes, and
+their aggregation may combine these specialized behaviors. If this hypothesis
+holds, it would suggest that current architectures use depth inefficiently,
+as not every layer makes an indispensable contribution. Further exploring
+designs that exploit such layerwise specialization may help LLMs utilize
+depth better. Figure 13: Greater depth makes token selection more reliable across contexts.
+(a) Selection-loss percentiles for L = 1 L=1 and L = 256 L=256 .
+(b) Their difference Δ ​ Q ​ ( q ) = Q 1 ​ ( q ) − Q 256 ​ ( q ) \Delta Q(q)=Q_{1}(q)-Q_{256}(q) ; positive values favor L = 256 L=256 . D.3 Broader Targets and Data Spectra The main-text experiments with the nonlinear-attention model on the difficult
+task use top- 2 2 aggregation and vary one spectral parameter while fixing the
+other at zero. We now test whether the observed depth scaling depends on either
+restriction. First, we retain the top- 2 2 target but consider jointly
+structured input and task spectra, with both a a and b b nonzero. Second, we
+replace top- 2 2 aggregation with top- 16 16 aggregation, yielding a flatter
+target distribution, and evaluate several spectral settings. For each
+configuration, we fit the evaluation loss using the model and log-space
+objective defined in Appendix D.1 . (a) Top- 2 2 aggregation (b) Top- 16 16 aggregation (c) Shared error (d) Error disagreement Figure 14: Emergent inverse-depth scaling in the deep regime generalizes across broader
+targets and data spectra. (a) Performance on the top- 2 2 task with both spectral
+parameters nonzero. (b) Performance on top- 16 16 aggregation across representative
+spectra. (c) C L C_{L} and (d) A L − C L A_{L}-C_{L} converge to finite constants with depth for
+the three top- 2 2 spectra. Table 4: Fitted depth-scaling exponents remain close to one across broader
+targets and data spectra. Target ( a , b ) (a,b) L 0 L_{0} α ± SE \alpha\pm\mathrm{SE} R 2 R^{2} Top- 2 2 ( 0.25 , 0.25 ) (0.25,0.25) 0.818068 0.97 ± 0.01 0.97\pm 0.01 0.9998 ( 0.25 , 0.5 ) (0.25,0.5) 0.559694 0.93 ± 0.06 0.93\pm 0.06 0.9984 ( 0.5 , 0.5 ) (0.5,0.5) 0.382188 0.97 ± 0.01 0.97\pm 0.01 0.9999 Top- 16 16 ( 0 , 0.25 ) (0,0.25) 0.173237 0.79 ± 0.02 0.79\pm 0.02 0.9999 ( 0 , 0.5 ) (0,0.5) 0.114436 0.88 ± 0.03 0.88\pm 0.03 0.9998 ( 0.25 , 0.25 ) (0.25,0.25) 0.115248 0.81 ± 0.02 0.81\pm 0.02 0.9998 ( 0.25 , 0.5 ) (0.25,0.5) 0.079785 0.81 ± 0.04 0.81\pm 0.04 0.9994 Figure 14 shows approximately inverse-depth loss
+decay across both extensions, and Table 4 quantifies the corresponding exponents. For the jointly nonzero top- 2 2 settings, panels
+(c,d) further show that both decomposition terms approach spectrum-dependent
+finite values, matching the convergence pattern observed in the main text.
+With jointly nonzero spectra, the
+top- 2 2 exponents remain close to one. Note that the
+top- 16 16 exponents deviate relatively more
+from one at the depths considered, suggesting that the top- 16 16 task may enter
+the asymptotic inverse-depth regime only at greater depths. This contrast also
+suggests that inverse-depth scaling from cross-layer aggregation may be more
+pronounced for sparse, sharply concentrated target distributions. These results
+show that the inverse-depth scaling behavior is not restricted to specific
+spectra or target distributions. D.4 Convergence of the Shared-Error Term The direct loss fits in Section 4.2 provide empirical
+evidence for approximate inverse-depth scaling over the tested depth range.
+As a consistency check on the decomposition in Appendix B ,
+we examine how its shared-error term C L C_{L} approaches the fitted loss floor.
+For each spectrum, we fix L 0 L_{0} to the corresponding estimate in
+Table 1 and model the gap as L 0 − C L = c ​ L − α , c > 0 , α > 0 . L_{0}-C_{L}=cL^{-\alpha},\qquad c>0,\quad\alpha>0. (92) Following the log-space procedure in
+Appendix D.1 , we estimate the two parameters
+by least squares: ( c ^ , α ^ ) = arg ⁡ min c > 0 , α > 0 ​ ∑ i [ log ⁡ ( L 0 − C L i ) − log ⁡ ( c ​ L i − α ) ] 2 . (\widehat{c},\widehat{\alpha})=\underset{c>0,\,\alpha>0}{\arg\min}\sum_{i}\left[\log(L_{0}-C_{L_{i}})-\log\!\left(cL_{i}^{-\alpha}\right)\right]^{2}. (93) Table 5: The gap L 0 − C L L_{0}-C_{L} decays approximately inversely with depth
+over the fitted range. ( a , b ) (a,b) α ± SE \alpha\pm\mathrm{SE} R 2 R^{2} ( 0 , 0 ) (0,0) 0.980 ± 0.007 0.980\pm 0.007 0.99981 ( 0 , 0.25 ) (0,0.25) 0.983 ± 0.038 0.983\pm 0.038 0.99396 ( 0 , 0.5 ) (0,0.5) 0.977 ± 0.014 0.977\pm 0.014 0.99923 ( 0 , 1 ) (0,1) 0.982 ± 0.011 0.982\pm 0.011 0.99946 ( 0.25 , 0 ) (0.25,0) 0.990 ± 0.015 0.990\pm 0.015 0.99904 ( 0.5 , 0 ) (0.5,0) 0.986 ± 0.005 0.986\pm 0.005 0.99988 ( 1 , 0 ) (1,0) 0.994 ± 0.005 0.994\pm 0.005 0.99992 With L 0 L_{0} fixed by the direct loss fits, the high R 2 R^{2} values and small
+fitting uncertainties show that L 0 − C L L_{0}-C_{L} is well described by a power law
+over the tested depths. Its fitted decay exponents are close to one, consistent
+with the inverse-depth trend observed in the loss.

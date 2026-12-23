@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "splits": {
+    "train": {
+      "tokens": 127367189,
+      "documents": 27470
+    },
+    "calibration": {
+      "tokens": 6449738,
+      "documents": 1398
+    },
+    "validation": {
+      "tokens": 282338,
+      "documents": 60
+    },
+    "test": {
+      "tokens": 323334,
+      "documents": 62
+    }
+  },
+  "vocab_size": 8192,
+  "manifest_sha256": "1a1309a2b1702584deb400836ef27efe2445570fff36b7732440ed3dab62832d",
+  "scope": "Exact content and normalized title separation. Does not prove absence of paraphrases or shared passages."
+}

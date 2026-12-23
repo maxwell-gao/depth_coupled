@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: depth-coupled-research
+Version: 0.1.0
+Requires-Python: >=3.10
+Requires-Dist: torch>=2.4
+Requires-Dist: numpy>=1.26
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: ruff>=0.6; extra == "dev"

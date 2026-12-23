@@ -1,0 +1,23 @@
+{
+  "vocab": 8192,
+  "width": 256,
+  "heads": 4,
+  "context": 128,
+  "batch": 16,
+  "warmup": 200,
+  "eval_every": 1024,
+  "layers": 8,
+  "seed": 101,
+  "steps": 8192,
+  "save_steps": [
+    8192
+  ],
+  "optimizer": {
+    "family": "muon",
+    "lr": 0.08,
+    "aux_lr": 0.003,
+    "beta2": 0.95,
+    "momentum": 0.9,
+    "weight_decay": 0.0
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "purpose": "Describe validation NLL versus depth at matched training tokens and at matched estimated training compute.",
+  "scope": "Three depths and three seeds cannot identify a general depth-scaling exponent. This report does not change the H1 gate.",
+  "matched_tokens": "Compare all seeds at 268435456 training tokens.",
+  "matched_compute": "Use the smallest final estimated training FLOP count across all nine runs. Interpolate NLL between adjacent logged checkpoints in estimated training compute. Include optimizer and approximate non-matmul training arithmetic. Report evaluation costs separately in the cost report.",
+  "descriptive_fits": ["constant", "intercept plus 1/L", "intercept plus 1/L^2", "intercept plus log(L)"],
+  "fit_policy": "Unconstrained least squares on the three depth means. Report all residuals and coefficients. Do not select an exponent or extrapolate.",
+  "failure": "Refuse a report if any run is incomplete, has a different token budget, or lacks the common compute range."
+}

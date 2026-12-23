@@ -1,0 +1,19 @@
+{
+  "status": "Specified before main training and before inspection of any main trajectory.",
+  "hypothesis": "Training optimizer changes finite-budget depth curves or the rate of approach to similar loss levels.",
+  "expected": "Paired loss differences or depth-form residuals persist at matched tokens and at matched compute. A token-only advantage is not a compute advantage.",
+  "failure": "Differences do not persist across seeds, or the available budgets do not overlap. Report uncertainty and missing comparisons without extrapolation.",
+  "controls": "Both selected optimizers, all three seeds, all three original depths, constant, inverse-depth, inverse-square-depth and log-depth forms. Keep every form.",
+  "axes": ["tokens", "training_flops", "total_flops", "gpu_seconds"],
+  "interpolation": "Linear interpolation between saved evaluation points in each cost axis. Use 32 logarithmically spaced points within the common observed range. No extrapolation. Keep raw trajectories.",
+  "flops": "Training FLOPs already include replicated optimizer arithmetic. Total FLOPs add evaluation arithmetic. Do not add optimizer FLOPs twice. Arithmetic estimates exclude communication; measured time includes it.",
+  "time": "Use four times measured run wall seconds. Add wrapper runtime minus model completion runtime to every evaluation point, so all startup and cleanup cost is charged. At the last point use completion runtime, which includes the final checkpoint. This is a conservative cost convention. Report training-only time separately.",
+  "overhead": "Report development, probes, failed jobs and other research costs separately from each training frontier. Any later proposed method must include its recurring measurement cost in its frontier.",
+  "forms": "Ordinary least squares with an intercept and one fixed depth transform; constant has only an intercept. Fit means over seeds for descriptive three-depth curves. No form is selected.",
+  "heldout": "At each common budget, fit each form on depths8/16 and the other two seeds. Predict depth24 of the held seed. Report all signed and absolute residuals. These are finite-budget tests, not exponent estimates.",
+  "uncertainty": "For paired optimizer loss differences resample the three seeds with replacement2000 times, keeping depth and budget matched. Intervals describe seed variation conditional on the fixed validation windows. Budget points and repeated checkpoints are not independent replicates. Report each seed.",
+  "loss_targets": "Use NLL levels3.0,3.5,4.0,4.5,5.0. Find first crossing by linear interpolation in the relevant cost axis. Report not reached; never extrapolate.",
+  "fourth_depth": "At the final shared token budget, require strictly lower NLL with increasing depth in every seed for both optimizers. Also require at least0.01 NLL spread between the three nonconstant depth32 predictions for each optimizer. Save all four form predictions before any depth32 training. Then check the scaling-stage budget before launch. Do not use test articles to make this decision.",
+  "cost": "CPU analysis only, expected less than five minutes and2GB memory. Depth32 training needs a separate measured cost projection and reservation within the30GPU-hour scaling stage.",
+  "limits": "Three depths and three seeds cannot identify an asymptotic exponent or prove equal limiting solutions. Fixed validation articles support conditional comparisons only. Report all finite-horizon conflicts."
+}

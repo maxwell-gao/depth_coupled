@@ -1,0 +1,12 @@
+{
+  "utc": "2026-10-22T03:05:25.036180+00:00",
+  "question": "How do scalar and vector internal prediction-error moments differ between optimizers and across matched checkpoints?",
+  "hypothesis_scope": "Descriptive H3 evidence. No new confirmation gate and no change to H1 or H2 selection.",
+  "measurement": "Saved scalar NLL covariance and probability-error moments. Report A,C,A-C,C/A, diagonal variation, effective rank, leading share and layer NLL profiles. Remove duplicate readouts across direction batches.",
+  "expected": "Report both differences and near-zero contrasts. Compare optimizer pairs at matched tokens and checkpoint changes only within the same article role.",
+  "failure": "Invalid moment matrices, duplicate identities with different values, unmatched seed/article cells, or absent final spectral scores stop the report.",
+  "controls": "Same article windows, three paired seeds, matched depth and checkpoint. Pointwise hierarchical seed/article intervals. No inference from matrix entries as independent samples.",
+  "limits": "C+(A-C)/L is an exact second-moment identity and does not validate inverse-depth scaling. Different role articles are not pooled across training time. No predictor or optimizer is selected from these descriptions.",
+  "cost": "CPU-only reuse of saved primary probes, expected less than two minutes and2GB memory; no new GPU measurement.",
+  "software_checks": "Three tests passed, including duplicate direction suppression and paired checkpoint contrasts."
+}

@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "reason": "Original finite steps left the local linear regime on a calibration document. fp64 alone did not repair this. Small fp64 steps agree with an independent forward JVP.",
+  "supersedes": "Only the numerical scales and measurement precision in configs/h1_analysis.json. Scientific predictors, splits, metrics, threshold, bootstrap and H1 gate stay unchanged.",
+  "scales": [
+    0.001,
+    0.002,
+    0.004
+  ],
+  "probe_dtype": "float64",
+  "reference_scale": 0.002,
+  "max_relative_frobenius_error": 0.05,
+  "calibration_validation": "Repeat all sixteen documents of the failed calibration job once before freezing version2. Stop if unstable; do not tune the threshold.",
+  "primary_policy": "Rerun all sixty probes with version2 names. Retain all original outputs and include their costs.",
+  "test_data_status": "No primary test probe has run. No H1 prediction score has been computed."
+}

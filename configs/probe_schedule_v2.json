@@ -1,0 +1,710 @@
+{
+  "hypothesis": "Readout statistics add held-out predictive information under the frozen H1 analysis.",
+  "expected": "Stable matrices on each fixed article and direction. Predictive success is decided only by the frozen paired analysis.",
+  "failure": "Stop on any failed numerical check. Do not change predictors after test measurements.",
+  "jobs": [
+    {
+      "name": "h1_probe_fit_d8_s11_k4096_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s11/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d8_s11_k4096_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s11/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d8_s11_k8192_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s11/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d8_s11_k8192_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s11/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d8_s22_k4096_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s22/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d8_s22_k4096_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s22/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d8_s22_k8192_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s22/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d8_s22_k8192_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s22/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d8_s33_k4096_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s33/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d8_s33_k4096_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s33/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d8_s33_k8192_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s33/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d8_s33_k8192_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d8_s33/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d16_s11_k4096_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s11/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d16_s11_k4096_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s11/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d16_s11_k8192_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s11/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d16_s11_k8192_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s11/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d16_s22_k4096_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s22/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d16_s22_k4096_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s22/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d16_s22_k8192_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s22/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d16_s22_k8192_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s22/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d16_s33_k4096_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s33/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d16_s33_k4096_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s33/model/step_4096.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_fit_d16_s33_k8192_r991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s33/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_fit_d16_s33_k8192_r1991_n2",
+      "role": "fit",
+      "checkpoint": "results/h1_train_d16_s33/model/step_8192.pt",
+      "tokens": "data/wikitext103/calibration.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d8_s11_k16384_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s11/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d8_s11_k16384_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s11/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d8_s11_k32768_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s11/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d8_s11_k32768_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s11/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d8_s22_k16384_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s22/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d8_s22_k16384_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s22/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d8_s22_k32768_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s22/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d8_s22_k32768_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s22/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d8_s33_k16384_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s33/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d8_s33_k16384_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s33/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d8_s33_k32768_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s33/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d8_s33_k32768_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d8_s33/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d16_s11_k16384_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s11/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d16_s11_k16384_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s11/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d16_s11_k32768_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s11/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d16_s11_k32768_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s11/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d16_s22_k16384_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s22/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d16_s22_k16384_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s22/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d16_s22_k32768_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s22/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d16_s22_k32768_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s22/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d16_s33_k16384_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s33/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d16_s33_k16384_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s33/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d16_s33_k32768_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s33/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d16_s33_k32768_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d16_s33/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d24_s11_k16384_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s11/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d24_s11_k16384_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s11/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d24_s11_k32768_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s11/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d24_s11_k32768_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s11/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d24_s22_k16384_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s22/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d24_s22_k16384_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s22/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d24_s22_k32768_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s22/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d24_s22_k32768_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s22/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d24_s33_k16384_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s33/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d24_s33_k16384_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s33/model/step_16384.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    },
+    {
+      "name": "h1_probe_test_d24_s33_k32768_r991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s33/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 991
+    },
+    {
+      "name": "h1_probe_test_d24_s33_k32768_r1991_n2",
+      "role": "test",
+      "checkpoint": "results/h1_train_d24_s33/model/step_32768.pt",
+      "tokens": "data/wikitext103/test.bin",
+      "direction_seed": 1991
+    }
+  ],
+  "selected_documents": {
+    "calibration": [
+      {
+        "id": 830,
+        "sha256": "846e3c123aa88767ce009bf3b5d6fa2df7d12d49872f8850dbe2541b21201c20",
+        "window_starts_within_document": [
+          3440,
+          1508
+        ]
+      },
+      {
+        "id": 183,
+        "sha256": "abecb35014f2178f17026bb01007e902118d1bee69b061c57ba29d635b3b36e8",
+        "window_starts_within_document": [
+          8063,
+          5145
+        ]
+      },
+      {
+        "id": 543,
+        "sha256": "04b93da1defd739b3c33f2011c9ccec6eaa3ca053dd1ca4175a4b50206d01e08",
+        "window_starts_within_document": [
+          1952,
+          869
+        ]
+      },
+      {
+        "id": 55,
+        "sha256": "56fb59ed88e37e6ee1a1fb48dcef3f212e767aca323c274257b15e808560962c",
+        "window_starts_within_document": [
+          5006,
+          3212
+        ]
+      },
+      {
+        "id": 280,
+        "sha256": "a4f98b99c4146868d1946bf1a5f4c05adeedd2775cbe8aba28a34e22e156466b",
+        "window_starts_within_document": [
+          10343,
+          7308
+        ]
+      },
+      {
+        "id": 1035,
+        "sha256": "279a75107c22494e93225372a6df548af0bcdd11cda6ec3936c084be5d98fd57",
+        "window_starts_within_document": [
+          82,
+          137
+        ]
+      },
+      {
+        "id": 889,
+        "sha256": "7413a3fc0d504b310b0f3b9262ea60ba3949de92ff77081bdabae1ca318f545b",
+        "window_starts_within_document": [
+          6914,
+          8231
+        ]
+      },
+      {
+        "id": 667,
+        "sha256": "0dec36222cc51117536654092ff236f16280e29abff3d16bda22071360bdb169",
+        "window_starts_within_document": [
+          203,
+          1588
+        ]
+      },
+      {
+        "id": 695,
+        "sha256": "f34c32e42d0453beaab3b90e1e92d3aef4e211396ca6a310abff5f67a8e8a03b",
+        "window_starts_within_document": [
+          120,
+          4903
+        ]
+      },
+      {
+        "id": 652,
+        "sha256": "cd7e5a11ea1c152105a06211dccdc268eada02e77c3dc7f2f5199f84e70c1220",
+        "window_starts_within_document": [
+          231,
+          278
+        ]
+      },
+      {
+        "id": 143,
+        "sha256": "e1c2b638acb5e15b39b79d9da43dbfdaa473f8bfbe6771d7080cda6a5b83200c",
+        "window_starts_within_document": [
+          1623,
+          477
+        ]
+      },
+      {
+        "id": 156,
+        "sha256": "2d563c4981d63d6c8716ecd7f2deb485734bc122459186aa09d6c17755252407",
+        "window_starts_within_document": [
+          16877,
+          1287
+        ]
+      },
+      {
+        "id": 1147,
+        "sha256": "90635c2d144fcf93b4bedad60329b9d559ef427da03acf7290b2a395e51bb213",
+        "window_starts_within_document": [
+          1546,
+          971
+        ]
+      },
+      {
+        "id": 17,
+        "sha256": "8180d9e104c549ebb7b699421477a130cb5c083b53ff907849273f99011d39db",
+        "window_starts_within_document": [
+          13254,
+          13487
+        ]
+      },
+      {
+        "id": 907,
+        "sha256": "92d91ee97809739f4380a5709a281d330d39538742e0efca563c9d656d106fbe",
+        "window_starts_within_document": [
+          210,
+          36
+        ]
+      },
+      {
+        "id": 531,
+        "sha256": "1774ac507ae7e592468264ae97a4ac5e09555f4d57d603e5d27a2553296b7360",
+        "window_starts_within_document": [
+          1488,
+          621
+        ]
+      }
+    ],
+    "test": [
+      {
+        "id": 29,
+        "sha256": "0b0e32ce32f0abddaf3c784e4b9365f1135ce2ea85f6f8d0be1d12fd0f3f1d4e",
+        "window_starts_within_document": [
+          88,
+          38
+        ]
+      },
+      {
+        "id": 7,
+        "sha256": "ad080b536af09f86fd61ec794c7e0987664bc4bc801bc4c23d8d9ec53c6f81e9",
+        "window_starts_within_document": [
+          2073,
+          1323
+        ]
+      },
+      {
+        "id": 23,
+        "sha256": "3db222330563ee464d9339317ef1e5b52649c7c012e6134b03c9810b0b371880",
+        "window_starts_within_document": [
+          9338,
+          4158
+        ]
+      },
+      {
+        "id": 2,
+        "sha256": "e68ea5afe809f07d6cd4cb78a627a1c505b145c24b203203e306585c1ae8b50b",
+        "window_starts_within_document": [
+          1807,
+          1159
+        ]
+      },
+      {
+        "id": 10,
+        "sha256": "c43680684e79d41ded95388beedfaf76b46d883098ed50e5c6b004e935b2fe75",
+        "window_starts_within_document": [
+          3665,
+          2589
+        ]
+      },
+      {
+        "id": 38,
+        "sha256": "e01b3d87f8478e030441a78a08dc9ba596cd1856ef4dd76eabe9079642eea095",
+        "window_starts_within_document": [
+          678,
+          1134
+        ]
+      },
+      {
+        "id": 53,
+        "sha256": "f2e0af764b6983d9b5f8d8ff3647953c875a12bb3eda76a89e4b6e85dcac9233",
+        "window_starts_within_document": [
+          853,
+          1016
+        ]
+      },
+      {
+        "id": 26,
+        "sha256": "b5eb900b022f388825b29d9808d99859ae66020f71ae18e1a2876e7f08915786",
+        "window_starts_within_document": [
+          1728,
+          13480
+        ]
+      },
+      {
+        "id": 30,
+        "sha256": "1a2250403f707dcb94c50c7b297281eff835ba627d40f3be05ad9f82d94144cf",
+        "window_starts_within_document": [
+          115,
+          4702
+        ]
+      },
+      {
+        "id": 22,
+        "sha256": "b054d5e173237ce553e6b0d852770abac66a12ff910a20eb48fe3fdd009d23d8",
+        "window_starts_within_document": [
+          928,
+          1119
+        ]
+      },
+      {
+        "id": 57,
+        "sha256": "7e97aafedc1b599448060ab6386a692dff94560a2689a35edd372f38dad20eae",
+        "window_starts_within_document": [
+          319,
+          94
+        ]
+      },
+      {
+        "id": 5,
+        "sha256": "068221a75d0f66db52cabec77756b47d43116db7d4951c633c9e83ad6ff65243",
+        "window_starts_within_document": [
+          2307,
+          176
+        ]
+      },
+      {
+        "id": 43,
+        "sha256": "9403eadd66481843a327b7b4ffdb7328c633cf168ab0d48c7074bdd0c81a01cb",
+        "window_starts_within_document": [
+          5122,
+          3218
+        ]
+      },
+      {
+        "id": 0,
+        "sha256": "2936924d2b456db8aa2da1e64d0044044ea74996d63f502b807deace0061d4dc",
+        "window_starts_within_document": [
+          1256,
+          1278
+        ]
+      },
+      {
+        "id": 34,
+        "sha256": "4906fd23979d836b6c74c22776fa7660f34b70a0dc3f70037ca7830d4986cc0a",
+        "window_starts_within_document": [
+          8411,
+          1471
+        ]
+      },
+      {
+        "id": 18,
+        "sha256": "aa6c57e71d118d03e34cf55f06a3e4630b6be1b29fa61eb033ad9c634c67642b",
+        "window_starts_within_document": [
+          1052,
+          439
+        ]
+      }
+    ]
+  },
+  "gpu_count_per_job": 1,
+  "time_limit_seconds_per_job": 900,
+  "maximum_reserved_gpu_hours": 15.166666666666666,
+  "storage": "Eight fixed positions of raw logits; full-position matrices. Expected artifact storage below 150 GB.",
+  "numerics": {
+    "version": 2,
+    "reason": "Original finite steps left the local linear regime on a calibration document. fp64 alone did not repair this. Small fp64 steps agree with an independent forward JVP.",
+    "supersedes": "Only the numerical scales and measurement precision in configs/h1_analysis.json. Scientific predictors, splits, metrics, threshold, bootstrap and H1 gate stay unchanged.",
+    "scales": [
+      0.001,
+      0.002,
+      0.004
+    ],
+    "probe_dtype": "float64",
+    "reference_scale": 0.002,
+    "max_relative_frobenius_error": 0.05,
+    "calibration_validation": "Repeat all sixteen documents of the failed calibration job once before freezing version2. Stop if unstable; do not tune the threshold.",
+    "primary_policy": "Rerun all sixty probes with version2 names. Retain all original outputs and include their costs.",
+    "test_data_status": "No primary test probe has run. No H1 prediction score has been computed."
+  },
+  "numerical_amendment": "configs/h1_numerics_v2.json; original experiment retained in results/protocol_v1 and original run folders."
+}

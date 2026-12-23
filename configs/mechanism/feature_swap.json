@@ -1,0 +1,10 @@
+{
+  "scope": "Exploratory reuse of original test data. Not a new confirmatory test; does not change frozen new-study gates.",
+  "question": "Which input changes made the frozen candidate prediction worse against the late target?",
+  "hypothesis": "H-A and H-B diagnostic: readout-feature drift and optimizer/control-feature drift can have different effects through the fixed predictor.",
+  "measurement": "Cross early/late readout features with early/late control features using the original fixed seed-held-out coefficients. Score every prediction against the same late target. Split the total change into symmetric two-factor contributions.",
+  "expected": "One input family may account for most of the increase in prediction error.",
+  "rejection": "Contributions vary in sign or cannot separate families. Feature intervention is not a physical representation or optimizer intervention.",
+  "budget_gpu_hours": 0,
+  "limits": "Hybrid features may be outside the observed joint distribution. Attribution is to this predictor only. Readout features include global moments, not only the leading covariance mode."
+}

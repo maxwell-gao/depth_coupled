@@ -1,0 +1,28 @@
+{
+  "status": "planned_before_scientific_data",
+  "gpu_hour_limit": 200,
+  "hardware": "4 NVIDIA A100-SXM4-80GB",
+  "storage_limit_gb": 150,
+  "allocation_gpu_hours": {"software_and_data_pilot": 4, "h1_training": 100, "h1_probes_and_controls": 36, "conditional_h2": 50, "reserve": 10},
+  "phase0": {
+    "hypothesis": "The training and probe code preserves model state and gives finite outputs.",
+    "expected": "Tests pass and a four-GPU synthetic job saves a finite checkpoint.",
+    "failure": "Any failed test, nonfinite output, or failed state recovery stops scientific runs.",
+    "limit_seconds": 300,
+    "scientific_evidence": false
+  },
+  "h1": {
+    "depths": [8, 16, 24],
+    "seeds": [11, 22, 33],
+    "width": 256,
+    "context": 128,
+    "data_plan": "Download a bounded natural-text corpus of at most 2 GB. Split by document before tokenization. Save source identity, document hashes, token counts, and split hashes. Exclude duplicate documents across splits.",
+    "training_plan": "Run an 8-layer throughput pilot first. Set matched token budgets before the main runs. Save at least three checkpoints per run.",
+    "probe_plan": "Use saved AdamW states to form candidate updates on training documents. Measure readout covariance and raw CE Fisher directional Gram on separate documents. Use three finite-difference scales and independent document batches.",
+    "controls": ["layer position", "gradient norms", "update norms", "weight spectra", "local sharpness", "constant correlation", "random permutation", "shuffled readouts"],
+    "targets": ["effective rank", "leading eigenvalue share", "top eigenspace overlap"],
+    "split_plan": "Fit on seeds 11 and 22 at depths 8 and 16 using early checkpoints. Hold out seed 33, depth 24, and later checkpoints. Freeze prediction settings before held-out evaluation.",
+    "gate": "Beat the strongest basic baseline on held-out spectral prediction with uncertainty across seeds and documents. Stop after two failed held-out checkpoint groups. Numerical failure is not evidence against H1."
+  },
+  "h2": {"condition": "Run only if H1 passes.", "gate": "Improve validation NLL at matched total wall time and estimated FLOPs. Count all probes and compare tuned layerwise learning rates."}
+}

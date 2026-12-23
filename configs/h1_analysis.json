@@ -1,0 +1,23 @@
+{
+  "status": "specified_before_natural_text_model_results",
+  "hypothesis": "Readout error statistics add held-out predictive information about the trace-normalized raw CE Fisher Gram of layer-wise AdamW updates beyond position, gradient norms, update norms, weight spectra, and local Fisher trace.",
+  "scope": "Shared-normalization true-token NLL readouts are proxies. A negative result does not reject all ensemble explanations of depth scaling.",
+  "units": "One document, checkpoint, depth, seed, and candidate update. Exclude the embedding group from the primary layer-to-layer matrix, and report it separately.",
+  "checkpoints": {"fit_fractions": [0.125, 0.25], "held_out_groups": [0.5, 1.0]},
+  "folds": "Rotate the held-out seed through 11, 22, and 33. Fit each predictor only on the other two seeds at depths 8 and 16 and the first two checkpoint fractions. Depth 24 is absent from every fit. No held-out checkpoint is fitted.",
+  "documents": "Fit on calibration articles. Evaluate frozen predictors on final test articles. Use the same preselected article IDs and windows across models. Validation articles are used only for training progress and the pilot.",
+  "directions": "Next AdamW updates from saved optimizer states using training articles. Use the same direction batch IDs across matched checkpoints. Repeat with two independent direction batches.",
+  "finite_difference": {"scales": [0.25, 0.5, 1.0], "reference_scale": 0.5, "max_relative_frobenius_error": 0.05, "failure": "Stop scientific interpretation if any primary probe is unstable. A numerical failure does not reject H1."},
+  "prediction_target": "L times the Transformer-block raw Fisher Gram divided by its trace. Predict symmetric matrix entries and then project to the positive-semidefinite cone and renormalize trace.",
+  "estimator": "Ridge regression with fixed regularization 0.1 on training-standardized features. Each run and document has equal weight; each matrix entry has weight proportional to 1/L^2. Do not tune on held-out targets.",
+  "position_features": ["intercept", "diagonal indicator", "mean normalized layer position", "absolute position difference", "squared position difference", "position product", "inverse depth"],
+  "control_features": "For each layer control, add the pair mean, absolute difference, and product. Use log gradient norm, log update norm, log Hill exponent, log weight effective rank, weight leading share, log weight Frobenius norm, and log sampled-label Fisher trace. Estimate sharpness from training inputs only.",
+  "readout_features": "Add covariance normalized by mean diagonal, readout correlation, second error moment normalized by mean diagonal, pair mean and difference of mean NLL, and normalized covariance row means. Include the global mean diagonal A and mean off-diagonal C of the error second moment, their difference, and their ratio. These are proxy statistics, not an exact natural-text loss decomposition.",
+  "baselines": ["constant correlation", "position only", "position plus gradient norms", "position plus update norms", "position plus weight spectra", "position plus local sharpness", "all controls", "all controls plus independently permuted readout layer labels"],
+  "candidate": "All controls plus correctly aligned readout features.",
+  "metrics": ["absolute effective-rank error divided by depth", "absolute leading-eigenvalue-share error", "one minus squared overlap of the leading eigenvector"],
+  "primary_loss": "Mean of the three dimensionless metric errors. Also report each metric and trace-normalized matrix Frobenius error.",
+  "uncertainty": "Use 2000 paired hierarchical bootstrap replicates. Resample held-out seeds, then documents within each seed. Keep matched methods, depths, directions, and checkpoints together. Report the limited precision from only three seeds.",
+  "gate": "The 95 percent interval for baseline loss minus candidate loss must be strictly positive against every basic baseline for the pooled score and depth-24 score, in both held-out checkpoint groups. Report per-depth and per-metric results without hiding conflicting signs. Stop after two failed groups. Do not change the candidate after test results.",
+  "interpretation": "A failed gate blocks H2. Distinguish clear negative predictive evidence from uncertainty or inadequate measurement quality. No universal theoretical claim follows from a small-model failure."
+}

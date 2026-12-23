@@ -1,0 +1,12 @@
+{
+  "source": "Salesforce/wikitext",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "configuration": "wikitext-103-raw-v1",
+  "download_byte_limit": 2000000000,
+  "hypothesis": "Article-separated token files permit training and independent geometry measurements without shared articles.",
+  "expected": "Nonempty train, calibration, validation, and test files with disjoint document content hashes and titles.",
+  "failure": "Any duplicate article across splits, missing article header, or invalid document offset stops training.",
+  "split": "Keep original test and validation articles. Remove matching titles or content from training. Assign five percent of remaining train articles to calibration by title SHA256 modulo 20.",
+  "tokenizer": "Byte-level BPE with 8192 tokens. Fit on the first 2000 retained training articles only. Add one end-of-document token per article.",
+  "resource_limit": "CPU only. One hour maximum. Less than 10 GB output. No scientific H1 test."
+}

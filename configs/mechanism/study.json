@@ -1,0 +1,222 @@
+{
+  "status": "Specified after exploratory Stage 1 and before any new probe results. All confirmatory choices fixed here.",
+  "hypotheses": {
+    "H-A": {
+      "question": "Do scalar readouts lose information, and does readout-map drift explain the target drift?",
+      "measurements": [
+        "Residual representation linear CKA and relative differences across checkpoints.",
+        "Swap early and late final normalization and tied readout matrix on each fixed residual state.",
+        "Compare scalar NLL covariance with full probability-error Gram and Fisher logit-difference Gram.",
+        "Fixed ridge predictors: position, position plus scalar covariance, position plus vector probability-error Gram."
+      ],
+      "support": "Vector predictor improves held-out late leading-mode error over scalar and position with positive paired lower 95% bounds pooled and at depth24. Readout-map swaps and residual drift are supporting diagnostics, not sufficient causal proof.",
+      "reject": "No reliable held-out advantage or lack of a consistent readout-change association."
+    },
+    "H-B": {
+      "question": "Does direction drift dominate model-and-output-metric drift?",
+      "measurements": [
+        "2x2 factorial: early/late model crossed with early/late direction, for AdamW and negative raw gradient.",
+        "Random directions are fixed in parameter coordinates across checkpoints, with two independent draws.",
+        "Normalize every Transformer group to norm0.1; reconstruct actual AdamW and raw-gradient magnitude effects by diagonal congruence.",
+        "Measure local Fisher metric and fixed early Fisher metric separately."
+      ],
+      "support": "Direction change exceeds model change in leading-mode distance at both fixed model states, pooled and depth24, and AdamW drift exceeds normalized SGD and random controls. Positive paired lower95% bounds required.",
+      "reject": "Model drift is comparable or larger, or the effect is not AdamW-specific."
+    },
+    "H-C": {
+      "question": "Do direct layer interventions show reproducible changes that predict spectral drift?",
+      "measurements": [
+        "Scale residual block contributions by 0.9 individually and in six fixed adjacent/distant pairs.",
+        "Measure mixed logit response relative to summed single responses under the local CE Fisher metric.",
+        "Measure residual increment Gram and readout-to-final KL."
+      ],
+      "support": "Interaction change has consistent direction across seeds; a fixed predictor using interaction change improves held-out target-mode drift error over a depth-only predictor, pooled and depth24.",
+      "reject": "Effects do not transfer or intervention changes do not predict spectral drift.",
+      "limit": "Even positive results do not establish an ensemble-to-composition transition."
+    }
+  },
+  "design": {
+    "discovery_steps": [
+      16384,
+      32768
+    ],
+    "confirmation_steps": [
+      12288,
+      28672
+    ],
+    "depths": [
+      8,
+      16,
+      24
+    ],
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "documents_per_split": 8,
+    "windows_per_document": 1,
+    "context": 128,
+    "selected_documents": {
+      "calibration": [
+        {
+          "id": 684,
+          "sha256": "b61db14b5a9966e873c5e488a929a9040d5a0e7e628259f9fd93b776e5a059b4",
+          "start": 3071262,
+          "window": 2986,
+          "direction_seed": 2991
+        },
+        {
+          "id": 285,
+          "sha256": "0dfd25c1637dda916266be18f1e1031d8ba307a3f2929f3ffde1405955d4695a",
+          "start": 1227938,
+          "window": 577,
+          "direction_seed": 3991
+        },
+        {
+          "id": 1288,
+          "sha256": "f6ad1a814fe756dbb9892819645739dec056002d0b132603f0ec9601bfdf3f5d",
+          "start": 5925932,
+          "window": 365,
+          "direction_seed": 2991
+        },
+        {
+          "id": 904,
+          "sha256": "d738c58ba55deb7f1600bc48c9be40a40fb4dba6a4124f102362fb26fee9e88f",
+          "start": 4102516,
+          "window": 757,
+          "direction_seed": 3991
+        },
+        {
+          "id": 79,
+          "sha256": "634af410c1c1b99e4e65040cdd5b9979fc98203c050b4fc8b9d92cf552742465",
+          "start": 378645,
+          "window": 849,
+          "direction_seed": 2991
+        },
+        {
+          "id": 978,
+          "sha256": "45e123d557bdc9e0bbffc4e0cb521af97f31779bac54f1c2d5368826cd8a54b2",
+          "start": 4456175,
+          "window": 1898,
+          "direction_seed": 3991
+        },
+        {
+          "id": 689,
+          "sha256": "09454ac322b152706ba2aa32e6fb63b04a8ca2587e856882c888cb79c377063d",
+          "start": 3084264,
+          "window": 2956,
+          "direction_seed": 2991
+        },
+        {
+          "id": 69,
+          "sha256": "dff1dca2943b2503b7ade99c84401403922b1eb538ab990df95397dd000427d7",
+          "start": 339720,
+          "window": 838,
+          "direction_seed": 3991
+        }
+      ],
+      "test": [
+        {
+          "id": 27,
+          "sha256": "cc9f026b34af0fccfb08cd8e65e05bfa5416ac429d6e3a382bf800957ccc5af1",
+          "start": 155046,
+          "window": 996,
+          "direction_seed": 2991
+        },
+        {
+          "id": 12,
+          "sha256": "a7c7568ad64fcdcace707799f6389d292a8ec1ed86144488586cf71012e57972",
+          "start": 74301,
+          "window": 451,
+          "direction_seed": 3991
+        },
+        {
+          "id": 58,
+          "sha256": "4cddd19bd60b240dc58d8b24816ba4b4094818e15f594d0e4b491e97abacc06a",
+          "start": 302134,
+          "window": 420,
+          "direction_seed": 2991
+        },
+        {
+          "id": 42,
+          "sha256": "921ff09cdbb39f0540131a84c235fbe666226f859b6862ffd55aa1b3cb6a98ea",
+          "start": 253149,
+          "window": 781,
+          "direction_seed": 3991
+        },
+        {
+          "id": 4,
+          "sha256": "b239d2d1f55ddb80d9250f1dd2aeef807bc7d5cc8fe60af10c2b8be3c88ae9c2",
+          "start": 19785,
+          "window": 197,
+          "direction_seed": 2991
+        },
+        {
+          "id": 44,
+          "sha256": "0eb3a75e1a0830d487a95ecd5c6295abf3c9dbfcbc9103054543a175eb69a41b",
+          "start": 261284,
+          "window": 1263,
+          "direction_seed": 3991
+        },
+        {
+          "id": 31,
+          "sha256": "92a4997abf04ce166bfe33f7b97af377671508594865d2950c13fc17f549c6dd",
+          "start": 162933,
+          "window": 1366,
+          "direction_seed": 2991
+        },
+        {
+          "id": 3,
+          "sha256": "0e26abfbb17de228fa2e36cdf9ba5b64872b6cf1eb0745ce1bf45bfb13da6338",
+          "start": 10851,
+          "window": 6242,
+          "direction_seed": 3991
+        }
+      ]
+    },
+    "direction_batch_size": 2,
+    "direction_seeds": [
+      2991,
+      3991
+    ],
+    "random_seeds": [
+      7123,
+      8123
+    ],
+    "direction_group_norm": 0.1,
+    "finite_difference_scales": [
+      0.001,
+      0.002,
+      0.004
+    ],
+    "precision": "fp64 measurement with actual fp32 AdamW candidates and gradients",
+    "numerical_limit": 0.05,
+    "intervention_fraction": 0.1,
+    "intervention_pairs": "(0,1),(L/2-1,L/2),(L-2,L-1),(0,L/2),(0,L-1),(L/2-1,L-1)"
+  },
+  "analysis": {
+    "fit": "Discovery calibration only, depths8 and16, other two seeds. No depth24 fitting. Test on confirmation checkpoints and unused test articles of held-out seed.",
+    "ridge_penalty": 0.1,
+    "target": "Trace-normalized block Fisher Gram, primary leading-mode squared-sine error. Other spectra and matrix error secondary.",
+    "error_predictors": "Position; position plus scalar NLL covariance pair features; position plus full probability-error Gram pair features. No feature or penalty search. Also unchanged original H1 models with original controls as diagnostic replication.",
+    "drift_predictors": "Separate fixed ridge regressions for target leading-mode drift: depth only; depth plus residual CKA distance and NLL covariance matrix drift; depth plus normalized AdamW direction change; depth plus relative intervention interaction change. Fit discovery other seeds at depths8/16.",
+    "bootstrap": "2000 paired hierarchical seed then document draws. Keep directions, depths and checkpoint pairs matched.",
+    "claims": "Three hypotheses require their complete stated conditions. Report each interval and all conflicting signs. No post-test predictor selection. No universal mechanism claim from a negative result.",
+    "matrix_fit_detail": "Fit matrix predictors only on the early discovery checkpoint (16384), calibration articles, depths8/16, other two seeds. Evaluate both new checkpoints. Use actual AdamW and raw SGD magnitude reconstruction for prediction targets; fixed-norm factorial comparisons isolate direction orientation.",
+    "drift_feature_detail": "Direction-only fixed-metric intervention distance is the H-B drift feature. This is a diagnostic measurement, not a cheap feature for a proposed optimizer."
+  },
+  "budget": {
+    "cap_gpu_hours": 12,
+    "initial_pilot_max_seconds": 1800,
+    "main_jobs": 18,
+    "max_seconds_per_job": 1800,
+    "estimated_gpu_hours": [
+      1,
+      6
+    ],
+    "training": "None",
+    "arithmetic": "Count forward/backward and dense response Gram work where practical; label estimates and missing terms."
+  },
+  "stop": "One software/numerical repair only, on calibration. No expansion after confirmation. Report inconclusive if intervals do not separate mechanisms."
+}

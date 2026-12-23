@@ -1,0 +1,12 @@
+{
+  "question": "Do full-shape directional Gram measurements agree with independent derivatives on freshly trained AdamW and Muon models?",
+  "hypotheses": "Measurement validity for H1 and H2. This pilot cannot establish either scientific hypothesis.",
+  "checkpoints": ["dev1_adamw_0_0/model/step_8192.pt", "dev1_muon_0_0/model/step_8192.pt"],
+  "selection_reason": "First completed matched development pair. Selection is unrelated to spectral scores or final test data.",
+  "measurement": "One fit-role calibration article with two128-token windows. Full12-cell model/direction factorial. Central differences at0.001,0.002,0.004. Independent fp64 forward-mode JVP at the first direction batch. All layer groups, native and common Fisher metrics.",
+  "expected": "Finite PSD Grams, finite-difference scale agreement below0.05 and relative JVP Gram error below0.005, for full matrices and block matrices.",
+  "reject": "Any numerical gate fails, source state changes, or the job exceeds its limit. Preserve failure and do not launch primary probes without a documented numerical resolution.",
+  "controls": "Both trained models, both native optimizer sources, both gradient sources, two fixed random directions, equal group norms, common Fisher metric, independent automatic differentiation.",
+  "cost": "One GPU, expected60 to600 seconds from prior mechanism probe costs, hard limit900 seconds. Reserve at most0.253GPU-hours including wrapper margin, charged to geometry. Expected peak below16GB; record actual memory and wall time.",
+  "queue": "Use the existing exclusive GPU budget lock. Wait for the current training job to end. Do not interrupt or restart it."
+}

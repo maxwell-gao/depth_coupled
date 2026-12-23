@@ -1,0 +1,10 @@
+{
+  "question": "How do spectra and model differences change with direction family, direction magnitude, and output metric?",
+  "hypothesis_scope": "Descriptive H2 evidence from all saved control cells. No new confirmation gate.",
+  "measurement": "Reuse the tested descriptive module. Save eigenvalue shares, effective rank, leading share, relative eigengap, off-diagonal Frobenius share, block trace, group-zero trace share, distances from the native direction, and model differences at fixed direction.",
+  "expected": "Retain both large and small differences for native, gradient, and two random direction controls. Keep each article, seed, checkpoint, and depth traceable.",
+  "failure": "Missing final spectral scores, invalid primary probe audit, non-finite spectrum, or non-positive block trace stops the report.",
+  "controls": "Report both common and native output Fisher metrics and both normalized and natural magnitudes. Only common-metric normalized comparisons control both metric and direction scale.",
+  "limits": "Natural gradients use unit learning rate. Natural random directions use raw saved magnitudes. Neither is an optimizer candidate step. These descriptions do not establish a computational regime change or alter any confirmation gate. Rows are correlated measurements, not independent statistical samples.",
+  "cost": "CPU-only reuse. No GPU work. Expected less than five minutes and four GB memory. Record actual time when run."
+}

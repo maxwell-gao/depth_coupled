@@ -1,0 +1,25 @@
+{
+  "utc": "2026-10-22T00:53:58.974549+00:00",
+  "stage": "After calibration-only numerical pilot, before discovery grid and any confirmation measurements. No scientific pilot scores inspected.",
+  "sha256": {
+    "src/depthresearch/__init__.py": "9268f045db657da732ae31b45e5a6c5b8dd4c846adb520ebdb07a71bde69fadd",
+    "src/depthresearch/h1.py": "f67092a7ae5838ff1ea33d6d9ee64085f3dcd7f81dd948c419ec308ea8c3749b",
+    "src/depthresearch/allocator.py": "4828bd6ce64243e73cbc922eba901f8893c8f7b432096f664d336ef3dcdf0826",
+    "src/depthresearch/data.py": "d3892d339f4f6082b882fa32e141722d21dfb052113b224f282f89ec30d7a7ad",
+    "src/depthresearch/costs.py": "01ae953935de409350aea09c7e578c18e7bcc6eacb1641fbb704cdb8f37c25b5",
+    "src/depthresearch/controller.py": "2d963e767b89a9ae14739ff9701fba4a11ba4eaae7cc92f888102a2b24321aaf",
+    "src/depthresearch/geometry.py": "dc14f49591c46fb5b84db42c905dc71056bfa229b28dde11b32628895e2ad73a",
+    "src/depthresearch/diagnostics.py": "3f3327b0cf01f13cb0957e5f3c377aecebc4c1070b18238d3aa0fb38ca722230",
+    "src/depthresearch/model.py": "d8590e93125f824b34a801c0604156148e477c1876341aea3454ae0f3c5ced87",
+    "src/depthresearch/probes.py": "e62d83aa7ea97695481e29844e87336f9af2982e91778110aa4b73be18a725a3",
+    "src/depthresearch/mechanism/__init__.py": "563cbc2f63e4e528ee5da77c66a509496ea8b66ab6f4175ea3cd8ba1e2b6441a",
+    "src/depthresearch/mechanism/measure.py": "ed91a6dfb2ea0f2efacbf37153ce0ae9a431b7ebf70c89a02b83ae5052335e0e",
+    "scripts/mechanism/analyze.py": "4c64187b83e40ddb9e563672de0b4b0c4ed60b4723f9ad9eb497851aa32bfbbe",
+    "scripts/mechanism/run_queue.py": "3ddac436841a9d700486708a2e841cd723629b3f2231b8198db24fc127b18103",
+    "scripts/mechanism/probe_pair.py": "8b7c9673d48a4ebf9e9047cf12d77181bf9039389653c2e0623dec7faabf7f67",
+    "scripts/mechanism/stage1.py": "640d9b8c5fc63b815478a4c018bcb2259459c8b195b5b2e962d79dc6acc7bdd9",
+    "configs/mechanism/stage1.json": "85f1023fa7bddfed2ced8687fb39ea312fcab09418d7cf0d950493155a690025",
+    "configs/mechanism/study.json": "97f54ffa698298b6c9b74f99f85809510245b974a929cdcf46991bac0fd8016e",
+    "tests/test_mechanism.py": "58ba44494ebf2c344b903560e529df8e993f272919f960004580c448d61b18aa"
+  }
+}

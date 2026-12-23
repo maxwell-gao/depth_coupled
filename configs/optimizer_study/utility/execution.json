@@ -1,0 +1,87 @@
+{
+  "stage": "geometry",
+  "budget": "configs/optimizer_study/depth32/confirmation_budget.json",
+  "launch_condition": "All six depth32 confirmations passed and every GPU is free. Do not compete with their queue.",
+  "pilot": [
+    {
+      "name": "utility_pilot_d8_s22_t20480",
+      "phase": "pilot",
+      "depth": 8,
+      "seed": 22,
+      "step": 20480,
+      "limit_seconds": 300
+    }
+  ],
+  "development": [
+    {
+      "name": "utility_development_d8_s11_t20480",
+      "phase": "development",
+      "depth": 8,
+      "seed": 11,
+      "step": 20480,
+      "limit_seconds": 1500
+    },
+    {
+      "name": "utility_development_d16_s11_t20480",
+      "phase": "development",
+      "depth": 16,
+      "seed": 11,
+      "step": 20480,
+      "limit_seconds": 1500
+    }
+  ],
+  "confirmation": [
+    {
+      "name": "utility_confirmation_d24_s11_t20480",
+      "phase": "confirmation",
+      "depth": 24,
+      "seed": 11,
+      "step": 20480,
+      "limit_seconds": 1800
+    },
+    {
+      "name": "utility_confirmation_d24_s11_t28672",
+      "phase": "confirmation",
+      "depth": 24,
+      "seed": 11,
+      "step": 28672,
+      "limit_seconds": 1800
+    },
+    {
+      "name": "utility_confirmation_d24_s22_t20480",
+      "phase": "confirmation",
+      "depth": 24,
+      "seed": 22,
+      "step": 20480,
+      "limit_seconds": 1800
+    },
+    {
+      "name": "utility_confirmation_d24_s22_t28672",
+      "phase": "confirmation",
+      "depth": 24,
+      "seed": 22,
+      "step": 28672,
+      "limit_seconds": 1800
+    },
+    {
+      "name": "utility_confirmation_d24_s33_t20480",
+      "phase": "confirmation",
+      "depth": 24,
+      "seed": 33,
+      "step": 20480,
+      "limit_seconds": 1800
+    },
+    {
+      "name": "utility_confirmation_d24_s33_t28672",
+      "phase": "confirmation",
+      "depth": 24,
+      "seed": 33,
+      "step": 28672,
+      "limit_seconds": 1800
+    }
+  ],
+  "cost_review": "Pilot audit must project every later job below its hard limit and the full development plus confirmation cost below4GPU hours. Stop for a recorded review if either test fails.",
+  "memory_limit_bytes": 42949672960,
+  "pilot_memory_limit_bytes": 21474836480,
+  "conditional_budget": "Unused geometry budget funds the bounded local test. No conditional budget is used until the independent utility gate passes."
+}

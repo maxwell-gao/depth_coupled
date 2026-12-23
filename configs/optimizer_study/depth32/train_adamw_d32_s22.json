@@ -1,0 +1,30 @@
+{
+  "vocab": 8192,
+  "width": 256,
+  "heads": 4,
+  "context": 128,
+  "batch": 16,
+  "warmup": 200,
+  "eval_every": 1024,
+  "layers": 32,
+  "seed": 22,
+  "steps": 32768,
+  "save_steps": [
+    4096,
+    8192,
+    12288,
+    16384,
+    20480,
+    24576,
+    28672,
+    32768
+  ],
+  "optimizer": {
+    "family": "adamw",
+    "lr": 0.001,
+    "aux_lr": null,
+    "beta2": 0.999,
+    "momentum": 0.95,
+    "weight_decay": 0.0
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "role": "final",
+    "depth": 16,
+    "seed": 11,
+    "step": 16384,
+    "expected_seconds": 1393.034219685942,
+    "limit_seconds": 2150
+  },
+  {
+    "role": "final",
+    "depth": 16,
+    "seed": 11,
+    "step": 32768,
+    "expected_seconds": 1393.034219685942,
+    "limit_seconds": 2150
+  },
+  {
+    "role": "final",
+    "depth": 16,
+    "seed": 22,
+    "step": 16384,
+    "expected_seconds": 1393.034219685942,
+    "limit_seconds": 2150
+  },
+  {
+    "role": "final",
+    "depth": 16,
+    "seed": 22,
+    "step": 32768,
+    "expected_seconds": 1393.034219685942,
+    "limit_seconds": 2150
+  }
+]

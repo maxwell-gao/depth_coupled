@@ -1,0 +1,23 @@
+{
+  "total_gpu_hours": 400,
+  "historical_gpu_hours": 21.531068734557937,
+  "accounting": "Conservatively include both completed prior studies in the total 400 GPU-hour cap. Their original ledgers and reports remain unchanged.",
+  "stage_limits": {
+    "calibration": 30,
+    "training": 200,
+    "geometry": 70,
+    "scaling": 50,
+    "conditional": 50
+  },
+  "conditional_rule": "Do not launch conditional jobs without a saved positive independent structure-and-utility gate. No optimizer intervention follows from a difference in geometry alone.",
+  "amendment": {
+    "utc": "2026-10-22T19:18:46.975946+00:00",
+    "transfer_gpu_hours": 20,
+    "from": "training",
+    "to": "scaling",
+    "reason": "The completed 18-run main training stage uses less than 200 GPU hours. Measured depth32 pilots give 33.55 GPU hours expected and about 42.8 GPU hours with hard limits for six runs. The original budget is preserved. No conditional budget is used.",
+    "original_budget_sha256": "b0eba76aebe9faa16c3b232214805f0f87024f8640ffca25f18f9e1d06631497",
+    "training_completed_gpu_hours": 44.22959497224617,
+    "authorization": "The objective permits unused budget from a completed stage to move to later approved experiments."
+  }
+}

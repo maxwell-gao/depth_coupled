@@ -1,0 +1,23 @@
+{
+  "utc": "2026-10-21T15:57:49.259261+00:00",
+  "stage": "Before any primary calibration or test probes. Fourteen software tests passed.",
+  "sha256": {
+    "src/depthresearch/__init__.py": "9268f045db657da732ae31b45e5a6c5b8dd4c846adb520ebdb07a71bde69fadd",
+    "src/depthresearch/h1.py": "f67092a7ae5838ff1ea33d6d9ee64085f3dcd7f81dd948c419ec308ea8c3749b",
+    "src/depthresearch/allocator.py": "4828bd6ce64243e73cbc922eba901f8893c8f7b432096f664d336ef3dcdf0826",
+    "src/depthresearch/data.py": "d3892d339f4f6082b882fa32e141722d21dfb052113b224f282f89ec30d7a7ad",
+    "src/depthresearch/costs.py": "01ae953935de409350aea09c7e578c18e7bcc6eacb1641fbb704cdb8f37c25b5",
+    "src/depthresearch/controller.py": "2d963e767b89a9ae14739ff9701fba4a11ba4eaae7cc92f888102a2b24321aaf",
+    "src/depthresearch/geometry.py": "dc14f49591c46fb5b84db42c905dc71056bfa229b28dde11b32628895e2ad73a",
+    "src/depthresearch/diagnostics.py": "3f3327b0cf01f13cb0957e5f3c377aecebc4c1070b18238d3aa0fb38ca722230",
+    "src/depthresearch/model.py": "d8590e93125f824b34a801c0604156148e477c1876341aea3454ae0f3c5ced87",
+    "src/depthresearch/probes.py": "d44d48922f32b6d3c1237b22f02d35a3d7c4fbd3099768776a124561d129e229",
+    "scripts/probe.py": "efc955b02b6721a05e19eaaab6ac429985f17b095e0667b2094961609f3ab008",
+    "scripts/research/analyze_h1.py": "f31dec4e3db271c0c527a8e118af0bac40fe76bfad59af202058a53c068a99aa",
+    "scripts/research/run_probe_queue.py": "ab1af19a8ed3a6d5a66e89cf67014d9be61544f4ff76e532fa7523000380bfa7",
+    "configs/h1_analysis.json": "5143b190dbb900d0466618e9e7bca81ec02c5bd7a1a4a1a0777ebc0d673fb7bc",
+    "configs/main_training.json": "bb80cda391d7a5d7cc3819ecc972de45c523182429ae3873fe85b22c9984c38d",
+    "configs/probe_schedule.json": "7d9a36696ed3a91b2ba79a7179fc9fabc9ca40bdb082ecaf744438c7bbe08b13",
+    "configs/probe_manifest.json": "fedf9922ec4c44ab550074bb781195e2c019781ad9e09f41f118c91e6713041a"
+  }
+}

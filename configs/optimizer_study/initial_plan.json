@@ -1,0 +1,295 @@
+{
+  "utc": "2026-10-22T02:21:48.803677+00:00",
+  "scope": "New fresh matched AdamW/Muon training. Prior H1 and mechanism reports are immutable negative evidence.",
+  "hypotheses": {
+    "H1": "Readout statistics improve independent optimizer-specific spectral predictions beyond all simple controls.",
+    "H2": "Model training optimizer, direction family, and their interaction change directional geometry reproducibly at matched training progress. A geometric difference alone does not authorize H4.",
+    "H3": "Optimizers change finite-budget depth curves or approach rates. All four scaling forms are retained.",
+    "H4": "Conditional only on stable predictive structure and independent local utility, then end-to-end compute improvement."
+  },
+  "architecture": {
+    "vocab": 8192,
+    "width": 256,
+    "heads": 4,
+    "context": 128,
+    "batch": 16,
+    "warmup": 200,
+    "eval_every": 1024
+  },
+  "main": {
+    "depths": [
+      8,
+      16,
+      24
+    ],
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "optimizers": [
+      "adamw",
+      "muon"
+    ],
+    "steps": 32768,
+    "gpus": 4,
+    "tokens_per_run": 268435456,
+    "save_steps": [
+      4096,
+      8192,
+      12288,
+      16384,
+      20480,
+      24576,
+      28672,
+      32768
+    ],
+    "initialization": "Fresh TinyLM with fixed seed for each optimizer pair. Save initial weights and tensor hash. No checkpoint initialization.",
+    "data": "Identical article sampler, rank-specific seed, rolling token hashes, tokenizer and validation windows in each matched pair.",
+    "schedule": "200-step linear warmup then constant. Same schedule family for both optimizers.",
+    "failure": "Stop on nonfinite loss or states, unmatched initialization/token streams, OOM or timeout. Keep failures; no automatic scientific retry."
+  },
+  "development": {
+    "hypothesis": "Each optimizer has a stable useful basic rate and momentum setting within the fixed search.",
+    "expected": "Finite loss and a reduction in validation NLL. Select by validation, never test.",
+    "failure": "All candidates fail stability or projected searches exceed 30 GPU-hours. Stop and document before expanding.",
+    "controls": "Six initial candidates per optimizer, identical development initialization, token streams, tokens and evaluations. Two finalists per optimizer get the same second-depth and second-seed validation.",
+    "candidates": {
+      "adamw": [
+        {
+          "id": "adamw_0_0",
+          "optimizer": {
+            "family": "adamw",
+            "lr": 0.0003,
+            "aux_lr": null,
+            "beta2": 0.95,
+            "momentum": 0.95,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "adamw_0_1",
+          "optimizer": {
+            "family": "adamw",
+            "lr": 0.0003,
+            "aux_lr": null,
+            "beta2": 0.999,
+            "momentum": 0.95,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "adamw_1_0",
+          "optimizer": {
+            "family": "adamw",
+            "lr": 0.001,
+            "aux_lr": null,
+            "beta2": 0.95,
+            "momentum": 0.95,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "adamw_1_1",
+          "optimizer": {
+            "family": "adamw",
+            "lr": 0.001,
+            "aux_lr": null,
+            "beta2": 0.999,
+            "momentum": 0.95,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "adamw_2_0",
+          "optimizer": {
+            "family": "adamw",
+            "lr": 0.003,
+            "aux_lr": null,
+            "beta2": 0.95,
+            "momentum": 0.95,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "adamw_2_1",
+          "optimizer": {
+            "family": "adamw",
+            "lr": 0.003,
+            "aux_lr": null,
+            "beta2": 0.999,
+            "momentum": 0.95,
+            "weight_decay": 0.1
+          }
+        }
+      ],
+      "muon": [
+        {
+          "id": "muon_0_0",
+          "optimizer": {
+            "family": "muon",
+            "lr": 0.005,
+            "aux_lr": 0.0003,
+            "beta2": 0.95,
+            "momentum": 0.9,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "muon_0_1",
+          "optimizer": {
+            "family": "muon",
+            "lr": 0.005,
+            "aux_lr": 0.0003,
+            "beta2": 0.95,
+            "momentum": 0.95,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "muon_1_0",
+          "optimizer": {
+            "family": "muon",
+            "lr": 0.02,
+            "aux_lr": 0.001,
+            "beta2": 0.95,
+            "momentum": 0.9,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "muon_1_1",
+          "optimizer": {
+            "family": "muon",
+            "lr": 0.02,
+            "aux_lr": 0.001,
+            "beta2": 0.95,
+            "momentum": 0.95,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "muon_2_0",
+          "optimizer": {
+            "family": "muon",
+            "lr": 0.08,
+            "aux_lr": 0.003,
+            "beta2": 0.95,
+            "momentum": 0.9,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "muon_2_1",
+          "optimizer": {
+            "family": "muon",
+            "lr": 0.08,
+            "aux_lr": 0.003,
+            "beta2": 0.95,
+            "momentum": 0.95,
+            "weight_decay": 0.1
+          }
+        }
+      ]
+    },
+    "round1": {
+      "depth": 8,
+      "seed": 101,
+      "steps": 8192,
+      "ranking": "Mean of final two validation evaluations; finite runs only; lower learning rate wins exact ties.",
+      "retain": 2
+    },
+    "round2": {
+      "depth": 16,
+      "seed": 202,
+      "steps": 8192,
+      "selection": "Mean of round1 and round2 final-two-evaluation scores; same count and token budget for both optimizers."
+    },
+    "estimated_gpu_hours": [
+      6,
+      24
+    ],
+    "memory_estimate_gb_per_gpu": [
+      1,
+      8
+    ],
+    "pilot": "256 steps per optimizer on four GPUs before the search. Numerical optimizer checks first."
+  },
+  "muon": {
+    "reference": "KellerJordan/Muon pinned commit in references/optimizer_study/manifest.json",
+    "matrix_policy": "Only hidden 2D weights. Split packed Q,K,V into three matrices for orthogonalization; preserve architecture and original parameter tensor layout.",
+    "normalization": "Five bf16 Newton-Schulz iterations; reference coefficient operation order; multiply by sqrt(max(1,rows/cols)). EMA momentum with Nesterov interpolation.",
+    "other_parameters": "AdamW for all embeddings, tied head, final normalization and hidden vector/bias parameters.",
+    "distribution": "DDP gradient reduction. Batched matrix updates replicated per rank. Charge all replicated arithmetic and measured synchronization."
+  },
+  "spectral_design": {
+    "fit_steps": [
+      4096,
+      8192
+    ],
+    "selection_steps": [
+      12288,
+      24576
+    ],
+    "final_steps": [
+      16384,
+      32768
+    ],
+    "fit_depths": [
+      8,
+      16
+    ],
+    "held_out_depth": 24,
+    "seed_folds": "Leave one of11,22,33 out of fitting and selection. Score that seed.",
+    "documents_per_role": 16,
+    "direction_batches": [
+      4991,
+      5991
+    ],
+    "normalization": "Report natural update and per-layer norm0.1 orientation Grams. Native and common pair-mean output Fisher metrics. Group0 separate.",
+    "numerics": "fp64 central differences at .001,.002,.004; relative agreement below .05; validate against independent JVP before primary probes.",
+    "families": "Actual saved AdamW and Muon updates transplanted across paired trained models; negative gradients from both models; fixed random directions. State the difference between native and transplanted updates.",
+    "features": "Shared final normalization and unembedding; scalar true-token NLL and full probability-error Gram.",
+    "controls": [
+      "constant",
+      "depth-only",
+      "position",
+      "gradient norms",
+      "update norms",
+      "weight spectra",
+      "local Fisher trace",
+      "all controls without readouts",
+      "shuffled readouts"
+    ],
+    "candidate_set": [
+      "position+scalar",
+      "position+vector",
+      "all controls+scalar",
+      "all controls+vector"
+    ],
+    "estimator": "Fixed ridge0.1, weighted training standardization, 1/L^2 entry weighting and equal run/document weight, PSD and trace normalization. Same protocol for every predictor.",
+    "selection": "Select one readout candidate per optimizer only on separate calibration articles at selection checkpoints, excluding the final seed and depth24. Freeze before any final-test prediction scores.",
+    "primary_metric": "Mean of normalized effective-rank error, leading-share error and leading-mode squared-sine error. Report each and matrix error.",
+    "H1_gate": "Selected candidate must beat every control with positive paired lower95% bounds pooled and depth24 at both final checkpoints. Report optimizer gates separately.",
+    "uncertainty": "2000 paired hierarchical seed and document replicates. Keep paired optimizers, checkpoints and direction batches together. Three-seed and fixed-direction limits explicit.",
+    "H2": "Factorial model-optimizer and direction-optimizer contrasts at fixed magnitudes and common Fisher metric. Report native magnitudes separately. Confirm checkpoint dependence on both final checkpoint groups and unseen articles. Do not equate direction spectra with full Jacobian spectra."
+  },
+  "scaling": {
+    "comparisons": [
+      "matched tokens",
+      "matched estimated training FLOPs",
+      "matched measured training time"
+    ],
+    "forms": [
+      "constant",
+      "inverse depth",
+      "inverse-square depth",
+      "log depth"
+    ],
+    "selection": "No preferred form selected from final test. Fit validation depth means; retain all forms and residuals.",
+    "fourth_depth": "Add depth32 for both optimizers and all three seeds if validation NLL falls with depth in every seed and the nonconstant forms predict values at32 separated by at least0.01 NLL at matched tokens. Freeze those predictions before depth32 training. Proceed only if projected cost fits the staged budget; record any transfer from unused completed-stage funds.",
+    "limits": "Finite-budget curves, not asymptotic exponents. Assess rates across full trajectories and common loss targets; no converged-solution equivalence claim from finite horizons."
+  },
+  "conditional": "After H1 or a predictive H2 result, predeclare independent local allocation utility tests on unused articles. Only a positive local utility gate can open full optimizer development. Compare tuned AdamW, tuned Muon, tuned layerwise scaling and the simplest supported intervention. No coupling unless diagonal scaling is insufficient.",
+  "budget": "configs/optimizer_study/budget.json; total400GPUh including historical use conservatively; stages30/220/70/30/50. Estimate each launch from pilots and reserve hard timeouts."
+}

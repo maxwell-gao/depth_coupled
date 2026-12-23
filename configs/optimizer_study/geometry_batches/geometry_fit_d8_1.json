@@ -1,0 +1,18 @@
+[
+  {
+    "role": "fit",
+    "depth": 8,
+    "seed": 33,
+    "step": 4096,
+    "expected_seconds": 370.7585549214855,
+    "limit_seconds": 617
+  },
+  {
+    "role": "fit",
+    "depth": 8,
+    "seed": 33,
+    "step": 8192,
+    "expected_seconds": 370.7585549214855,
+    "limit_seconds": 617
+  }
+]

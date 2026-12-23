@@ -1,0 +1,13 @@
+{
+  "hypothesis": "Three central finite-difference scales give stable directional Fisher geometry on the natural-text pilot checkpoint.",
+  "expected": "All relative Gram differences below 0.05, finite PSD matrices, and unchanged source checkpoint.",
+  "failure": "Any numerical failure prevents H1 interpretation and main study expansion until corrected.",
+  "checkpoint": "results/natural_pilot_001/model/step_200.pt",
+  "direction_data": "training articles",
+  "measurement_data": "two calibration articles, two windows each",
+  "scales": [0.25, 0.5, 1.0],
+  "gpu_count": 1,
+  "limit_seconds": 300,
+  "raw_logit_storage": "Save eight fixed context positions for audit. Gram matrices use every position. This limits storage without changing the measurement.",
+  "interpretation": "Numerical check only. No test article is used. Do not use these outcomes to select H1 predictors."
+}
